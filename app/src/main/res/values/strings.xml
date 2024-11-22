@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">miraoto_android</string>
+
+    <!-- Login -->
+    <string name="login_title">ログイン</string>
+    <string name="login_sub_title">アーティストを応援してください!</string>
+    <string name="enter_email">メールアドレスを入力してください。</string>
+    <string name="password_placeholder">パスワードを入力してください。</string>
+    <string name="password_reset">パスワードの再設定</string>
+    <string name="email_sign_up">メールアドレスで会員登録</string>
+
 </resources>
