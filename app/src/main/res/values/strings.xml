@@ -2,11 +2,34 @@
     <string name="app_name">miraoto_android</string>
 
     <!-- Login -->
-    <string name="login_title">ログイン</string>
+    <string name="login">ログイン</string>
     <string name="login_sub_title">アーティストを応援してください!</string>
     <string name="enter_email">メールアドレスを入力してください。</string>
     <string name="password_placeholder">パスワードを入力してください。</string>
-    <string name="password_reset">パスワードの再設定</string>
+    <string name="reset_password">パスワードの再設定</string>
     <string name="email_sign_up">メールアドレスで会員登録</string>
+
+    <!-- ResetPassword -->
+    <string name="reset_password_content">再設定リンクがメールに送信されます。</string>
+    <string name="send_button">送信</string>
+    <string name="reset_pw_send_email_content">パスワードの再設定リンクを送信しました。\nメールボックスをご確認ください。</string>
+    <string name="reset_pw_send_email_limit_20">リンクの有効時間は20分です。</string>
+    <string name="set_new_password">新しいパスワード入力</string>
+    <string name="resend">再送信</string>
+    <string name="reset_pw_completed_content">パスワードの再設定が完了しました。\n新しいパスワードでログインしてください。</string>
+
+    <!-- SignUp Email -->
+    <string name="signup_email_content">ようこそ!\n会員登録にはメール認証が必要です。</string>
+    <string name="signin_email">アカウントをお持ちの方</string>
+    <string name="signup_send_email_content">メールが送信されました。\n入力されたメールアドレスの\nメールボックスをご確認ください。。</string>
+    <string name="signup_send_email_limit_30">リンクの有効時間は30分です。</string>
+    <string name="verification_completed">認証完了</string>
+    <string name="signup_completed_content">会員登録が完了しました。\n今すぐアーティストを応援しましょう。</string>
+    <string name="go_to_home">ホームへ</string>
+    
+    <!-- Alert -->
+    <string name="alert_check_email_password">メールアドレスとパスワードをを再度確認してください。</string>
+    <string name="confirm">確認</string>
+    <string name="cancel">キャンセル</string>
 
 </resources>
