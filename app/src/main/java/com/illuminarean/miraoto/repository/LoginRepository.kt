@@ -1,0 +1,14 @@
+package com.illuminarean.miraoto.repository
+
+import com.illuminarean.miraoto.model.LoginRequest
+import com.illuminarean.miraoto.model.LoginResponse
+import com.illuminarean.miraoto.retrofit.ApiHelper
+import retrofit2.Response
+import javax.inject.Inject
+
+class LoginRepository @Inject constructor(private val apiHelper: ApiHelper) : BaseRepository(apiHelper) {
+
+    suspend fun login(loginInfo: LoginRequest) : Response<LoginResponse> {
+        return apiHelper.login(loginInfo)
+    }
+}
