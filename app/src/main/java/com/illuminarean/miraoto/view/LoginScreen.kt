@@ -1,0 +1,164 @@
+package com.illuminarean.miraoto.view
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeContentPadding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.illuminarean.miraoto.R
+import com.illuminarean.miraoto.customCompose.CustomDialog
+import com.illuminarean.miraoto.customCompose.CustomFilledButton
+import com.illuminarean.miraoto.customCompose.CustomHeader
+import com.illuminarean.miraoto.customCompose.CustomOutlinedTextField
+import com.illuminarean.miraoto.customCompose.CustomText
+import com.illuminarean.miraoto.customCompose.TextFieldState
+import com.illuminarean.miraoto.utils.Utils.removeSpace
+import com.illuminarean.miraoto.viewmodel.LoginEvents
+import com.illuminarean.miraoto.viewmodel.LoginStates
+import com.illuminarean.miraoto.viewmodel.LoginViewModel
+
+@Composable
+fun LoginScreen(
+    loginViewModel: LoginViewModel = hiltViewModel(),
+    onClickResetPassword: () -> Unit,
+    onClickSignUp: () -> Unit,
+    moveMainScreen: () -> Unit
+) {
+    val focusManager = LocalFocusManager.current
+
+    val email: String by loginViewModel.email.collectAsStateWithLifecycle()
+    val password: String by loginViewModel.password.collectAsStateWithLifecycle()
+    val loginTextState: Pair<TextFieldState, TextFieldState> by loginViewModel.loginTextFieldState.collectAsStateWithLifecycle()
+    val loginStates: LoginStates by loginViewModel.loginStates.collectAsStateWithLifecycle()
+    val loginEvents: LoginEvents by loginViewModel.loginEvents.collectAsStateWithLifecycle()
+
+    when (loginEvents) {
+        is LoginEvents.LoginSuccess -> moveMainScreen()
+        else -> {}
+    }
+
+    Box {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color.White)
+                .safeContentPadding()
+        ) {
+            CustomHeader(headerTitle = "", isClose = true, onClick = {})
+            Column(
+                modifier = Modifier.padding(start = 20.dp, top = 40.dp, end = 20.dp)
+            ) {
+                CustomText(
+                    value = stringResource(id = R.string.login),
+                    textSize = 28,
+                    isBold = true
+                )
+                Spacer(modifier = Modifier.padding(top = 8.dp))
+                CustomText(value = stringResource(id = R.string.login_sub_title), textSize = 16)
+                Spacer(modifier = Modifier.padding(top = 39.dp))
+                CustomOutlinedTextField(
+                    value = email,
+                    placeHolder = stringResource(id = R.string.enter_email),
+                    state = if (loginTextState.first == TextFieldState.CONFIRM) TextFieldState.ACTIVE else loginTextState.first,
+                    maxLength = 50,
+                    keyboardType = KeyboardType.Email,
+                    onChangeText = { newValue ->
+                        loginViewModel.setEmailTextFieldState(newValue)
+                        loginViewModel.setEmail(newValue.removeSpace().toString())
+                    }
+                )
+                Spacer(modifier = Modifier.padding(top = 24.dp))
+                CustomOutlinedTextField(
+                    value = password,
+                    placeHolder = stringResource(id = R.string.password_placeholder),
+                    state = if (loginTextState.second == TextFieldState.CONFIRM) TextFieldState.ACTIVE else loginTextState.second,
+                    maxLength = 20,
+                    keyboardType = KeyboardType.Password,
+                    onChangeText = { newValue ->
+                        loginViewModel.setPasswordTextFieldState(newValue)
+                        loginViewModel.setPassword(newValue.removeSpace().toString())
+                    }
+                )
+                Spacer(modifier = Modifier.padding(top = 40.dp))
+                CustomFilledButton(
+                    onClick = {
+                        focusManager.clearFocus()
+                        loginViewModel.requestLogin()
+                    },
+                    loginTextState.first == TextFieldState.CONFIRM && loginTextState.second == TextFieldState.CONFIRM,
+                    stringResource(id = R.string.login),
+                    14,
+                    Modifier.fillMaxWidth()
+                )
+                Spacer(modifier = Modifier.padding(top = 14.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
+                ) {
+                    CustomText(
+                        value = stringResource(id = R.string.reset_password),
+                        textSize = 13,
+                        textColor = com.illuminarean.miraoto.ui.theme.Color.grey_200,
+                        enable = true,
+                        onClick = {
+                            focusManager.clearFocus()
+                            onClickResetPassword()
+                        }
+                    )
+                    CustomText(
+                        value = "|",
+                        textSize = 13,
+                        textColor = com.illuminarean.miraoto.ui.theme.Color.grey_100
+                    )
+                    CustomText(
+                        value = stringResource(id = R.string.email_sign_up),
+                        textSize = 13,
+                        textColor = com.illuminarean.miraoto.ui.theme.Color.grey_200,
+                        enable = true,
+                        onClick = {
+                            focusManager.clearFocus()
+                            onClickSignUp()
+                        }
+                    )
+                }
+            }
+        }
+
+        when (loginStates) {
+            LoginStates.Init -> {}
+            LoginStates.LoginError -> {
+                CustomDialog(
+                    modifier = Modifier.align(Alignment.Center),
+                    value = stringResource(id = R.string.alert_check_email_password),
+                    buttonString = arrayListOf(
+                        stringResource(id = R.string.confirm), stringResource(id = R.string.confirm)
+                    ),
+                    onClickButton = arrayListOf({ loginViewModel.setLoginStates(LoginStates.Init) })
+                )
+            }
+        }
+    }
+}
+
+@Preview
+@Composable
+fun PreviewLoginScreen() {
+    LoginScreen(onClickResetPassword = {}, onClickSignUp = {}, moveMainScreen = {})
+}
