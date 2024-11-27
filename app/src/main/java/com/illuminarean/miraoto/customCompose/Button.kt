@@ -1,0 +1,70 @@
+package com.illuminarean.miraoto.customCompose
+
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.illuminarean.miraoto.ui.theme.Color
+
+@Composable
+fun CustomFilledButton(
+    onClick: () -> Unit,
+    enabled: Boolean,
+    text: String,
+    textSize: Int,
+    modifier: Modifier = Modifier,
+    isBold: Boolean = true
+) {
+    Button(
+        onClick = { onClick() },
+        enabled = enabled,
+        modifier = modifier.defaultMinSize(1.dp, 1.dp),
+        contentPadding = PaddingValues(0.dp, 0.dp, 0.dp, 0.dp),
+        shape = RoundedCornerShape(8),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = Color.grey_900,
+            disabledContainerColor = Color.grey_100
+        )
+    ) {
+        Text(
+            text = text,
+            modifier = Modifier.padding(0.dp, 13.dp, 0.dp, 15.dp),
+            color = androidx.compose.ui.graphics.Color.White,
+            fontSize = textSize.sp,
+            fontFamily = notoSansJpFont,
+            fontWeight = if (isBold) FontWeight.W700 else FontWeight.W400
+        )
+    }
+}
+
+@Composable
+fun CustomOutlinedButton(
+    onClick: () -> Unit,
+    enabled: Boolean,
+    text: String,
+    modifier: Modifier = Modifier
+) {
+    OutlinedButton(
+        onClick = { onClick() },
+        modifier = modifier,
+        enabled = enabled
+    ) {
+        Text(text = text)
+    }
+}
+
+@Preview
+@Composable
+fun PreviewButton() {
+    CustomFilledButton({}, true, "", 14)
+}

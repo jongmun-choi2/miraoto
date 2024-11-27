@@ -17,4 +17,10 @@ object Color {
     val red_500 = Color(0xFFDD2C2C)
 
     val green_500 = Color(0xFF2F3237)
+
+    val text_background = Color(0xFFF7F7F7)
+    val alert_background = Color(0xD1B3B3B3)
+    val divider_color = Color(0x8080808C)
+    val alert_button_color = Color(0xFF007AFF)
+    val transparent = Color(0x00000000)
 }
