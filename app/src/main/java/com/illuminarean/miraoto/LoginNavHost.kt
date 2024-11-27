@@ -1,0 +1,62 @@
+package com.illuminarean.miraoto
+
+import androidx.compose.runtime.Composable
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.illuminarean.miraoto.view.CheckEmailVerificationScreen
+import com.illuminarean.miraoto.view.LoginScreen
+import com.illuminarean.miraoto.view.SplashScreen
+
+@Composable
+fun LoginNavHost(
+    moveMainScreen: () -> Unit,
+    navController: NavHostController = rememberNavController(),
+    startDestination: String = LoginScreen.Splash.route
+) {
+    // 이메일 회원가입, 비밀번호 재설정 시 이메일 확인하는 화면의 구성이 유사하여 "isSignUp"으로 분기처리하여 화면 구성
+    var isSignUp: Boolean = true
+    NavHost(navController = navController, startDestination = startDestination) {
+        composable(LoginScreen.Splash.route) {
+            SplashScreen {
+                navController.navigate(LoginScreen.Login.route) {
+                    launchSingleTop = true
+                    popUpTo(LoginScreen.Splash.route) { inclusive = true }
+                }
+            }
+        }
+        composable(LoginScreen.Login.route) {
+            LoginScreen(
+                onClickSignUp = {
+                    isSignUp = true
+                    navController.navigate(LoginScreen.CheckEmailVerification.route) {
+                        launchSingleTop = true
+                    }
+                },
+                onClickResetPassword = {
+                    isSignUp = false
+                    navController.navigate(LoginScreen.CheckEmailVerification.route) {
+                        launchSingleTop = true
+                    }
+                },
+                moveMainScreen = {
+                    moveMainScreen()
+                }
+            )
+        }
+        composable(LoginScreen.CheckEmailVerification.route) {
+            CheckEmailVerificationScreen()
+        }
+    }
+}
+
+sealed class LoginScreen(val route: String) {
+    data object Splash : LoginScreen("splash")
+    data object Login : LoginScreen("login")
+    data object CheckEmailVerification : LoginScreen("signUp")
+    data object ConfirmEmail : LoginScreen("confirmEmail")
+    data object SetPassword : LoginScreen("setPassword")
+    data object SetUserInfo : LoginScreen("setUserInfo")
+    data object LoginSuccess : LoginScreen("loginSuccess")
+}
