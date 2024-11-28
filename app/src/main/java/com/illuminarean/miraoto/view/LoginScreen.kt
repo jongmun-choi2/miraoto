@@ -58,7 +58,7 @@ fun LoginScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.White)
+                .background(Color.white)
                 .safeContentPadding()
         ) {
             CustomHeader(headerTitle = "", isClose = true, onClick = {})
@@ -115,7 +115,7 @@ fun LoginScreen(
                     CustomText(
                         value = stringResource(id = R.string.reset_password),
                         textSize = 13,
-                        textColor = com.illuminarean.miraoto.ui.theme.Color.grey_200,
+                        textColor = Color.grey_200,
                         enable = true,
                         onClick = {
                             focusManager.clearFocus()
@@ -125,12 +125,12 @@ fun LoginScreen(
                     CustomText(
                         value = "|",
                         textSize = 13,
-                        textColor = com.illuminarean.miraoto.ui.theme.Color.grey_100
+                        textColor = Color.grey_100
                     )
                     CustomText(
                         value = stringResource(id = R.string.email_sign_up),
                         textSize = 13,
-                        textColor = com.illuminarean.miraoto.ui.theme.Color.grey_200,
+                        textColor = Color.grey_200,
                         enable = true,
                         onClick = {
                             focusManager.clearFocus()

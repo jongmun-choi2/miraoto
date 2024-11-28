@@ -38,8 +38,8 @@ fun CustomFilledButton(
     ) {
         Text(
             text = text,
-            modifier = Modifier.padding(0.dp, 13.dp, 0.dp, 15.dp),
-            color = androidx.compose.ui.graphics.Color.White,
+            modifier = Modifier.padding(0.dp, 12.dp, 0.dp, 14.dp),
+            color = Color.white,
             fontSize = textSize.sp,
             fontFamily = notoSansJpFont,
             fontWeight = if (isBold) FontWeight.W700 else FontWeight.W400

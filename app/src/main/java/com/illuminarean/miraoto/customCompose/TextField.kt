@@ -140,13 +140,13 @@ fun StandardOutlinedTextField(
         isError = isError,
         singleLine = true,
         colors = TextFieldDefaults.colors(
-            focusedContainerColor = androidx.compose.ui.graphics.Color.White,
+            focusedContainerColor = Color.white,
             focusedIndicatorColor = outlineColor,
             focusedPlaceholderColor = Color.grey_100,
-            unfocusedContainerColor = androidx.compose.ui.graphics.Color.White,
+            unfocusedContainerColor = Color.white,
             unfocusedIndicatorColor = Color.grey_100,
             unfocusedPlaceholderColor = Color.grey_100,
-            errorContainerColor = androidx.compose.ui.graphics.Color.White,
+            errorContainerColor = Color.white,
             errorIndicatorColor = Color.red_500
         ),
         keyboardOptions = KeyboardOptions.Default.copy(keyboardType = keyboardType),
