@@ -1,17 +1,15 @@
 package com.illuminarean.miraoto.customCompose
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -36,15 +34,11 @@ fun CustomText(
     textColor: androidx.compose.ui.graphics.Color = Color.grey_900,
     textAlign: TextAlign = TextAlign.Start,
     isBold: Boolean = false,
-    enable: Boolean = false,
     isUnderline: Boolean = false,
-    onClick: () -> Unit = {}
 ) {
     Text(
+        modifier = modifier.heightIn(min = 0.dp),
         text = value,
-        modifier = modifier
-            .heightIn(min = 0.dp)
-            .clickable(enable) { onClick() },
         textAlign = textAlign,
         textDecoration = if (isUnderline) TextDecoration.Underline else TextDecoration.None,
         color = textColor,
@@ -55,25 +49,20 @@ fun CustomText(
 }
 
 @Composable
-fun CustomBackgroundText(
-    value: String,
+fun CustomText(
+    @StringRes value: Int,
+    textSize: Int,
     modifier: Modifier = Modifier,
-    textSize: Int = 14,
-    textColor: androidx.compose.ui.graphics.Color = Color.grey_700,
-    backgroundColor: androidx.compose.ui.graphics.Color = Color.text_background,
+    textColor: androidx.compose.ui.graphics.Color = Color.grey_900,
+    textAlign: TextAlign = TextAlign.Start,
     isBold: Boolean = false,
-    enable: Boolean = false,
-    onClick: () -> Unit = {}
+    isUnderline: Boolean = false
 ) {
     Text(
-        text = value,
-        textAlign = TextAlign.Center,
-        modifier = modifier
-            .heightIn(min = 0.dp)
-            .clickable(enable) { onClick() }
-            .background(backgroundColor, RoundedCornerShape(8))
-            .padding(vertical = 14.dp)
-            .fillMaxWidth(),
+        modifier = modifier.heightIn(min = 0.dp),
+        text = stringResource(id = value),
+        textAlign = textAlign,
+        textDecoration = if (isUnderline) TextDecoration.Underline else TextDecoration.None,
         color = textColor,
         fontSize = textSize.sp,
         fontFamily = notoSansJpFont,
@@ -84,75 +73,51 @@ fun CustomBackgroundText(
 @Composable
 fun CustomOutlinedTextField(
     value: String,
-    placeHolder: String,
+    @StringRes placeHolder: Int,
     state: TextFieldState,
     modifier: Modifier = Modifier,
     onChangeText: (String) -> Unit = {},
     maxLength: Int? = null,
     keyboardType: KeyboardType = KeyboardType.Text
 ) {
-    if (state == TextFieldState.READONLY) ReadOnlyOutlinedTextField(placeHolder) else {
-        StandardOutlinedTextField(
-            modifier = modifier,
-            onChangeText = onChangeText,
-            placeholderText = placeHolder,
+    if (state == TextFieldState.READONLY) ReadOnlyOutlinedTextField(stringResource(id = placeHolder)) else {
+        OutlinedTextField(
+            modifier = modifier.fillMaxWidth(),
             value = value,
-            outlineColor = when (state) {
-                TextFieldState.ACTIVE -> Color.grey_900
-                TextFieldState.CONFIRM -> Color.green_500
-                else -> Color.grey_900
+            onValueChange = { newValue ->
+                onChangeText(
+                    if (maxLength != null) limitTextLength(newValue, maxLength) else newValue
+                )
+            },
+            textStyle = TextStyle(color = Color.grey_700),
+            placeholder = {
+                Text(
+                    text = stringResource(id = placeHolder),
+                    fontSize = 14.sp
+                )
             },
             isError = state == TextFieldState.ERROR,
-            maxLength = maxLength,
-            keyboardType = keyboardType
+            singleLine = true,
+            colors = TextFieldDefaults.colors(
+                focusedContainerColor = Color.white,
+                focusedIndicatorColor = when (state) {
+                    TextFieldState.ACTIVE -> Color.grey_900
+                    TextFieldState.CONFIRM -> Color.green_500
+                    else -> Color.grey_900
+                },
+                focusedPlaceholderColor = Color.grey_100,
+                unfocusedContainerColor = Color.white,
+                unfocusedIndicatorColor = Color.grey_100,
+                unfocusedPlaceholderColor = Color.grey_100,
+                errorContainerColor = Color.white,
+                errorIndicatorColor = Color.red_500
+            ),
+            keyboardOptions = KeyboardOptions.Default.copy(keyboardType = keyboardType),
+            visualTransformation = if (keyboardType == KeyboardType.Password) PasswordVisualTransformation() else VisualTransformation.None
         )
     }
 }
 
-@Composable
-fun StandardOutlinedTextField(
-    value: String,
-    placeholderText: String,
-    onChangeText: (String) -> Unit,
-    keyboardType: KeyboardType,
-    modifier: Modifier = Modifier,
-    outlineColor: androidx.compose.ui.graphics.Color = Color.grey_900,
-    enable: Boolean = true,
-    isError: Boolean = false,
-    maxLength: Int? = null
-) {
-    OutlinedTextField(
-        modifier = modifier.fillMaxWidth(),
-        value = value,
-        onValueChange = { newValue ->
-            onChangeText(
-                if (maxLength != null) limitTextLength(newValue, maxLength) else newValue
-            )
-        },
-        textStyle = TextStyle(color = Color.grey_700),
-        placeholder = {
-            Text(
-                text = placeholderText,
-                fontSize = 14.sp
-            )
-        },
-        enabled = enable,
-        isError = isError,
-        singleLine = true,
-        colors = TextFieldDefaults.colors(
-            focusedContainerColor = Color.white,
-            focusedIndicatorColor = outlineColor,
-            focusedPlaceholderColor = Color.grey_100,
-            unfocusedContainerColor = Color.white,
-            unfocusedIndicatorColor = Color.grey_100,
-            unfocusedPlaceholderColor = Color.grey_100,
-            errorContainerColor = Color.white,
-            errorIndicatorColor = Color.red_500
-        ),
-        keyboardOptions = KeyboardOptions.Default.copy(keyboardType = keyboardType),
-        visualTransformation = if (keyboardType == KeyboardType.Password) PasswordVisualTransformation() else VisualTransformation.None
-    )
-}
 
 // 추후 수정 요함. 수정 후 해당 주석 제거 예정
 @Composable
@@ -170,11 +135,7 @@ fun ReadOnlyOutlinedTextField(value: String) {
 
 @Preview
 @Composable
-fun PreviewTextField() {
-    CustomBackgroundText(
-        value = ""
-    )
-}
+fun PreviewTextField() {}
 
 val notoSansJpFont = FontFamily(
     Font(R.font.notosansjp_400, FontWeight.W400),

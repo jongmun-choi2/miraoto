@@ -1,5 +1,6 @@
 package com.illuminarean.miraoto.customCompose
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,9 +24,9 @@ import com.illuminarean.miraoto.ui.theme.Color
 
 @Composable
 fun CustomAlertDialog(
-    value: String,
+    @StringRes value: Int,
     modifier: Modifier = Modifier,
-    title: String? = null,
+    @StringRes title: Int? = null,
     buttonString: ArrayList<String>? = null,
     onClickButton: ArrayList<() -> Unit>? = null
 ) {
@@ -85,6 +86,4 @@ fun CustomAlertDialog(
 
 @Preview
 @Composable
-fun PreviewCustomDialog() {
-    CustomAlertDialog(value = "", buttonString = arrayListOf("1", "2"))
-}
+fun PreviewCustomDialog() {}

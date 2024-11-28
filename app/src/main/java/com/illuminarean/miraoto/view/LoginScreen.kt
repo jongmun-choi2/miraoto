@@ -2,6 +2,7 @@ package com.illuminarean.miraoto.view
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -63,21 +64,21 @@ fun LoginScreen(
                 .background(Color.white)
                 .safeContentPadding()
         ) {
-            CustomHeader(headerTitle = "", isClose = true, onClick = {})
+            CustomHeader(headerTitle = null, isClose = true, onClick = {})
             Column(
                 modifier = Modifier.padding(start = 20.dp, top = 40.dp, end = 20.dp)
             ) {
                 CustomText(
-                    value = stringResource(id = R.string.login),
+                    value = R.string.login,
                     textSize = 28,
                     isBold = true
                 )
                 Spacer(modifier = Modifier.padding(top = 8.dp))
-                CustomText(value = stringResource(id = R.string.login_sub_title), textSize = 16)
+                CustomText(value = R.string.login_sub_title, textSize = 16)
                 Spacer(modifier = Modifier.padding(top = 39.dp))
                 CustomOutlinedTextField(
                     value = email,
-                    placeHolder = stringResource(id = R.string.enter_email),
+                    placeHolder = R.string.enter_email,
                     state = if (loginTextState.first == TextFieldState.CONFIRM) TextFieldState.ACTIVE else loginTextState.first,
                     maxLength = 50,
                     keyboardType = KeyboardType.Email,
@@ -89,7 +90,7 @@ fun LoginScreen(
                 Spacer(modifier = Modifier.padding(top = 24.dp))
                 CustomOutlinedTextField(
                     value = password,
-                    placeHolder = stringResource(id = R.string.password_placeholder),
+                    placeHolder = R.string.password_placeholder,
                     state = if (loginTextState.second == TextFieldState.CONFIRM) TextFieldState.ACTIVE else loginTextState.second,
                     maxLength = 20,
                     keyboardType = KeyboardType.Password,
@@ -105,7 +106,7 @@ fun LoginScreen(
                         loginViewModel.requestLogin()
                     },
                     loginTextState.first == TextFieldState.CONFIRM && loginTextState.second == TextFieldState.CONFIRM,
-                    stringResource(id = R.string.login),
+                    text = R.string.login,
                     14,
                     Modifier.fillMaxWidth()
                 )
@@ -115,14 +116,13 @@ fun LoginScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
                 ) {
                     CustomText(
-                        value = stringResource(id = R.string.reset_password),
+                        modifier = Modifier.clickable {
+                                focusManager.clearFocus()
+                                onClickResetPassword()
+                                       },
+                        value = R.string.reset_password,
                         textSize = 13,
-                        textColor = Color.grey_200,
-                        enable = true,
-                        onClick = {
-                            focusManager.clearFocus()
-                            onClickResetPassword()
-                        }
+                        textColor = Color.grey_200
                     )
                     CustomText(
                         value = "|",
@@ -130,14 +130,13 @@ fun LoginScreen(
                         textColor = Color.grey_100
                     )
                     CustomText(
-                        value = stringResource(id = R.string.email_sign_up),
+                        modifier = Modifier.clickable {
+                                focusManager.clearFocus()
+                                onClickSignUp()
+                                       },
+                        value = R.string.email_sign_up,
                         textSize = 13,
                         textColor = Color.grey_200,
-                        enable = true,
-                        onClick = {
-                            focusManager.clearFocus()
-                            onClickSignUp()
-                        }
                     )
                 }
             }
@@ -153,7 +152,7 @@ fun LoginScreen(
                 ) {
                     CustomAlertDialog(
                         modifier = Modifier.align(Alignment.Center),
-                        value = stringResource(id = R.string.alert_check_email_password),
+                        value = R.string.alert_check_email_password,
                         buttonString = arrayListOf(
                             stringResource(id = R.string.confirm)
                         ),

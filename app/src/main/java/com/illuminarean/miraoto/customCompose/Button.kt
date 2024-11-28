@@ -1,5 +1,6 @@
 package com.illuminarean.miraoto.customCompose
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
@@ -10,6 +11,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -20,7 +22,7 @@ import com.illuminarean.miraoto.ui.theme.Color
 fun CustomFilledButton(
     onClick: () -> Unit,
     enabled: Boolean,
-    text: String,
+    @StringRes text: Int,
     textSize: Int,
     modifier: Modifier = Modifier,
     isBold: Boolean = true
@@ -37,7 +39,7 @@ fun CustomFilledButton(
         )
     ) {
         Text(
-            text = text,
+            text = stringResource(id = text),
             modifier = Modifier.padding(0.dp, 12.dp, 0.dp, 14.dp),
             color = Color.white,
             fontSize = textSize.sp,
@@ -66,6 +68,4 @@ fun CustomOutlinedButton(
 
 @Preview
 @Composable
-fun PreviewButton() {
-    CustomFilledButton({}, true, "", 14)
-}
+fun PreviewButton() {}

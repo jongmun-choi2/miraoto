@@ -1,5 +1,6 @@
 package com.illuminarean.miraoto.customCompose
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -11,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -21,7 +23,10 @@ import com.illuminarean.miraoto.ui.theme.Color
 
 // "isClose"는 총 3가지 값으로 null - 버튼 없음 / true - X 버튼 / false - 화살표(<-) 버튼으로 구성)
 @Composable
-fun CustomHeader(headerTitle: String, isClose: Boolean? = null, onClick: () -> Unit = {}) {
+fun CustomHeader(
+    @StringRes headerTitle: Int?,
+    isClose: Boolean? = null,
+    onClick: () -> Unit = {}) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -43,7 +48,7 @@ fun CustomHeader(headerTitle: String, isClose: Boolean? = null, onClick: () -> U
         Text(
             modifier = Modifier
                 .align(Alignment.Center),
-            text = headerTitle,
+            text = headerTitle?.let { stringResource(id = it) } ?: "",
             textAlign = TextAlign.Center,
             fontFamily = notoSansJpFont,
             fontWeight = FontWeight.W700,
@@ -56,7 +61,7 @@ fun CustomHeader(headerTitle: String, isClose: Boolean? = null, onClick: () -> U
 @Preview
 @Composable
 fun PreviewHeader() {
-    CustomHeader(headerTitle = "", false) {
+    CustomHeader(headerTitle = null, false) {
 
     }
 }
