@@ -3,17 +3,15 @@ package com.illuminarean.miraoto.customCompose
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
-import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,7 +22,8 @@ import androidx.compose.ui.unit.dp
 import com.illuminarean.miraoto.ui.theme.Color
 
 @Composable
-fun CustomDialog(
+fun CustomAlertDialog(
+    title: String? = null,
     value: String,
     modifier: Modifier = Modifier,
     buttonString: ArrayList<String>? = null,
@@ -35,37 +34,48 @@ fun CustomDialog(
         modifier = modifier
             .fillMaxWidth(0.8F)
             .clip(RoundedCornerShape(8.dp))
-            .background(Color.alert_background)
+            .background(Color.white)
+            .padding(top = 24.dp, start = 16.dp, bottom = 16.dp, end = 16.dp)
     ) {
         Column(
             modifier = Modifier.align(Alignment.Center)
         ) {
+            if (title != null) {
+                CustomText(
+                    modifier = Modifier
+                        .padding(horizontal = 24.dp)
+                        .align(Alignment.CenterHorizontally),
+                    value = title,
+                    isBold = true,
+                    textSize = 16,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(modifier = Modifier.padding(top = 8.dp))
+            }
             CustomText(
                 modifier = Modifier
-                    .padding(top = 19.dp, start = 16.dp, end = 16.dp)
+                    .padding(horizontal = 8.dp)
                     .align(Alignment.CenterHorizontally),
                 value = value,
                 textSize = 13,
                 textAlign = TextAlign.Center
             )
-            Spacer(modifier = Modifier.padding(top = 15.dp))
-            HorizontalDivider(thickness = 0.3.dp, color = Color.divider_color)
+            Spacer(modifier = Modifier.padding(top = 24.dp))
             Row(
-                modifier = Modifier.height(44.dp)
+                modifier = Modifier.padding()
             ) {
                 for (i in 0..numberOfButton!!) {
                     Button(
                         modifier = Modifier.weight(numberOfButton + 1f),
+                        shape = RoundedCornerShape(8),
+                        contentPadding = PaddingValues(0.dp, 0.dp, 0.dp, 0.dp),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = Color.transparent,
-                            disabledContainerColor = Color.transparent
+                            containerColor = if (numberOfButton > 0 && i == 0) Color.grey_50 else Color.grey_900
                         ),
                         onClick = { onClickButton?.get(i)?.invoke() }) {
-                        Text(text = buttonString[i], color = Color.alert_button_color)
+                        Text(text = buttonString[i], color = if (numberOfButton > 0 && i == 0) Color.grey_300 else Color.white_100)
                     }
-                    if (i != numberOfButton) {
-                        VerticalDivider(thickness = 0.3.dp, color = Color.divider_color)
-                    }
+                    if (i != numberOfButton) Spacer(modifier = Modifier.padding(end = 9.dp))
                 }
             }
         }
@@ -75,5 +85,5 @@ fun CustomDialog(
 @Preview
 @Composable
 fun PreviewCustomDialog() {
-    CustomDialog("", buttonString = arrayListOf("1", "2", "3"))
+    CustomAlertDialog(value = "", buttonString = arrayListOf("1", "2"))
 }

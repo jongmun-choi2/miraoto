@@ -13,14 +13,14 @@ object Color {
     val grey_700 = Color(0xFF2f3237)
     val grey_800 = Color(0xFF24272a)
     val grey_900 = Color(0xFF1c1e20)
+    val grey_900_alpha_40 = Color(0x661c1e20)
 
     val red_500 = Color(0xFFDD2C2C)
 
     val green_500 = Color(0xFF2F3237)
 
+    val white = Color(0xFFFFFFFF)
+    val white_100 = Color(0xFFF7FAFC)
     val text_background = Color(0xFFF7F7F7)
-    val alert_background = Color(0xD1B3B3B3)
-    val divider_color = Color(0x8080808C)
-    val alert_button_color = Color(0xFF007AFF)
     val transparent = Color(0x00000000)
 }

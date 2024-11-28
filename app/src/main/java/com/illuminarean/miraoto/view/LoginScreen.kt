@@ -14,7 +14,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -23,12 +22,13 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.illuminarean.miraoto.R
-import com.illuminarean.miraoto.customCompose.CustomDialog
+import com.illuminarean.miraoto.customCompose.CustomAlertDialog
 import com.illuminarean.miraoto.customCompose.CustomFilledButton
 import com.illuminarean.miraoto.customCompose.CustomHeader
 import com.illuminarean.miraoto.customCompose.CustomOutlinedTextField
 import com.illuminarean.miraoto.customCompose.CustomText
 import com.illuminarean.miraoto.customCompose.TextFieldState
+import com.illuminarean.miraoto.ui.theme.Color
 import com.illuminarean.miraoto.utils.Utils.removeSpace
 import com.illuminarean.miraoto.viewmodel.LoginEvents
 import com.illuminarean.miraoto.viewmodel.LoginStates
@@ -144,14 +144,20 @@ fun LoginScreen(
         when (loginStates) {
             LoginStates.Init -> {}
             LoginStates.LoginError -> {
-                CustomDialog(
-                    modifier = Modifier.align(Alignment.Center),
-                    value = stringResource(id = R.string.alert_check_email_password),
-                    buttonString = arrayListOf(
-                        stringResource(id = R.string.confirm)
-                    ),
-                    onClickButton = arrayListOf({ loginViewModel.setLoginStates(LoginStates.Init) })
-                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(Color.grey_900_alpha_40)
+                ) {
+                    CustomAlertDialog(
+                        modifier = Modifier.align(Alignment.Center),
+                        value = stringResource(id = R.string.alert_check_email_password),
+                        buttonString = arrayListOf(
+                            stringResource(id = R.string.confirm)
+                        ),
+                        onClickButton = arrayListOf({ loginViewModel.setLoginStates(LoginStates.Init) })
+                    )
+                }
             }
         }
     }
