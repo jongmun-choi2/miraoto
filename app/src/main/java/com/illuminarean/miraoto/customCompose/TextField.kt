@@ -154,6 +154,7 @@ fun StandardOutlinedTextField(
     )
 }
 
+// 추후 수정 요함. 수정 후 해당 주석 제거 예정
 @Composable
 fun ReadOnlyOutlinedTextField(value: String) {
     OutlinedTextField(

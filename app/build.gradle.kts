@@ -28,6 +28,7 @@ android {
         debug {
             applicationIdSuffix = ".dev"
             isDebuggable = true
+            // Base Url 추후 수정 요함.
             buildConfigField("String", "SERVER_URL", "\"https://user-api-gw.dev.miraoto.jp\"")
         }
         release {

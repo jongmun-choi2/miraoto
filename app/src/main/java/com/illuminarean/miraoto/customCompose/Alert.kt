@@ -23,9 +23,9 @@ import com.illuminarean.miraoto.ui.theme.Color
 
 @Composable
 fun CustomAlertDialog(
-    title: String? = null,
     value: String,
     modifier: Modifier = Modifier,
+    title: String? = null,
     buttonString: ArrayList<String>? = null,
     onClickButton: ArrayList<() -> Unit>? = null
 ) {
@@ -70,6 +70,7 @@ fun CustomAlertDialog(
                         shape = RoundedCornerShape(8),
                         contentPadding = PaddingValues(0.dp, 0.dp, 0.dp, 0.dp),
                         colors = ButtonDefaults.buttonColors(
+                            // 디자인이 최대 버튼이 2개까지만 설계되어있어 해당 디자인에 맞게 버튼 색상을 설계
                             containerColor = if (numberOfButton > 0 && i == 0) Color.grey_50 else Color.grey_900
                         ),
                         onClick = { onClickButton?.get(i)?.invoke() }) {

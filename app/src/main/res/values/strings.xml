@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">miraoto_android</string>
+    <string name="app_name">miraoto</string>
 
     <!-- Login -->
     <string name="login">ログイン</string>
