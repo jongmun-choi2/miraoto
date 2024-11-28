@@ -31,6 +31,16 @@ android {
             // Base Url 추후 수정 요함.
             buildConfigField("String", "SERVER_URL", "\"https://user-api-gw.dev.miraoto.jp\"")
         }
+        create("qa") {
+            applicationIdSuffix = ".qa"
+            isDebuggable = false
+            buildConfigField("String", "SERVER_URL", "\"https://user-api-gw.dev.miraoto.jp\"")
+        }
+        create("stg") {
+            applicationIdSuffix = ".stg"
+            isDebuggable = false
+            buildConfigField("String", "SERVER_URL", "\"https://user-api-gw.dev.miraoto.jp\"")
+        }
         release {
             isMinifyEnabled = false
             buildConfigField("String", "SERVER_URL", "\"https://user-api-gw.dev.miraoto.jp\"")
