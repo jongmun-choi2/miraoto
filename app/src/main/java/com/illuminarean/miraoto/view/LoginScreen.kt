@@ -148,7 +148,7 @@ fun LoginScreen(
                     modifier = Modifier.align(Alignment.Center),
                     value = stringResource(id = R.string.alert_check_email_password),
                     buttonString = arrayListOf(
-                        stringResource(id = R.string.confirm), stringResource(id = R.string.confirm)
+                        stringResource(id = R.string.confirm)
                     ),
                     onClickButton = arrayListOf({ loginViewModel.setLoginStates(LoginStates.Init) })
                 )

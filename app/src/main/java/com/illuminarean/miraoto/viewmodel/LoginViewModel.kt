@@ -82,27 +82,6 @@ class LoginViewModel @Inject constructor(
         }
     }
 
-    fun checkSignUpEmail() {
-        viewModelScope.launch {
-            val response = repository.checkSignUpEmail(email.value)
-            try {
-                if (response.isSuccessful) {
-                    setLoginEvents(LoginEvents.ConfirmEmail)
-                } else {
-                    when (response.code()) {
-                        404 -> {
-                            setLoginStates(LoginStates.LoginError)
-                        }
-                    }
-                }
-            } catch (e: UnknownHostException) {
-                setLoginEvents(LoginEvents.Error(response.code(), response.errorBody().toString()))
-            } catch (e: SocketTimeoutException) {
-                setLoginEvents(LoginEvents.Error(response.code(), response.errorBody().toString()))
-            }
-        }
-    }
-
     fun setEmailTextFieldState(email: String?) {
         val emailState = when {
             email.isNullOrEmpty() -> TextFieldState.ACTIVE
