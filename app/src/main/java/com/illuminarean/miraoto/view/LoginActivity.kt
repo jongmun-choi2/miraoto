@@ -15,7 +15,8 @@ class LoginActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             LoginNavHost(
-                { moveMainActivity() }
+                moveMainScreen = { moveMainActivity() },
+                appFinish = { finishAffinity() }
             )
         }
     }

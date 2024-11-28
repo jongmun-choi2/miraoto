@@ -1,5 +1,6 @@
 package com.illuminarean.miraoto.view
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,7 +40,8 @@ fun LoginScreen(
     loginViewModel: LoginViewModel = hiltViewModel(),
     onClickResetPassword: () -> Unit,
     onClickSignUp: () -> Unit,
-    moveMainScreen: () -> Unit
+    moveMainScreen: () -> Unit,
+    appFinish: () -> Unit
 ) {
     val focusManager = LocalFocusManager.current
 
@@ -161,10 +163,13 @@ fun LoginScreen(
             }
         }
     }
+    BackHandler {
+        appFinish()
+    }
 }
 
 @Preview
 @Composable
 fun PreviewLoginScreen() {
-    LoginScreen(onClickResetPassword = {}, onClickSignUp = {}, moveMainScreen = {})
+    LoginScreen(onClickResetPassword = {}, onClickSignUp = {}, moveMainScreen = {}, appFinish = {})
 }

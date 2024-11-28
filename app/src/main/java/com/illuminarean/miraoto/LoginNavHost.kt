@@ -12,6 +12,7 @@ import com.illuminarean.miraoto.view.SplashScreen
 @Composable
 fun LoginNavHost(
     moveMainScreen: () -> Unit,
+    appFinish: () -> Unit,
     navController: NavHostController = rememberNavController(),
     startDestination: String = LoginScreen.Splash.route
 ) {
@@ -42,6 +43,9 @@ fun LoginNavHost(
                 },
                 moveMainScreen = {
                     moveMainScreen()
+                },
+                appFinish = {
+                    appFinish()
                 }
             )
         }
