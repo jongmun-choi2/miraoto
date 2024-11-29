@@ -64,7 +64,7 @@ fun LoginScreen(
                 .background(Color.white)
                 .safeContentPadding()
         ) {
-            CustomHeader(headerTitle = null, isClose = true, onClick = {})
+            CustomHeader(headerTitle = null, onClick = {})
             Column(
                 modifier = Modifier.padding(start = 20.dp, top = 40.dp, end = 20.dp)
             ) {
