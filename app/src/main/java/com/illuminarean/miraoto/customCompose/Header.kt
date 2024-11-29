@@ -25,20 +25,20 @@ import com.illuminarean.miraoto.ui.theme.Color
 @Composable
 fun CustomHeader(
     @StringRes headerTitle: Int?,
-    isClose: Boolean? = null,
+    headerIconType: HeaderIconType = HeaderIconType.NOT_THING,
     onClick: () -> Unit = {}) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = 16.dp, top = 11.dp, bottom = 11.dp)
     ) {
-        if (isClose != null) {
+        if (headerIconType != HeaderIconType.NOT_THING) {
             IconButton(
                 onClick = { onClick() },
                 modifier = Modifier.size(24.dp)
             ) {
                 Icon(
-                    painter = if (isClose) painterResource(id = R.drawable.ic_close) else painterResource(
+                    painter = if (headerIconType == HeaderIconType.CLOSE) painterResource(id = R.drawable.ic_close) else painterResource(
                         id = R.drawable.ic_arrow_left
                     ),
                     contentDescription = null
@@ -61,7 +61,9 @@ fun CustomHeader(
 @Preview
 @Composable
 fun PreviewHeader() {
-    CustomHeader(headerTitle = null, false) {
+    CustomHeader(headerTitle = null) {}
+}
 
-    }
+enum class HeaderIconType {
+    NOT_THING, CLOSE, ARROW
 }
