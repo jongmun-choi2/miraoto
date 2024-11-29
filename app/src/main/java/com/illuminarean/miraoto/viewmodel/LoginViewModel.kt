@@ -5,8 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.illuminarean.miraoto.customCompose.TextFieldState
 import com.illuminarean.miraoto.model.LoginRequest
 import com.illuminarean.miraoto.repository.LoginRepository
-import com.illuminarean.miraoto.utils.Utils.checkEmail
-import com.illuminarean.miraoto.utils.Utils.checkPassword
+import com.illuminarean.miraoto.utils.Utils.setEmailTextFieldState
+import com.illuminarean.miraoto.utils.Utils.setPasswordTextFieldState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -83,23 +83,12 @@ class LoginViewModel @Inject constructor(
         }
     }
 
-    fun setEmailTextFieldState(email: String?) {
-        val emailState = when {
-            email.isNullOrEmpty() -> TextFieldState.ACTIVE
-            email.checkEmail() -> TextFieldState.CONFIRM
-            else -> TextFieldState.ERROR
-
-        }
-        setLoginTextFieldState(Pair(emailState, loginTextFieldState.value.second))
+    fun setEmailState(email: String) {
+        setLoginTextFieldState(Pair(setEmailTextFieldState(email), loginTextFieldState.value.second))
     }
 
-    fun setPasswordTextFieldState(password: String?) {
-        val passwordState = when {
-            password.isNullOrEmpty() -> TextFieldState.ACTIVE
-            password.checkPassword() -> TextFieldState.CONFIRM
-            else -> TextFieldState.ERROR
-        }
-        setLoginTextFieldState(Pair(loginTextFieldState.value.first, passwordState))
+    fun setPasswordState(password: String) {
+        setLoginTextFieldState(Pair(loginTextFieldState.value.first, setPasswordTextFieldState(password)))
     }
 }
 

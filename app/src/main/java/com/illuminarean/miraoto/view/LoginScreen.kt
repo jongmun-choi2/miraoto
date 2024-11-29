@@ -84,9 +84,9 @@ fun LoginScreen(
                     maxLength = 50,
                     keyboardType = KeyboardType.Email,
                     onChangeText = { newValue ->
-                        val newEmail = newValue.removeSpace()
-                        loginViewModel.setEmailTextFieldState(newEmail)
-                        loginViewModel.setEmail(newEmail.toString())
+                        val newEmail = newValue.removeSpace() ?: ""
+                        loginViewModel.setEmailState(newEmail)
+                        loginViewModel.setEmail(newEmail)
                     }
                 )
                 Spacer(modifier = Modifier.padding(top = 24.dp))
@@ -97,9 +97,9 @@ fun LoginScreen(
                     maxLength = 20,
                     keyboardType = KeyboardType.Password,
                     onChangeText = { newValue ->
-                        val newPassword = newValue.removeSpace()
-                        loginViewModel.setPasswordTextFieldState(newPassword)
-                        loginViewModel.setPassword(newPassword.toString())
+                        val newPassword = newValue.removeSpace() ?: ""
+                        loginViewModel.setPasswordState(newPassword)
+                        loginViewModel.setPassword(newPassword)
                     }
                 )
                 Spacer(modifier = Modifier.padding(top = 40.dp))
