@@ -11,6 +11,8 @@
 
     <!-- ResetPassword -->
     <string name="reset_password_content">再設定リンクがメールに送信されます。</string>
+    <string name="incorrect_email_format">メールアドレスの形式が正しくありません。</string>
+    <string name="not_register_email">登録されていないメールアドレスです。 メールアドレスを再度確認してください。</string>
     <string name="send_button">送信</string>
     <string name="reset_pw_send_email_content">パスワードの再設定リンクを送信しました。\nメールボックスをご確認ください。</string>
     <string name="reset_pw_send_email_limit_20">リンクの有効時間は20分です。</string>

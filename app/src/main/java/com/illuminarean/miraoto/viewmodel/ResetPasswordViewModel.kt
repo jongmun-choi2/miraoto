@@ -1,0 +1,77 @@
+package com.illuminarean.miraoto.viewmodel
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.illuminarean.miraoto.customCompose.TextFieldState
+import com.illuminarean.miraoto.repository.LoginRepository
+import com.illuminarean.miraoto.utils.Utils.setEmailTextFieldState
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import java.net.SocketTimeoutException
+import java.net.UnknownHostException
+import javax.inject.Inject
+
+@HiltViewModel
+class ResetPasswordViewModel @Inject constructor(
+    private val repository: LoginRepository
+) : ViewModel() {
+
+    private val _email = MutableStateFlow("")
+    val email: StateFlow<String> = _email.asStateFlow()
+
+    private val _emailState = MutableStateFlow(TextFieldState.ACTIVE)
+    val emailState: StateFlow<TextFieldState> = _emailState.asStateFlow()
+
+    private val _resetPasswordEvents = MutableSharedFlow<ResetPasswordEvents>()
+    val resetPasswordEvents: SharedFlow<ResetPasswordEvents> = _resetPasswordEvents.asSharedFlow()
+
+    fun setEmail(email: String) {
+        _email.value = email
+    }
+
+    fun setEmailState(email: String) {
+        _emailState.value = setEmailTextFieldState(email)
+    }
+
+    fun setResetPasswordEvents(events: ResetPasswordEvents) {
+        viewModelScope.launch {
+            _resetPasswordEvents.emit(events)
+        }
+    }
+
+    fun checkResetEmail() {
+        viewModelScope.launch {
+            val response = repository.checkResetEmail(email.value)
+            try {
+                if (response.isSuccessful) {
+                    setResetPasswordEvents(ResetPasswordEvents.SendEmail)
+                } else {
+                    when (response.code()) {
+                        404 -> {
+                            setResetPasswordEvents(ResetPasswordEvents.NotRegisterEmail)
+                        }
+                    }
+                }
+            } catch (e: UnknownHostException) {
+                setResetPasswordEvents(ResetPasswordEvents.Error(response.code(), response.errorBody().toString()))
+            } catch (e: SocketTimeoutException) {
+                setResetPasswordEvents(ResetPasswordEvents.Error(response.code(), response.errorBody().toString()))
+            }
+        }
+    }
+}
+
+sealed class ResetPasswordEvents {
+    data object Init : ResetPasswordEvents()
+    data object NotRegisterEmail : ResetPasswordEvents()
+    data object SendEmail : ResetPasswordEvents()
+    data object ConfirmEmail : ResetPasswordEvents()
+    data object SuccessResetPassword : ResetPasswordEvents()
+    data class Error(val errorCode: Int, val errorMessage: String) : ResetPasswordEvents()
+}

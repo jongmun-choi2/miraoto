@@ -3,7 +3,6 @@ package com.illuminarean.miraoto.view
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,10 +11,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -27,22 +24,35 @@ import com.illuminarean.miraoto.customCompose.CustomOutlinedTextField
 import com.illuminarean.miraoto.customCompose.CustomText
 import com.illuminarean.miraoto.customCompose.HeaderIconType
 import com.illuminarean.miraoto.customCompose.TextFieldState
-import com.illuminarean.miraoto.viewmodel.LoginViewModel
+import com.illuminarean.miraoto.ui.theme.Color
+import com.illuminarean.miraoto.utils.Utils.removeSpace
+import com.illuminarean.miraoto.viewmodel.ResetPasswordEvents
+import com.illuminarean.miraoto.viewmodel.ResetPasswordViewModel
 
 @Composable
 fun CheckEmailVerificationScreen(
     isSignUp: Boolean,
     onClickBackButton: () -> Unit,
     onClickSendEmailButton: () -> Unit,
-    viewModel: LoginViewModel = hiltViewModel()
+    viewModel: ResetPasswordViewModel = hiltViewModel()
 ) {
+    val focusManager = LocalFocusManager.current
+
     val email: String by viewModel.email.collectAsStateWithLifecycle()
-    val loginTextFieldState: Pair<TextFieldState, TextFieldState> by viewModel.loginTextFieldState.collectAsStateWithLifecycle()
+    val emailState: TextFieldState by viewModel.emailState.collectAsStateWithLifecycle()
+    val resetPasswordEvents: ResetPasswordEvents by viewModel.resetPasswordEvents.collectAsStateWithLifecycle(ResetPasswordEvents.Init)
+
+    when(resetPasswordEvents) {
+        ResetPasswordEvents.SendEmail -> {
+            onClickSendEmailButton()
+        }
+        else -> {}
+    }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(Color.white)
             .safeContentPadding()
     ) {
         CustomHeader(
@@ -58,26 +68,39 @@ fun CheckEmailVerificationScreen(
         ) {
             Column {
                 CustomText(
-                    value = stringResource(id = if (isSignUp) R.string.signup_email_content else R.string.reset_password_content),
+                    value = R.string.reset_password_content,
                     textSize = 16
                 )
                 Spacer(modifier = Modifier.padding(top = 32.dp))
                 CustomOutlinedTextField(
                     value = email,
                     placeHolder = R.string.enter_email,
-                    state = loginTextFieldState.first,
-                    onChangeText = {
-
+                    state = if (resetPasswordEvents == ResetPasswordEvents.NotRegisterEmail) TextFieldState.ERROR else emailState,
+                    onChangeText = { newValue ->
+                        val newEmail = newValue.removeSpace() ?: ""
+                        viewModel.setResetPasswordEvents(ResetPasswordEvents.Init)
+                        viewModel.setEmail(newEmail)
+                        viewModel.setEmailState(newEmail)
                     }
                 )
+                Spacer(modifier = Modifier.padding(top = 5.dp))
+                if (emailState == TextFieldState.ERROR || resetPasswordEvents == ResetPasswordEvents.NotRegisterEmail) {
+                    CustomText(
+                        value =
+                        if (emailState == TextFieldState.ERROR) R.string.incorrect_email_format else R.string.not_register_email,
+                        textSize = 12,
+                        textColor = Color.red_500
+                    )
+                }
             }
             Column {
                 CustomFilledButton(
                     modifier = Modifier.fillMaxWidth(),
                     onClick = {
-
+                        focusManager.clearFocus()
+                        viewModel.checkResetEmail()
                     },
-                    enabled = loginTextFieldState.first == TextFieldState.CONFIRM,
+                    enabled = emailState == TextFieldState.CONFIRM && resetPasswordEvents != ResetPasswordEvents.NotRegisterEmail,
                     text = R.string.send_button,
                     textSize = 14
                 )
