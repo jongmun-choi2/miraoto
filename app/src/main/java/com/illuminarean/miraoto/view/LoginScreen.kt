@@ -29,6 +29,7 @@ import com.illuminarean.miraoto.customCompose.CustomFilledButton
 import com.illuminarean.miraoto.customCompose.CustomHeader
 import com.illuminarean.miraoto.customCompose.CustomOutlinedTextField
 import com.illuminarean.miraoto.customCompose.CustomText
+import com.illuminarean.miraoto.customCompose.HeaderIconType
 import com.illuminarean.miraoto.customCompose.TextFieldState
 import com.illuminarean.miraoto.ui.theme.Color
 import com.illuminarean.miraoto.utils.Utils.removeSpace
@@ -64,7 +65,7 @@ fun LoginScreen(
                 .background(Color.white)
                 .safeContentPadding()
         ) {
-            CustomHeader(headerTitle = null, onClick = {})
+            CustomHeader(headerTitle = null, headerIconType = HeaderIconType.CLOSE, onClick = {})
             Column(
                 modifier = Modifier.padding(start = 20.dp, top = 40.dp, end = 20.dp)
             ) {
