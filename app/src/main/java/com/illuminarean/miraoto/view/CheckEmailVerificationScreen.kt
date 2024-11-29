@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -76,6 +77,7 @@ fun CheckEmailVerificationScreen(
                     value = email,
                     placeHolder = R.string.enter_email,
                     state = if (resetPasswordEvents == ResetPasswordEvents.NotRegisterEmail) TextFieldState.ERROR else emailState,
+                    keyboardType = KeyboardType.Email,
                     onChangeText = { newValue ->
                         val newEmail = newValue.removeSpace() ?: ""
                         viewModel.setResetPasswordEvents(ResetPasswordEvents.Init)
