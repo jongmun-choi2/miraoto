@@ -1,6 +1,7 @@
 package com.illuminarean.miraoto.utils
 
 import android.util.Patterns
+import com.illuminarean.miraoto.customCompose.TextFieldState
 import java.util.regex.Pattern
 
 object Utils {
@@ -17,5 +18,21 @@ object Utils {
 
     fun String?.removeSpace(): String? {
         return this?.replace(" ", "")
+    }
+
+    fun setEmailTextFieldState(email: String?): TextFieldState {
+        return when {
+            email.isNullOrEmpty() -> TextFieldState.ACTIVE
+            email.checkEmail() -> TextFieldState.CONFIRM
+            else -> TextFieldState.ERROR
+        }
+    }
+
+    fun setPasswordTextFieldState(password: String?): TextFieldState {
+        return when {
+            password.isNullOrEmpty() -> TextFieldState.ACTIVE
+            password.checkPassword() -> TextFieldState.CONFIRM
+            else -> TextFieldState.ERROR
+        }
     }
 }

@@ -13,4 +13,10 @@ interface ApiService {
      */
     @POST("/api/v1/auth/login")
     suspend fun login(@Body loginInfo: LoginRequest): Response<LoginResponse>
+
+    /**
+     * 비밀번호 재설정 시 이메일 확인
+     */
+    @POST("/api/v1/auth/password/reset")
+    suspend fun checkResetEmail(@Body email: String): Response<com.illuminarean.miraoto.model.Response>
 }

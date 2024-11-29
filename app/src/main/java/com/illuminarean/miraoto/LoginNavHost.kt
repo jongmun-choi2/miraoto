@@ -1,5 +1,8 @@
 package com.illuminarean.miraoto
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -7,6 +10,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.illuminarean.miraoto.view.CheckEmailVerificationScreen
 import com.illuminarean.miraoto.view.LoginScreen
+import com.illuminarean.miraoto.view.SendEmailScreen
 import com.illuminarean.miraoto.view.SplashScreen
 
 @Composable
@@ -50,8 +54,31 @@ fun LoginNavHost(
                 }
             )
         }
-        composable(LoginScreen.CheckEmailVerification.route) {
-            CheckEmailVerificationScreen()
+        composable(
+            route = LoginScreen.CheckEmailVerification.route,
+            enterTransition = { slideInHorizontally(initialOffsetX = { 1000 }, animationSpec = tween(500)) },
+            exitTransition = { slideOutHorizontally(targetOffsetX = { 1000 }, animationSpec = tween(500)) }
+        ) {
+            CheckEmailVerificationScreen(
+                isSignUp = isSignUp,
+                onClickBackButton = {
+                    navController.navigate(LoginScreen.Login.route) {
+                        launchSingleTop = true
+                        popUpTo(LoginScreen.Login.route) { inclusive = true }
+                    }
+                },
+                onClickSendEmailButton = {
+                    navController.navigate(LoginScreen.ConfirmEmail.route) {
+                        launchSingleTop = true
+                        popUpTo(LoginScreen.Login.route) { inclusive = true }
+                    }
+                }
+            )
+        }
+        composable(LoginScreen.ConfirmEmail.route) {
+            SendEmailScreen(isSignUp) {
+
+            }
         }
     }
 }
