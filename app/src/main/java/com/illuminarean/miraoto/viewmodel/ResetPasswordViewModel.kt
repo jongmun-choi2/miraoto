@@ -3,7 +3,9 @@ package com.illuminarean.miraoto.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.illuminarean.miraoto.customCompose.TextFieldState
+import com.illuminarean.miraoto.model.SetNewPasswordRequest
 import com.illuminarean.miraoto.repository.LoginRepository
+import com.illuminarean.miraoto.utils.Utils.checkPassword
 import com.illuminarean.miraoto.utils.Utils.setEmailTextFieldState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -28,6 +30,12 @@ class ResetPasswordViewModel @Inject constructor(
     private val _emailState = MutableStateFlow(TextFieldState.ACTIVE)
     val emailState: StateFlow<TextFieldState> = _emailState.asStateFlow()
 
+    private val _password = MutableStateFlow<Pair<String, String>>(Pair("", ""))
+    val password: StateFlow<Pair<String, String>> = _password.asStateFlow()
+
+    private val _passwordState = MutableStateFlow<Pair<TextFieldState, TextFieldState>>(Pair(TextFieldState.ACTIVE, TextFieldState.ACTIVE))
+    val passwordState: StateFlow<Pair<TextFieldState, TextFieldState>> = _passwordState.asStateFlow()
+
     private val _resetPasswordEvents = MutableSharedFlow<ResetPasswordEvents>()
     val resetPasswordEvents: SharedFlow<ResetPasswordEvents> = _resetPasswordEvents.asSharedFlow()
 
@@ -37,6 +45,30 @@ class ResetPasswordViewModel @Inject constructor(
 
     fun setEmailState(email: String) {
         _emailState.value = setEmailTextFieldState(email)
+    }
+
+    fun setPassword(newPassword: Pair<String?, String?>) {
+        _password.value = Pair(
+            if (newPassword.first == null) password.value.first else newPassword.first.toString(),
+            if (newPassword.second == null) password.value.second else newPassword.second.toString()
+        )
+        setPasswordState()
+    }
+
+    fun setPasswordState() {
+        _passwordState.value = Pair(
+            when {
+                password.value.first.isEmpty() -> TextFieldState.ACTIVE
+                password.value.first.checkPassword() -> TextFieldState.CONFIRM
+                !password.value.first.checkPassword() -> TextFieldState.ERROR
+                else -> TextFieldState.ACTIVE
+            },
+            when {
+                password.value.second.isEmpty() -> TextFieldState.ACTIVE
+                password.value.first == password.value.second -> TextFieldState.CONFIRM
+                else -> TextFieldState.ERROR
+            }
+        )
     }
 
     fun setResetPasswordEvents(events: ResetPasswordEvents) {
