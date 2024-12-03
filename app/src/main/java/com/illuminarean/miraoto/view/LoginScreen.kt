@@ -156,9 +156,7 @@ fun LoginScreen(
                     CustomAlertDialog(
                         modifier = Modifier.align(Alignment.Center),
                         value = R.string.alert_check_email_password,
-                        buttonString = arrayListOf(
-                            stringResource(id = R.string.confirm)
-                        ),
+                        buttonString = arrayListOf(R.string.confirm),
                         onClickButton = arrayListOf({ loginViewModel.setLoginStates(LoginStates.Init) })
                     )
                 }

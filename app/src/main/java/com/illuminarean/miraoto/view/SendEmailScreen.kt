@@ -132,11 +132,7 @@ fun SendEmailScreen(
                         ResetPasswordEvents.ResendEmail -> R.string.resend_email
                         else -> R.string.reset_password_settings
                     },
-                    buttonString = if (events == ResetPasswordEvents.ClickClose) arrayListOf(
-                        stringResource(id = R.string.cancel, R.string.confirm)
-                    ) else arrayListOf(
-                        stringResource(id = R.string.confirm)
-                    ),
+                    buttonString = if (events == ResetPasswordEvents.ClickClose) arrayListOf(R.string.cancel, R.string.confirm) else arrayListOf(R.string.confirm),
                     onClickButton = if (events == ResetPasswordEvents.ClickClose) arrayListOf(
                         { onClickAlert(ResetPasswordEvents.Init) }, { onClickAlert(ResetPasswordEvents.MoveToLogin) }
                     ) else arrayListOf({ onClickAlert(ResetPasswordEvents.Init) })
