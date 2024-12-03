@@ -4,6 +4,9 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -11,7 +14,10 @@ import androidx.navigation.compose.rememberNavController
 import com.illuminarean.miraoto.view.CheckEmailVerificationScreen
 import com.illuminarean.miraoto.view.LoginScreen
 import com.illuminarean.miraoto.view.SendEmailScreen
+import com.illuminarean.miraoto.view.SetNewPasswordScreen
 import com.illuminarean.miraoto.view.SplashScreen
+import com.illuminarean.miraoto.viewmodel.ResetPasswordEvents
+import com.illuminarean.miraoto.viewmodel.ResetPasswordViewModel
 
 @Composable
 fun LoginNavHost(
@@ -75,10 +81,57 @@ fun LoginNavHost(
                 }
             )
         }
-        composable(LoginScreen.ConfirmEmail.route) {
-            SendEmailScreen(isSignUp) {
-
+        composable(
+            route = LoginScreen.ConfirmEmail.route,
+            enterTransition = {
+                slideInHorizontally(
+                    initialOffsetX = { 1000 },
+                    animationSpec = tween(500)
+                )
+            },
+            exitTransition = {
+                slideOutHorizontally(
+                    targetOffsetX = { 1000 },
+                    animationSpec = tween(500)
+                )
             }
+        ) { backStackEntry ->
+            val parentEntry = remember(backStackEntry) {
+                navController.getBackStackEntry(LoginScreen.CheckEmailVerification.route)
+            }
+            val viewModel = hiltViewModel<ResetPasswordViewModel>(parentEntry)
+            val email = viewModel.email.collectAsStateWithLifecycle()
+            val events = viewModel.resetPasswordEvents.collectAsStateWithLifecycle(ResetPasswordEvents.Init)
+
+
+            when (events.value) {
+                ResetPasswordEvents.ConfirmEmail -> {
+                    navController.navigate(LoginScreen.SetPassword.route) {
+                        launchSingleTop = true
+                    }
+                }
+                ResetPasswordEvents.MoveToLogin -> {
+                    navController.navigate(LoginScreen.SetPassword.route) {
+                        launchSingleTop = true
+                    }
+                }
+                else -> {}
+            }
+
+            SendEmailScreen(
+                isSignUp =  isSignUp,
+                email = email.value,
+                events = events.value,
+                checkResetEmail = viewModel::checkResetEmail,
+                confirmResetEmail = viewModel::confirmResetEmail,
+                onClickBackButton = {
+                    viewModel.setResetPasswordEvents(ResetPasswordEvents.ClickClose)
+                },
+                onClickAlert = { viewModel.setResetPasswordEvents(it) }
+            )
+        }
+        composable(route = LoginScreen.SetPassword.route) {
+            SetNewPasswordScreen()
         }
     }
 }
