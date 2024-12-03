@@ -45,16 +45,37 @@ class ResetPasswordViewModel @Inject constructor(
         }
     }
 
-    fun checkResetEmail() {
+    fun checkResetEmail(resendEmail: Boolean = false) {
         viewModelScope.launch {
             val response = repository.checkResetEmail(email.value)
             try {
                 if (response.isSuccessful) {
-                    setResetPasswordEvents(ResetPasswordEvents.SendEmail)
+                    if (resendEmail) setResetPasswordEvents(ResetPasswordEvents.SendEmail) else setResetPasswordEvents(ResetPasswordEvents.ResendEmail)
                 } else {
                     when (response.code()) {
                         404 -> {
                             setResetPasswordEvents(ResetPasswordEvents.NotRegisterEmail)
+                        }
+                    }
+                }
+            } catch (e: UnknownHostException) {
+                setResetPasswordEvents(ResetPasswordEvents.Error(response.code(), response.errorBody().toString()))
+            } catch (e: SocketTimeoutException) {
+                setResetPasswordEvents(ResetPasswordEvents.Error(response.code(), response.errorBody().toString()))
+            }
+        }
+    }
+
+    fun confirmResetEmail() {
+        viewModelScope.launch {
+            val response = repository.confirmResetEmail(email.value)
+            try {
+                if (response.isSuccessful) {
+                    setResetPasswordEvents(ResetPasswordEvents.ConfirmEmail)
+                } else {
+                    when (response.code()) {
+                        400 -> {
+                            setResetPasswordEvents(ResetPasswordEvents.NotConfirmEmail)
                         }
                     }
                 }
@@ -74,4 +95,10 @@ sealed class ResetPasswordEvents {
     data object ConfirmEmail : ResetPasswordEvents()
     data object SuccessResetPassword : ResetPasswordEvents()
     data class Error(val errorCode: Int, val errorMessage: String) : ResetPasswordEvents()
+
+    // Alert
+    data object ResendEmail : ResetPasswordEvents()
+    data object NotConfirmEmail : ResetPasswordEvents()
+    data object ClickClose : ResetPasswordEvents()
+    data object MoveToLogin : ResetPasswordEvents()
 }
