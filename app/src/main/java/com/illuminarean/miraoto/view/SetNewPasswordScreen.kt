@@ -1,15 +1,130 @@
 package com.illuminarean.miraoto.view
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.illuminarean.miraoto.R
+import com.illuminarean.miraoto.customCompose.CustomAlertDialog
+import com.illuminarean.miraoto.customCompose.CustomFilledButton
+import com.illuminarean.miraoto.customCompose.CustomHeader
+import com.illuminarean.miraoto.customCompose.CustomOutlinedTextField
+import com.illuminarean.miraoto.customCompose.CustomText
+import com.illuminarean.miraoto.customCompose.HeaderIconType
+import com.illuminarean.miraoto.customCompose.TextFieldState
+import com.illuminarean.miraoto.ui.theme.Color
+import com.illuminarean.miraoto.utils.Utils.removeSpace
+import com.illuminarean.miraoto.viewmodel.ResetPasswordEvents
 
 @Composable
-fun SetNewPasswordScreen() {
+fun SetNewPasswordScreen(
+    password: Pair<String, String>,
+    passwordStates: Pair<TextFieldState, TextFieldState>,
+    setPassword: (Pair<String?, String?>) -> Unit,
+    events:ResetPasswordEvents,
+    onClickBackButton: () -> Unit,
+    onClickSetPassword: () -> Unit,
+    onClickAlert: (ResetPasswordEvents) -> Unit
+) {
 
+    val focusManager = LocalFocusManager.current
+
+    Box {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color.white)
+                .safeContentPadding()
+        ) {
+            CustomHeader(
+                headerTitle = R.string.setting_new_password,
+                headerIconType = HeaderIconType.CLOSE,
+                onClick = onClickBackButton
+            )
+            Column(
+                modifier = Modifier
+                    .padding(horizontal = 20.dp, vertical = 40.dp)
+                    .fillMaxHeight(),
+                verticalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column {
+                    CustomText(value = R.string.setting_new_password_content, textSize = 16)
+                    Spacer(modifier = Modifier.padding(top = 32.dp))
+                    CustomOutlinedTextField(
+                        value = password.first,
+                        placeHolder = R.string.setting_new_password_content,
+                        state = passwordStates.first,
+                        onChangeText = { newValue ->
+                            val newPassword = newValue.removeSpace() ?: ""
+                            setPassword(Pair(newPassword, null))
+                        }
+                    )
+                    Spacer(modifier = Modifier.padding(top = 4.dp))
+                    CustomText(value = stringResource(id = R.string.password_guideline), textSize = 12,
+                        textColor = if (passwordStates.first == TextFieldState.ERROR) Color.red_500 else Color.grey_100)
+                    Spacer(modifier = Modifier.padding(top = 24.dp))
+                    CustomOutlinedTextField(
+                        value = password.second,
+                        placeHolder = R.string.reenter_password,
+                        state = passwordStates.second,
+                        onChangeText = { newValue ->
+                            val newPassword = newValue.removeSpace() ?: ""
+                            setPassword(Pair(null, newPassword))
+                        }
+                    )
+                    Spacer(modifier = Modifier.padding(top = 4.dp))
+                    if (passwordStates.second == TextFieldState.ERROR) {
+                        CustomText(value = stringResource(id = R.string.not_match_password), textSize = 12, textColor = Color.red_500)
+                    }
+                }
+                CustomFilledButton(
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = {
+                        focusManager.clearFocus()
+                        onClickSetPassword()
+                    },
+                    enabled = passwordStates.first == TextFieldState.CONFIRM && passwordStates.second == TextFieldState.CONFIRM,
+                    text = R.string.complete,
+                    textSize = 14
+                )
+            }
+        }
+        if (events == ResetPasswordEvents.ClickClose) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.grey_900_alpha_40)
+            ) {
+                CustomAlertDialog(
+                    modifier = Modifier.align(Alignment.Center),
+                    value = R.string.reset_password_settings,
+                    buttonString = arrayListOf(
+                        R.string.cancel, R.string.confirm
+                    ),
+                    onClickButton = arrayListOf(
+                        { onClickAlert(ResetPasswordEvents.Init) }, { onClickAlert(ResetPasswordEvents.MoveToLogin) }
+                    )
+                )
+            }
+        }
+    }
 }
 
 @Preview
 @Composable
 fun PreviewSetNewPasswordScreen() {
-    SetNewPasswordScreen()
+    SetNewPasswordScreen(Pair("",""), Pair(TextFieldState.ACTIVE, TextFieldState.ACTIVE), {}, ResetPasswordEvents.Init, {}, {}, {})
 }

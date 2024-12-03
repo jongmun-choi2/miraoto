@@ -18,7 +18,13 @@
     <string name="reset_pw_send_email_limit_20">リンクの有効時間は20分です。</string>
     <string name="set_new_password">新しいパスワード入力</string>
     <string name="resend">再送信</string>
+    <string name="setting_new_password">新しいパスワードの設定</string>
+    <string name="setting_new_password_content">新しいパスワードを入力してください。</string>
+    <string name="password_guideline">半角英文字、数字、特殊文字の組み合わせ 8~20文字</string>
+    <string name="reenter_password">パスワードを再入力してください。</string>
     <string name="reset_pw_completed_content">パスワードの再設定が完了しました。\n新しいパスワードでログインしてください。</string>
+    <string name="not_match_password">パスワードが一致しません。</string>
+    <string name="complete">完了</string>
 
     <!-- SignUp Email -->
     <string name="signup_email_content">ようこそ!\n会員登録にはメール認証が必要です。</string>
