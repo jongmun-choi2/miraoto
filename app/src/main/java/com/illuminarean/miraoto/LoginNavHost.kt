@@ -62,21 +62,29 @@ fun LoginNavHost(
         }
         composable(
             route = LoginScreen.CheckEmailVerification.route,
-            enterTransition = { slideInHorizontally(initialOffsetX = { 1000 }, animationSpec = tween(500)) },
-            exitTransition = { slideOutHorizontally(targetOffsetX = { 1000 }, animationSpec = tween(500)) }
+            enterTransition = {
+                slideInHorizontally(
+                    initialOffsetX = { 1000 },
+                    animationSpec = tween(500)
+                )
+            },
+            exitTransition = {
+                slideOutHorizontally(
+                    targetOffsetX = { 1000 },
+                    animationSpec = tween(500)
+                )
+            }
         ) {
             CheckEmailVerificationScreen(
                 isSignUp = isSignUp,
                 onClickBackButton = {
                     navController.navigate(LoginScreen.Login.route) {
                         launchSingleTop = true
-                        popUpTo(LoginScreen.Login.route) { inclusive = true }
                     }
                 },
                 onClickSendEmailButton = {
                     navController.navigate(LoginScreen.ConfirmEmail.route) {
                         launchSingleTop = true
-                        popUpTo(LoginScreen.Login.route) { inclusive = true }
                     }
                 }
             )
