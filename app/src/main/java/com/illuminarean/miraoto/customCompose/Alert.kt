@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -27,7 +28,7 @@ fun CustomAlertDialog(
     @StringRes value: Int,
     modifier: Modifier = Modifier,
     @StringRes title: Int? = null,
-    buttonString: ArrayList<String>? = null,
+    buttonString: ArrayList<Int>? = null,
     onClickButton: ArrayList<() -> Unit>? = null
 ) {
     val numberOfButton = buttonString?.size?.minus(1)
@@ -75,7 +76,7 @@ fun CustomAlertDialog(
                             containerColor = if (numberOfButton > 0 && i == 0) Color.grey_50 else Color.grey_900
                         ),
                         onClick = { onClickButton?.get(i)?.invoke() }) {
-                        Text(text = buttonString[i], color = if (numberOfButton > 0 && i == 0) Color.grey_300 else Color.white_100)
+                        Text(text = stringResource(id = buttonString[i]), color = if (numberOfButton > 0 && i == 0) Color.grey_300 else Color.white_100)
                     }
                     if (i != numberOfButton) Spacer(modifier = Modifier.padding(end = 9.dp))
                 }
