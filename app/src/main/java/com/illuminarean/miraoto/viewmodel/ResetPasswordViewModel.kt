@@ -53,7 +53,7 @@ class ResetPasswordViewModel @Inject constructor(
                     if (resendEmail) setResetPasswordEvents(ResetPasswordEvents.SendEmail) else setResetPasswordEvents(ResetPasswordEvents.ResendEmail)
                 } else {
                     when (response.code()) {
-                        404 -> {
+                        401 -> {
                             setResetPasswordEvents(ResetPasswordEvents.NotRegisterEmail)
                         }
                     }
@@ -74,8 +74,35 @@ class ResetPasswordViewModel @Inject constructor(
                     setResetPasswordEvents(ResetPasswordEvents.ConfirmEmail)
                 } else {
                     when (response.code()) {
-                        400 -> {
+                        401 -> {
                             setResetPasswordEvents(ResetPasswordEvents.NotConfirmEmail)
+                        }
+                        429 -> {
+                            setResetPasswordEvents(ResetPasswordEvents.NotRegisterEmail)
+                        }
+                    }
+                }
+            } catch (e: UnknownHostException) {
+                setResetPasswordEvents(ResetPasswordEvents.Error(response.code(), response.errorBody().toString()))
+            } catch (e: SocketTimeoutException) {
+                setResetPasswordEvents(ResetPasswordEvents.Error(response.code(), response.errorBody().toString()))
+            }
+        }
+    }
+
+    fun setNewPassword() {
+        viewModelScope.launch {
+            val response = repository.setNewPassword(SetNewPasswordRequest(email = email.value, password = password.value.first, confirm_password = password.value.second))
+            try {
+                if (response.isSuccessful) {
+                    setResetPasswordEvents(ResetPasswordEvents.SuccessResetPassword)
+                } else {
+                    when (response.code()) {
+                        401 -> {
+                            setResetPasswordEvents(ResetPasswordEvents.NotConfirmEmail)
+                        }
+                        429 -> {
+                            setResetPasswordEvents(ResetPasswordEvents.NotRegisterEmail)
                         }
                     }
                 }
