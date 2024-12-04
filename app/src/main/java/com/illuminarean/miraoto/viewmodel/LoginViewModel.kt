@@ -69,8 +69,7 @@ class LoginViewModel @Inject constructor(
                     setLoginEvents(LoginEvents.LoginSuccess)
                 } else {
                     when (response.code()) {
-                        // 백엔드 작업 후 수정해야함.
-                        404 -> {
+                        401 -> {
                             setLoginStates(LoginStates.LoginError)
                         }
                     }

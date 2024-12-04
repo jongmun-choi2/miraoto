@@ -1,8 +1,10 @@
 package com.illuminarean.miraoto.repository
 
+import com.illuminarean.miraoto.model.CheckResetEmailResponse
 import com.illuminarean.miraoto.model.EmailRequest
 import com.illuminarean.miraoto.model.LoginRequest
 import com.illuminarean.miraoto.model.LoginResponse
+import com.illuminarean.miraoto.model.ResetEmailVerificationRequest
 import com.illuminarean.miraoto.model.SetNewPasswordRequest
 import com.illuminarean.miraoto.retrofit.ApiHelper
 import retrofit2.Response
@@ -14,7 +16,7 @@ class LoginRepository @Inject constructor(private val apiHelper: ApiHelper) : Ba
         return apiHelper.login(loginInfo)
     }
 
-    suspend fun checkResetEmail(email: String) : Response<com.illuminarean.miraoto.model.Response> {
+    suspend fun checkResetEmail(email: String) : Response<CheckResetEmailResponse> {
         return apiHelper.checkResetEmail(EmailRequest(email))
     }
 
@@ -24,5 +26,9 @@ class LoginRepository @Inject constructor(private val apiHelper: ApiHelper) : Ba
 
     suspend fun setNewPassword(setNewPassword: SetNewPasswordRequest) : Response<com.illuminarean.miraoto.model.Response> {
         return apiHelper.setNewPassword(setNewPassword)
+    }
+
+    suspend fun resetEmailVerification(resetEmailVerificationRequest: ResetEmailVerificationRequest) : Response<com.illuminarean.miraoto.model.Response> {
+        return apiHelper.resetEmailVerification(resetEmailVerificationRequest)
     }
 }
