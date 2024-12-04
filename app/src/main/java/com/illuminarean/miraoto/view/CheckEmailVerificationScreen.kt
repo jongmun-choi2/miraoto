@@ -134,6 +134,10 @@ fun CheckEmailVerificationScreen(
             }
         }
     }
+
+    BackHandler {
+        onClickBackButton()
+    }
 }
 
 @Preview

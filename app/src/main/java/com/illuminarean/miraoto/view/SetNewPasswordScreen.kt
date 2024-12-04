@@ -1,5 +1,6 @@
 package com.illuminarean.miraoto.view
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -120,6 +121,10 @@ fun SetNewPasswordScreen(
                 )
             }
         }
+    }
+
+    BackHandler {
+        onClickBackButton()
     }
 }
 
