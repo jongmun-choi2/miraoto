@@ -121,7 +121,7 @@ fun SendEmailScreen(
             }
         }
 
-        if (events == ResetPasswordEvents.NotConfirmEmail || events == ResetPasswordEvents.ExceededEmailVerification || events == ResetPasswordEvents.ClickClose) {
+        if (events == ResetPasswordEvents.SendEmail || events == ResetPasswordEvents.NotConfirmEmail || events == ResetPasswordEvents.ExceededEmailVerification || events == ResetPasswordEvents.ClickClose) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -130,6 +130,7 @@ fun SendEmailScreen(
                 CustomAlertDialog(
                     modifier = Modifier.align(Alignment.Center),
                     value = when (events) {
+                        ResetPasswordEvents.SendEmail -> R.string.resend_email_complete
                         ResetPasswordEvents.NotConfirmEmail -> R.string.not_confirm_email
                         ResetPasswordEvents.ExceededEmailVerification -> R.string.resend_email
                         else -> R.string.reset_password_settings

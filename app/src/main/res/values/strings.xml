@@ -36,6 +36,7 @@
     <string name="go_to_home">ホームへ</string>
     
     <!-- Alert -->
+    <string name="resend_email_complete">メールを再度送信しました。</string>
     <string name="alert_check_email_password">メールアドレスとパスワードをを再度確認してください。</string>
     <string name="exceeded_email_verification">パスワードの再設定要請は最大5回まで可能です。30分後に再度お試しください。</string>
     <string name="reset_password_settings">パスワードの再設定がすべて初期化されます。 最初からやり直しますか？</string>
