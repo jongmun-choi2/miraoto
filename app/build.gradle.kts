@@ -33,16 +33,25 @@ android {
         }
         create("qa") {
             applicationIdSuffix = ".qa"
-            isDebuggable = false
+            isDebuggable = true
+            isShrinkResources = true
+            isMinifyEnabled = true
+            signingConfig = signingConfigs.getByName("debug")
             buildConfigField("String", "SERVER_URL", "\"https://user-api-gw.qa.miraoto.jp\"")
         }
         create("stg") {
             applicationIdSuffix = ".stg"
             isDebuggable = false
+            isShrinkResources = true
+            isMinifyEnabled = true
+            signingConfig = signingConfigs.getByName("debug")
             buildConfigField("String", "SERVER_URL", "\"https://user-api-gw.stg.miraoto.jp\"")
         }
         release {
             isMinifyEnabled = false
+            isShrinkResources = true
+            isMinifyEnabled = true
+            signingConfig = signingConfigs.getByName("debug")
             buildConfigField("String", "SERVER_URL", "\"https://user-api-gw.dev.miraoto.jp\"")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
