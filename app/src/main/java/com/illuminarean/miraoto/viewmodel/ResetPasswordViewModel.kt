@@ -107,8 +107,6 @@ class ResetPasswordViewModel @Inject constructor(
             val response = repository.confirmResetEmail(email.value)
             try {
                 if (response.isSuccessful) {
-                    // 테스트를 위해 임시로 초기화하는 api 호출, 추후에 기획이나 api 수정 요함
-                    resetEmailVerification()
                     success()
                 } else {
                     when (response.code()) {
