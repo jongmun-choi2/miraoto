@@ -91,6 +91,10 @@ fun LoginScreen(
                         loginViewModel.setEmail(newEmail)
                     }
                 )
+                if (loginTextState.first == TextFieldState.ERROR) {
+                    Spacer(modifier = Modifier.padding(top = 5.dp))
+                    CustomText(value = R.string.incorrect_email_format, textSize = 12, textColor = Color.red_500)
+                }
                 Spacer(modifier = Modifier.padding(top = 24.dp))
                 CustomOutlinedTextField(
                     value = password,
@@ -104,6 +108,10 @@ fun LoginScreen(
                         loginViewModel.setPassword(newPassword)
                     }
                 )
+                if (loginTextState.second == TextFieldState.ERROR) {
+                    Spacer(modifier = Modifier.padding(top = 5.dp))
+                    CustomText(value = R.string.password_guideline, textSize = 12, textColor = Color.red_500)
+                }
                 Spacer(modifier = Modifier.padding(top = 40.dp))
                 CustomFilledButton(
                     onClick = {

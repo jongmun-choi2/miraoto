@@ -107,7 +107,10 @@ fun CustomOutlinedTextField(
                 },
                 focusedPlaceholderColor = Color.grey_100,
                 unfocusedContainerColor = Color.white,
-                unfocusedIndicatorColor = Color.grey_100,
+                unfocusedIndicatorColor = when (state) {
+                    TextFieldState.CONFIRM -> Color.green_500
+                    else -> Color.grey_100
+                },
                 unfocusedPlaceholderColor = Color.grey_100,
                 errorContainerColor = Color.white,
                 errorIndicatorColor = Color.red_500

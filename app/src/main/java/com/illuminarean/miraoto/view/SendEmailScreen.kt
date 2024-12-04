@@ -119,7 +119,7 @@ fun SendEmailScreen(
             }
         }
 
-        if (events == ResetPasswordEvents.NotConfirmEmail || events == ResetPasswordEvents.ResendEmail || events == ResetPasswordEvents.ClickClose) {
+        if (events == ResetPasswordEvents.NotConfirmEmail || events == ResetPasswordEvents.ExceededEmailVerification || events == ResetPasswordEvents.ClickClose) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -129,12 +129,12 @@ fun SendEmailScreen(
                     modifier = Modifier.align(Alignment.Center),
                     value = when (events) {
                         ResetPasswordEvents.NotConfirmEmail -> R.string.not_confirm_email
-                        ResetPasswordEvents.ResendEmail -> R.string.resend_email
+                        ResetPasswordEvents.ExceededEmailVerification -> R.string.resend_email
                         else -> R.string.reset_password_settings
                     },
                     buttonString = if (events == ResetPasswordEvents.ClickClose) arrayListOf(R.string.cancel, R.string.confirm) else arrayListOf(R.string.confirm),
                     onClickButton = if (events == ResetPasswordEvents.ClickClose) arrayListOf(
-                        { onClickAlert(ResetPasswordEvents.Init) }, { onClickAlert(ResetPasswordEvents.MoveToLogin) }
+                        { onClickAlert(ResetPasswordEvents.Init) }, { onClickClose() }
                     ) else arrayListOf({ onClickAlert(ResetPasswordEvents.Init) })
                 )
             }
