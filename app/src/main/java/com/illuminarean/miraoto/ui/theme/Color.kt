@@ -17,7 +17,7 @@ object Color {
 
     val red_500 = Color(0xFFDD2C2C)
 
-    val green_500 = Color(0xFF2F3237)
+    val green_500 = Color(0xFF0BC297)
 
     val white = Color(0xFFFFFFFF)
     val white_100 = Color(0xFFF7FAFC)
