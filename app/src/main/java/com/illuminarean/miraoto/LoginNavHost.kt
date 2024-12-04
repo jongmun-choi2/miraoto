@@ -1,0 +1,242 @@
+package com.illuminarean.miraoto
+
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.illuminarean.miraoto.view.CheckEmailVerificationScreen
+import com.illuminarean.miraoto.view.LoginScreen
+import com.illuminarean.miraoto.view.SendEmailScreen
+import com.illuminarean.miraoto.view.SetNewPasswordScreen
+import com.illuminarean.miraoto.view.SplashScreen
+import com.illuminarean.miraoto.view.SuccessScreen
+import com.illuminarean.miraoto.viewmodel.ResetPasswordEvents
+import com.illuminarean.miraoto.viewmodel.ResetPasswordViewModel
+
+@Composable
+fun LoginNavHost(
+    moveMainScreen: () -> Unit,
+    appFinish: () -> Unit,
+    navController: NavHostController = rememberNavController(),
+    startDestination: String = LoginScreen.Splash.route
+) {
+    // 이메일 회원가입, 비밀번호 재설정 시 이메일 확인하는 화면의 구성이 유사하여 "isSignUp"으로 분기처리하여 화면 구성
+    var isSignUp: Boolean = true
+
+    NavHost(navController = navController, startDestination = startDestination) {
+        composable(LoginScreen.Splash.route) {
+            SplashScreen {
+                navController.navigate(LoginScreen.Login.route) {
+                    launchSingleTop = true
+                    popUpTo(LoginScreen.Splash.route) { inclusive = true }
+                }
+            }
+        }
+        composable(LoginScreen.Login.route) {
+            LoginScreen(
+                onClickSignUp = {
+                    isSignUp = true
+                    navController.navigate(LoginScreen.CheckEmailVerification.route) {
+                        launchSingleTop = true
+                    }
+                },
+                onClickResetPassword = {
+                    isSignUp = false
+                    navController.navigate(LoginScreen.CheckEmailVerification.route) {
+                        launchSingleTop = true
+                    }
+                },
+                moveMainScreen = {
+                    moveMainScreen()
+                },
+                appFinish = {
+                    appFinish()
+                }
+            )
+        }
+        composable(
+            route = LoginScreen.CheckEmailVerification.route,
+            enterTransition = {
+                slideInHorizontally(
+                    initialOffsetX = { it }
+                )
+            },
+            popEnterTransition = {
+                fadeIn(animationSpec = tween(200))
+            },
+            popExitTransition = {
+                slideOutHorizontally(
+                    targetOffsetX = { it }
+                )
+            }
+        ) {
+            CheckEmailVerificationScreen(
+                isSignUp = isSignUp,
+                onClickBackButton = {
+                    navController.navigate(LoginScreen.Login.route) {
+                        launchSingleTop = true
+                    }
+                },
+                onClickSendEmailButton = {
+                    navController.navigate(LoginScreen.ConfirmEmail.route) {
+                        launchSingleTop = true
+                    }
+                }
+            )
+        }
+        composable(
+            route = LoginScreen.ConfirmEmail.route,
+            enterTransition = {
+                slideInHorizontally(
+                    initialOffsetX = { it }
+                )
+            },
+            popEnterTransition = {
+                fadeIn(animationSpec = tween(200))
+            },
+            popExitTransition = {
+                slideOutHorizontally(
+                    targetOffsetX = { it }
+                )
+            }
+        ) { backStackEntry ->
+            val parentEntry = remember(backStackEntry) {
+                navController.getBackStackEntry(LoginScreen.CheckEmailVerification.route)
+            }
+            val viewModel = hiltViewModel<ResetPasswordViewModel>(parentEntry)
+            val email = viewModel.email.collectAsStateWithLifecycle()
+            val events =
+                viewModel.resetPasswordEvents.collectAsStateWithLifecycle(ResetPasswordEvents.Init)
+
+            when (events.value) {
+                ResetPasswordEvents.ResetEmailVerification -> viewModel.resetEmailVerification()
+                else -> {}
+            }
+
+            SendEmailScreen(
+                isSignUp = isSignUp,
+                email = email.value,
+                events = events.value,
+                checkResetEmail = viewModel::checkResetEmail,
+                confirmResetEmail = {
+                    viewModel.confirmResetEmail {
+                        navController.navigate(LoginScreen.SetPassword.route) {
+                            launchSingleTop = true
+                        }
+                    }
+                },
+                onClickBackButton = {
+                    viewModel.setResetPasswordEvents(ResetPasswordEvents.ClickClose)
+                },
+                onClickClose = {
+                    navController.navigate(LoginScreen.Login.route) {
+                        launchSingleTop = true
+                        popUpTo(LoginScreen.Login.route) { inclusive = false }
+                    }
+                },
+                onClickAlert = { viewModel.setResetPasswordEvents(it) }
+            )
+        }
+        composable(
+            route = LoginScreen.SetPassword.route,
+            enterTransition = {
+                slideInHorizontally(
+                    initialOffsetX = { it }
+                )
+            },
+            popEnterTransition = {
+                fadeIn(animationSpec = tween(200))
+            },
+            popExitTransition = {
+                slideOutHorizontally(
+                    targetOffsetX = { it }
+                )
+            }
+        ) { backStackEntry ->
+            val parentEntry = remember(backStackEntry) {
+                navController.getBackStackEntry(LoginScreen.CheckEmailVerification.route)
+            }
+            val viewModel = hiltViewModel<ResetPasswordViewModel>(parentEntry)
+            val password = viewModel.password.collectAsStateWithLifecycle()
+            val passwordStates = viewModel.passwordState.collectAsStateWithLifecycle()
+            val events =
+                viewModel.resetPasswordEvents.collectAsStateWithLifecycle(ResetPasswordEvents.Init)
+
+            when (events.value) {
+                ResetPasswordEvents.ResetEmailVerification -> viewModel.resetEmailVerification()
+                else -> {}
+            }
+
+            SetNewPasswordScreen(
+                password = password.value,
+                passwordStates = passwordStates.value,
+                setPassword = viewModel::setPassword,
+                events = events.value,
+                onClickBackButton = {
+                    viewModel.setResetPasswordEvents(ResetPasswordEvents.ClickClose)
+                },
+                onClickClose = {
+                    navController.navigate(LoginScreen.Login.route) {
+                        launchSingleTop = true
+                        popUpTo(LoginScreen.Login.route) { inclusive = false }
+                    }
+                },
+                onClickSetPassword = {
+                    viewModel.setNewPassword {
+                        navController.navigate(LoginScreen.SuccessResetPassword.route) {
+                            launchSingleTop = true
+                        }
+                    }
+                    navController.navigate(LoginScreen.SuccessResetPassword.route) {
+                        launchSingleTop = true
+                    }
+                                     },
+                onClickAlert = viewModel::setResetPasswordEvents
+            )
+        }
+        composable(route = LoginScreen.SuccessResetPassword.route,
+            enterTransition = {
+                slideInHorizontally(
+                    initialOffsetX = { it }
+                )
+            },
+            popEnterTransition = {
+                fadeIn(animationSpec = tween(200))
+            },
+            popExitTransition = {
+                slideOutHorizontally(
+                    targetOffsetX = { 1000 }
+                )
+            }
+        ) {
+            SuccessScreen(
+                isSignUp = false,
+                onClickButton = {
+                    navController.navigate(LoginScreen.Login.route) {
+                        launchSingleTop = true
+                        popUpTo(LoginScreen.Login.route) { inclusive = false }
+                    }
+                }
+            )
+        }
+    }
+}
+
+sealed class LoginScreen(val route: String) {
+    data object Splash : LoginScreen("splash")
+    data object Login : LoginScreen("login")
+    data object CheckEmailVerification : LoginScreen("signUp")
+    data object ConfirmEmail : LoginScreen("confirmEmail")
+    data object SetPassword : LoginScreen("setPassword")
+    data object SuccessResetPassword : LoginScreen("successResetPassword")
+    data object SetUserInfo : LoginScreen("setUserInfo")
+    data object LoginSuccess : LoginScreen("loginSuccess")
+}
