@@ -1,8 +1,10 @@
 package com.illuminarean.miraoto.retrofit
 
+import com.illuminarean.miraoto.model.CheckResetEmailResponse
 import com.illuminarean.miraoto.model.EmailRequest
 import com.illuminarean.miraoto.model.LoginRequest
 import com.illuminarean.miraoto.model.LoginResponse
+import com.illuminarean.miraoto.model.ResetEmailVerificationRequest
 import com.illuminarean.miraoto.model.SetNewPasswordRequest
 import retrofit2.Response
 import retrofit2.http.Body
@@ -17,10 +19,10 @@ interface ApiService {
     suspend fun login(@Body loginInfo: LoginRequest): Response<LoginResponse>
 
     /**
-     * 비밀번호 재설정 시 이메일 확인
+     * 비밀번호 재설정 시 메일 발송
      */
     @POST("/api/v1/auths/password/reset")
-    suspend fun checkResetEmail(@Body email: EmailRequest): Response<com.illuminarean.miraoto.model.Response>
+    suspend fun checkResetEmail(@Body email: EmailRequest): Response<CheckResetEmailResponse>
 
     /**
      * 비밀번호 재설정 시 이메일 링크 처리 확인
@@ -33,4 +35,10 @@ interface ApiService {
      */
     @POST("/api/v1/auths/password/reset/complete")
     suspend fun setNewPassword(@Body setNewPassword: SetNewPasswordRequest): Response<com.illuminarean.miraoto.model.Response>
+
+    /**
+     * 이메일 인증 초기화
+     */
+    @POST("/api/v1/users/email/verification/reset")
+    suspend fun resetEmailVerification(@Body setNewPassword: ResetEmailVerificationRequest): Response<com.illuminarean.miraoto.model.Response>
 }

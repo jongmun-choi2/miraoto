@@ -1,5 +1,6 @@
 package com.illuminarean.miraoto.view
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -17,7 +18,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -35,21 +35,23 @@ fun SendEmailScreen(
     isSignUp: Boolean,
     email: String,
     events: ResetPasswordEvents,
-    checkResetEmail: (Boolean) -> Unit,
+    checkResetEmail: () -> Unit,
     confirmResetEmail: () -> Unit,
     onClickBackButton: () -> Unit,
+    onClickClose: () -> Unit,
     onClickAlert: (ResetPasswordEvents) -> Unit
 ) {
-    Box {
+    Box(
+        modifier = Modifier.fillMaxSize()
+    ) {
         Column(
             modifier = Modifier
-                .fillMaxSize()
                 .background(Color.white)
                 .safeContentPadding()
         ) {
             CustomHeader(
                 headerTitle = R.string.reset_password,
-                headerIconType = HeaderIconType.ARROW,
+                headerIconType = HeaderIconType.CLOSE,
                 onClick = onClickBackButton
             )
             Column(
@@ -108,7 +110,7 @@ fun SendEmailScreen(
                     Spacer(modifier = Modifier.padding(top = 16.dp))
                     CustomText(
                         modifier = Modifier.clickable {
-                            checkResetEmail(true)
+                            checkResetEmail()
                         },
                         value = R.string.resend,
                         textSize = 12,
@@ -119,7 +121,7 @@ fun SendEmailScreen(
             }
         }
 
-        if (events == ResetPasswordEvents.NotConfirmEmail || events == ResetPasswordEvents.ResendEmail || events == ResetPasswordEvents.ClickClose) {
+        if (events == ResetPasswordEvents.NotConfirmEmail || events == ResetPasswordEvents.ExceededEmailVerification || events == ResetPasswordEvents.ClickClose) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -129,16 +131,20 @@ fun SendEmailScreen(
                     modifier = Modifier.align(Alignment.Center),
                     value = when (events) {
                         ResetPasswordEvents.NotConfirmEmail -> R.string.not_confirm_email
-                        ResetPasswordEvents.ResendEmail -> R.string.resend_email
+                        ResetPasswordEvents.ExceededEmailVerification -> R.string.resend_email
                         else -> R.string.reset_password_settings
                     },
                     buttonString = if (events == ResetPasswordEvents.ClickClose) arrayListOf(R.string.cancel, R.string.confirm) else arrayListOf(R.string.confirm),
                     onClickButton = if (events == ResetPasswordEvents.ClickClose) arrayListOf(
-                        { onClickAlert(ResetPasswordEvents.Init) }, { onClickAlert(ResetPasswordEvents.MoveToLogin) }
+                        { onClickAlert(ResetPasswordEvents.Init) }, { onClickClose() }
                     ) else arrayListOf({ onClickAlert(ResetPasswordEvents.Init) })
                 )
             }
         }
+    }
+
+    BackHandler {
+        onClickBackButton()
     }
 }
 
@@ -149,9 +155,10 @@ fun PreviewSendEmailScreen() {
         isSignUp = false,
         email = "test@illuminarean.com",
         events = ResetPasswordEvents.Init,
-        checkResetEmail = { },
+        checkResetEmail = {},
         confirmResetEmail = {},
         onClickBackButton = {},
-        onClickAlert = {}
+        onClickAlert = {},
+        onClickClose = {}
     )
 }

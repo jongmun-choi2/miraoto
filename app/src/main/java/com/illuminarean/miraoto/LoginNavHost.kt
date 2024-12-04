@@ -1,6 +1,7 @@
 package com.illuminarean.miraoto
 
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
@@ -65,14 +66,15 @@ fun LoginNavHost(
             route = LoginScreen.CheckEmailVerification.route,
             enterTransition = {
                 slideInHorizontally(
-                    initialOffsetX = { 1000 },
-                    animationSpec = tween(500)
+                    initialOffsetX = { it }
                 )
             },
-            exitTransition = {
+            popEnterTransition = {
+                fadeIn(animationSpec = tween(200))
+            },
+            popExitTransition = {
                 slideOutHorizontally(
-                    targetOffsetX = { 1000 },
-                    animationSpec = tween(500)
+                    targetOffsetX = { it }
                 )
             }
         ) {
@@ -94,14 +96,15 @@ fun LoginNavHost(
             route = LoginScreen.ConfirmEmail.route,
             enterTransition = {
                 slideInHorizontally(
-                    initialOffsetX = { 1000 },
-                    animationSpec = tween(500)
+                    initialOffsetX = { it }
                 )
             },
-            exitTransition = {
+            popEnterTransition = {
+                fadeIn(animationSpec = tween(200))
+            },
+            popExitTransition = {
                 slideOutHorizontally(
-                    targetOffsetX = { 1000 },
-                    animationSpec = tween(500)
+                    targetOffsetX = { it }
                 )
             }
         ) { backStackEntry ->
@@ -114,17 +117,7 @@ fun LoginNavHost(
                 viewModel.resetPasswordEvents.collectAsStateWithLifecycle(ResetPasswordEvents.Init)
 
             when (events.value) {
-                ResetPasswordEvents.ConfirmEmail -> {
-                    navController.navigate(LoginScreen.SetPassword.route) {
-                        launchSingleTop = true
-                    }
-                }
-                ResetPasswordEvents.MoveToLogin -> {
-                    navController.navigate(LoginScreen.Login.route) {
-                        launchSingleTop = true
-                        popUpTo(LoginScreen.Login.route) { inclusive = true }
-                    }
-                }
+                ResetPasswordEvents.ResetEmailVerification -> viewModel.resetEmailVerification()
                 else -> {}
             }
 
@@ -133,9 +126,21 @@ fun LoginNavHost(
                 email = email.value,
                 events = events.value,
                 checkResetEmail = viewModel::checkResetEmail,
-                confirmResetEmail = viewModel::confirmResetEmail,
+                confirmResetEmail = {
+                    viewModel.confirmResetEmail {
+                        navController.navigate(LoginScreen.SetPassword.route) {
+                            launchSingleTop = true
+                        }
+                    }
+                },
                 onClickBackButton = {
                     viewModel.setResetPasswordEvents(ResetPasswordEvents.ClickClose)
+                },
+                onClickClose = {
+                    navController.navigate(LoginScreen.Login.route) {
+                        launchSingleTop = true
+                        popUpTo(LoginScreen.Login.route) { inclusive = false }
+                    }
                 },
                 onClickAlert = { viewModel.setResetPasswordEvents(it) }
             )
@@ -144,14 +149,15 @@ fun LoginNavHost(
             route = LoginScreen.SetPassword.route,
             enterTransition = {
                 slideInHorizontally(
-                    initialOffsetX = { 1000 },
-                    animationSpec = tween(500)
+                    initialOffsetX = { it }
                 )
             },
-            exitTransition = {
+            popEnterTransition = {
+                fadeIn(animationSpec = tween(200))
+            },
+            popExitTransition = {
                 slideOutHorizontally(
-                    targetOffsetX = { 1000 },
-                    animationSpec = tween(500)
+                    targetOffsetX = { it }
                 )
             }
         ) { backStackEntry ->
@@ -165,17 +171,7 @@ fun LoginNavHost(
                 viewModel.resetPasswordEvents.collectAsStateWithLifecycle(ResetPasswordEvents.Init)
 
             when (events.value) {
-                ResetPasswordEvents.MoveToLogin -> {
-                    navController.navigate(LoginScreen.Login.route) {
-                        launchSingleTop = true
-                        popUpTo(LoginScreen.Login.route) { inclusive = true }
-                    }
-                }
-                ResetPasswordEvents.SuccessResetPassword -> {
-                    navController.navigate(LoginScreen.SuccessResetPassword.route) {
-                        launchSingleTop = true
-                    }
-                }
+                ResetPasswordEvents.ResetEmailVerification -> viewModel.resetEmailVerification()
                 else -> {}
             }
 
@@ -187,21 +183,37 @@ fun LoginNavHost(
                 onClickBackButton = {
                     viewModel.setResetPasswordEvents(ResetPasswordEvents.ClickClose)
                 },
-                onClickSetPassword = viewModel::setNewPassword,
+                onClickClose = {
+                    navController.navigate(LoginScreen.Login.route) {
+                        launchSingleTop = true
+                        popUpTo(LoginScreen.Login.route) { inclusive = false }
+                    }
+                },
+                onClickSetPassword = {
+                    viewModel.setNewPassword {
+                        navController.navigate(LoginScreen.SuccessResetPassword.route) {
+                            launchSingleTop = true
+                        }
+                    }
+                    navController.navigate(LoginScreen.SuccessResetPassword.route) {
+                        launchSingleTop = true
+                    }
+                                     },
                 onClickAlert = viewModel::setResetPasswordEvents
             )
         }
         composable(route = LoginScreen.SuccessResetPassword.route,
             enterTransition = {
                 slideInHorizontally(
-                    initialOffsetX = { 1000 },
-                    animationSpec = tween(500)
+                    initialOffsetX = { it }
                 )
             },
-            exitTransition = {
+            popEnterTransition = {
+                fadeIn(animationSpec = tween(200))
+            },
+            popExitTransition = {
                 slideOutHorizontally(
-                    targetOffsetX = { 1000 },
-                    animationSpec = tween(500)
+                    targetOffsetX = { 1000 }
                 )
             }
         ) {
@@ -210,7 +222,7 @@ fun LoginNavHost(
                 onClickButton = {
                     navController.navigate(LoginScreen.Login.route) {
                         launchSingleTop = true
-                        popUpTo(LoginScreen.Login.route) { inclusive = true }
+                        popUpTo(LoginScreen.Login.route) { inclusive = false }
                     }
                 }
             )

@@ -1,5 +1,6 @@
 package com.illuminarean.miraoto.view
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -63,6 +64,10 @@ fun SuccessScreen(
                 textSize = 14
             )
         }
+    }
+
+    BackHandler {
+        onClickButton()
     }
 }
 

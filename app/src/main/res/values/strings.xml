@@ -37,6 +37,7 @@
     
     <!-- Alert -->
     <string name="alert_check_email_password">メールアドレスとパスワードをを再度確認してください。</string>
+    <string name="exceeded_email_verification">パスワードの再設定要請は最大5回まで可能です。30分後に再度お試しください。</string>
     <string name="reset_password_settings">パスワードの再設定がすべて初期化されます。 最初からやり直しますか？</string>
     <string name="not_confirm_email">まだパスワードの再設定ができません。\n送信されたメールを再度確認してください。</string>
     <string name="resend_email">メールを送信しました。\nしばらくしてもメールが届かない場合、再度お試しください。。</string>

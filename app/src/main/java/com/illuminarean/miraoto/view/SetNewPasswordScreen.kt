@@ -1,5 +1,6 @@
 package com.illuminarean.miraoto.view
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.illuminarean.miraoto.R
@@ -36,16 +38,18 @@ fun SetNewPasswordScreen(
     setPassword: (Pair<String?, String?>) -> Unit,
     events:ResetPasswordEvents,
     onClickBackButton: () -> Unit,
+    onClickClose: () -> Unit,
     onClickSetPassword: () -> Unit,
     onClickAlert: (ResetPasswordEvents) -> Unit
 ) {
 
     val focusManager = LocalFocusManager.current
 
-    Box {
+    Box(
+        modifier = Modifier.fillMaxSize()
+    ) {
         Column(
             modifier = Modifier
-                .fillMaxSize()
                 .background(Color.white)
                 .safeContentPadding()
         ) {
@@ -67,6 +71,7 @@ fun SetNewPasswordScreen(
                         value = password.first,
                         placeHolder = R.string.setting_new_password_content,
                         state = passwordStates.first,
+                        keyboardType = KeyboardType.Password,
                         onChangeText = { newValue ->
                             val newPassword = newValue.removeSpace() ?: ""
                             setPassword(Pair(newPassword, null))
@@ -80,6 +85,7 @@ fun SetNewPasswordScreen(
                         value = password.second,
                         placeHolder = R.string.reenter_password,
                         state = passwordStates.second,
+                        keyboardType = KeyboardType.Password,
                         onChangeText = { newValue ->
                             val newPassword = newValue.removeSpace() ?: ""
                             setPassword(Pair(null, newPassword))
@@ -115,16 +121,20 @@ fun SetNewPasswordScreen(
                         R.string.cancel, R.string.confirm
                     ),
                     onClickButton = arrayListOf(
-                        { onClickAlert(ResetPasswordEvents.Init) }, { onClickAlert(ResetPasswordEvents.MoveToLogin) }
+                        { onClickAlert(ResetPasswordEvents.Init) }, { onClickClose() }
                     )
                 )
             }
         }
+    }
+
+    BackHandler {
+        onClickBackButton()
     }
 }
 
 @Preview
 @Composable
 fun PreviewSetNewPasswordScreen() {
-    SetNewPasswordScreen(Pair("",""), Pair(TextFieldState.ACTIVE, TextFieldState.ACTIVE), {}, ResetPasswordEvents.Init, {}, {}, {})
+    SetNewPasswordScreen(Pair("",""), Pair(TextFieldState.ACTIVE, TextFieldState.ACTIVE), {}, ResetPasswordEvents.Init, {}, {}, {}, {})
 }
