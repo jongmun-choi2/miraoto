@@ -34,12 +34,12 @@ android {
         create("qa") {
             applicationIdSuffix = ".qa"
             isDebuggable = false
-            buildConfigField("String", "SERVER_URL", "\"https://user-api-gw.dev.miraoto.jp\"")
+            buildConfigField("String", "SERVER_URL", "\"https://user-api-gw.qa.miraoto.jp\"")
         }
         create("stg") {
             applicationIdSuffix = ".stg"
             isDebuggable = false
-            buildConfigField("String", "SERVER_URL", "\"https://user-api-gw.dev.miraoto.jp\"")
+            buildConfigField("String", "SERVER_URL", "\"https://user-api-gw.stg.miraoto.jp\"")
         }
         release {
             isMinifyEnabled = false
