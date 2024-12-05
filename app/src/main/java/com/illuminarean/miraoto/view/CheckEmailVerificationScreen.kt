@@ -85,6 +85,7 @@ fun CheckEmailVerificationScreen(
                         placeHolder = R.string.enter_email,
                         state = if (resetPasswordEvents == ResetPasswordEvents.NotRegisterEmail) TextFieldState.ERROR else emailState,
                         keyboardType = KeyboardType.Email,
+                        errorMessage = if (resetPasswordEvents == ResetPasswordEvents.NotRegisterEmail) R.string.not_register_email else R.string.incorrect_email_format,
                         onChangeText = { newValue ->
                             val newEmail = newValue.removeSpace() ?: ""
                             viewModel.setResetPasswordEvents(ResetPasswordEvents.Init)
@@ -92,15 +93,6 @@ fun CheckEmailVerificationScreen(
                             viewModel.setEmailState(newEmail)
                         }
                     )
-                    Spacer(modifier = Modifier.padding(top = 5.dp))
-                    if (emailState == TextFieldState.ERROR || resetPasswordEvents == ResetPasswordEvents.NotRegisterEmail) {
-                        CustomText(
-                            value =
-                            if (emailState == TextFieldState.ERROR) R.string.incorrect_email_format else R.string.not_register_email,
-                            textSize = 12,
-                            textColor = Color.red_500
-                        )
-                    }
                 }
                 Column {
                     CustomFilledButton(

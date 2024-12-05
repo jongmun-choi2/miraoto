@@ -85,16 +85,13 @@ fun LoginScreen(
                     state = if (loginTextState.first == TextFieldState.CONFIRM) TextFieldState.ACTIVE else loginTextState.first,
                     maxLength = 50,
                     keyboardType = KeyboardType.Email,
+                    errorMessage = R.string.incorrect_email_format,
                     onChangeText = { newValue ->
                         val newEmail = newValue.removeSpace() ?: ""
                         loginViewModel.setEmailState(newEmail)
                         loginViewModel.setEmail(newEmail)
                     }
                 )
-                if (loginTextState.first == TextFieldState.ERROR) {
-                    Spacer(modifier = Modifier.padding(top = 5.dp))
-                    CustomText(value = R.string.incorrect_email_format, textSize = 12, textColor = Color.red_500)
-                }
                 Spacer(modifier = Modifier.padding(top = 24.dp))
                 CustomOutlinedTextField(
                     value = password,
@@ -102,16 +99,13 @@ fun LoginScreen(
                     state = if (loginTextState.second == TextFieldState.CONFIRM) TextFieldState.ACTIVE else loginTextState.second,
                     maxLength = 20,
                     keyboardType = KeyboardType.Password,
+                    errorMessage = R.string.password_guideline,
                     onChangeText = { newValue ->
                         val newPassword = newValue.removeSpace() ?: ""
                         loginViewModel.setPasswordState(newPassword)
                         loginViewModel.setPassword(newPassword)
                     }
                 )
-                if (loginTextState.second == TextFieldState.ERROR) {
-                    Spacer(modifier = Modifier.padding(top = 5.dp))
-                    CustomText(value = R.string.password_guideline, textSize = 12, textColor = Color.red_500)
-                }
                 Spacer(modifier = Modifier.padding(top = 40.dp))
                 CustomFilledButton(
                     onClick = {
