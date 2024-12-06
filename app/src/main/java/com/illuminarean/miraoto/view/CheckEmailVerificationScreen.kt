@@ -108,7 +108,7 @@ fun CheckEmailVerificationScreen(
                             focusManager.clearFocus()
                             if (isSignUp) viewModel.sendEmailToSignUp() else viewModel.checkResetEmail()
                         },
-                        enabled = emailState == TextFieldState.CONFIRM && resetPasswordEvents != ResetPasswordEvents.NotRegisterEmail,
+                        enabled = emailState == TextFieldState.CONFIRM && resetPasswordEvents != ResetPasswordEvents.NotRegisterEmail && resetPasswordEvents != ResetPasswordEvents.DuplicatedEmail,
                         text = R.string.send_button,
                         textSize = 14
                     )
