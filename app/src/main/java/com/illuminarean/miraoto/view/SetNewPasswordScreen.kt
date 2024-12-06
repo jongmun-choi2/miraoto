@@ -72,29 +72,29 @@ fun SetNewPasswordScreen(
                         placeHolder = R.string.setting_new_password_content,
                         state = passwordStates.first,
                         keyboardType = KeyboardType.Password,
+                        errorMessage = R.string.password_guideline,
                         onChangeText = { newValue ->
                             val newPassword = newValue.removeSpace() ?: ""
                             setPassword(Pair(newPassword, null))
                         }
                     )
-                    Spacer(modifier = Modifier.padding(top = 4.dp))
-                    CustomText(value = stringResource(id = R.string.password_guideline), textSize = 12,
-                        textColor = if (passwordStates.first == TextFieldState.ERROR) Color.red_500 else Color.grey_100)
+                    if (passwordStates.first != TextFieldState.ERROR) {
+                        Spacer(modifier = Modifier.padding(top = 4.dp))
+                        CustomText(value = stringResource(id = R.string.password_guideline), textSize = 12,
+                            textColor = Color.grey_100)
+                    }
                     Spacer(modifier = Modifier.padding(top = 24.dp))
                     CustomOutlinedTextField(
                         value = password.second,
                         placeHolder = R.string.reenter_password,
                         state = passwordStates.second,
                         keyboardType = KeyboardType.Password,
+                        errorMessage = R.string.not_match_password,
                         onChangeText = { newValue ->
                             val newPassword = newValue.removeSpace() ?: ""
                             setPassword(Pair(null, newPassword))
                         }
                     )
-                    Spacer(modifier = Modifier.padding(top = 4.dp))
-                    if (passwordStates.second == TextFieldState.ERROR) {
-                        CustomText(value = stringResource(id = R.string.not_match_password), textSize = 12, textColor = Color.red_500)
-                    }
                 }
                 CustomFilledButton(
                     modifier = Modifier.fillMaxWidth(),
