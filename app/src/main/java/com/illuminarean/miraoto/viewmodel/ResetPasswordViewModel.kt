@@ -78,6 +78,33 @@ class ResetPasswordViewModel @Inject constructor(
         }
     }
 
+    fun sendEmailToSignUp() {
+        viewModelScope.launch {
+            val response = repository.sendEmailToSignUp(email.value)
+            try {
+                if (response.isSuccessful) {
+                    setResetPasswordEvents(ResetPasswordEvents.SendEmail)
+                } else {
+                    when (response.code()) {
+                        401 -> {
+                            setResetPasswordEvents(ResetPasswordEvents.NotRegisterEmail)
+                        }
+                        409 -> {
+                            setResetPasswordEvents(ResetPasswordEvents.DuplicatedEmail)
+                        }
+                        429 -> {
+                            setResetPasswordEvents(ResetPasswordEvents.ExceededEmailVerification)
+                        }
+                    }
+                }
+            } catch (e: UnknownHostException) {
+                setResetPasswordEvents(ResetPasswordEvents.Error(response.code(), response.errorBody().toString()))
+            } catch (e: SocketTimeoutException) {
+                setResetPasswordEvents(ResetPasswordEvents.Error(response.code(), response.errorBody().toString()))
+            }
+        }
+    }
+
     fun checkResetEmail() {
         viewModelScope.launch {
             val response = repository.checkResetEmail(email.value)
@@ -178,6 +205,7 @@ sealed class ResetPasswordEvents {
     // Alert
     data object ResendEmail : ResetPasswordEvents()
     data object NotConfirmEmail : ResetPasswordEvents()
+    data object DuplicatedEmail : ResetPasswordEvents()
     data object ExceededEmailVerification : ResetPasswordEvents()
     data object ClickClose : ResetPasswordEvents()
     data object ResetEmailVerification : ResetPasswordEvents()
