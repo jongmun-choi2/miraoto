@@ -83,6 +83,7 @@ fun LoginNavHost(
                 onClickBackButton = {
                     navController.navigate(LoginScreen.Login.route) {
                         launchSingleTop = true
+                        popUpTo(LoginScreen.Login.route) { inclusive = false }
                     }
                 },
                 onClickSendEmailButton = {

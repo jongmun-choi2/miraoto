@@ -15,6 +15,10 @@ class ApiHelperImpl @Inject constructor(private val apiService: ApiService) : Ap
         return apiService.login(loginInfo)
     }
 
+    override suspend fun sendEmailToSignUp(email: EmailRequest): Response<CheckResetEmailResponse> {
+        return apiService.sendEmailToSignUp(email)
+    }
+
     override suspend fun checkResetEmail(email: EmailRequest): Response<CheckResetEmailResponse> {
         return apiService.checkResetEmail(email)
     }

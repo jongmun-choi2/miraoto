@@ -2,9 +2,11 @@ package com.illuminarean.miraoto.view
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -62,7 +65,7 @@ fun CheckEmailVerificationScreen(
                 .safeContentPadding()
         ) {
             CustomHeader(
-                headerTitle = R.string.reset_password,
+                headerTitle = if (isSignUp) R.string.email_sign_up else R.string.reset_password,
                 headerIconType = HeaderIconType.ARROW,
                 onClick = {
                     onClickBackButton()
@@ -76,16 +79,20 @@ fun CheckEmailVerificationScreen(
             ) {
                 Column {
                     CustomText(
-                        value = R.string.reset_password_content,
+                        value = if (isSignUp) R.string.signup_email_content else R.string.reset_password_content,
                         textSize = 16
                     )
                     Spacer(modifier = Modifier.padding(top = 32.dp))
                     CustomOutlinedTextField(
                         value = email,
                         placeHolder = R.string.enter_email,
-                        state = if (resetPasswordEvents == ResetPasswordEvents.NotRegisterEmail) TextFieldState.ERROR else emailState,
+                        state = if (resetPasswordEvents == ResetPasswordEvents.NotRegisterEmail || resetPasswordEvents == ResetPasswordEvents.DuplicatedEmail) TextFieldState.ERROR else emailState,
                         keyboardType = KeyboardType.Email,
-                        errorMessage = if (resetPasswordEvents == ResetPasswordEvents.NotRegisterEmail) R.string.not_register_email else R.string.incorrect_email_format,
+                        errorMessage = when (resetPasswordEvents) {
+                            ResetPasswordEvents.DuplicatedEmail -> R.string.duplicated_email
+                            ResetPasswordEvents.NotRegisterEmail -> R.string.not_register_email
+                            else -> R.string.incorrect_email_format
+                        },
                         onChangeText = { newValue ->
                             val newEmail = newValue.removeSpace() ?: ""
                             viewModel.setResetPasswordEvents(ResetPasswordEvents.Init)
@@ -99,12 +106,33 @@ fun CheckEmailVerificationScreen(
                         modifier = Modifier.fillMaxWidth(),
                         onClick = {
                             focusManager.clearFocus()
-                            viewModel.checkResetEmail()
+                            if (isSignUp) viewModel.sendEmailToSignUp() else viewModel.checkResetEmail()
                         },
-                        enabled = emailState == TextFieldState.CONFIRM && resetPasswordEvents != ResetPasswordEvents.NotRegisterEmail,
+                        enabled = emailState == TextFieldState.CONFIRM && resetPasswordEvents != ResetPasswordEvents.NotRegisterEmail && resetPasswordEvents != ResetPasswordEvents.DuplicatedEmail,
                         text = R.string.send_button,
                         textSize = 14
                     )
+                    if (isSignUp) {
+                        Spacer(modifier = Modifier.padding(top = 16.dp))
+                        Row(modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                            CustomText(
+                                value = stringResource(id = R.string.signin_email),
+                                textSize = 12,
+                                textColor = Color.grey_400
+                            )
+                            Spacer(modifier = Modifier.padding(start = 3.dp))
+                            CustomText(
+                                modifier = Modifier.clickable {
+                                    onClickBackButton()
+                                },
+                                value = R.string.login,
+                                textSize = 12,
+                                textColor = Color.grey_400,
+                                isBold = true,
+                                isUnderline = true
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -114,6 +142,7 @@ fun CheckEmailVerificationScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(Color.grey_900_alpha_40)
+                    .clickable(enabled = false, onClickLabel = null, role = null, onClick = {})
             ) {
                 CustomAlertDialog(
                     modifier = Modifier.align(Alignment.Center),
