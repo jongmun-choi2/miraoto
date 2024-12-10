@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
@@ -22,8 +21,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.customCompose.CustomAlertDialog
 import com.illuminarean.miraoto.customCompose.CustomFilledButton
@@ -35,27 +32,19 @@ import com.illuminarean.miraoto.customCompose.TextFieldState
 import com.illuminarean.miraoto.ui.theme.Color
 import com.illuminarean.miraoto.utils.Utils.removeSpace
 import com.illuminarean.miraoto.viewmodel.ResetPasswordEvents
-import com.illuminarean.miraoto.viewmodel.ResetPasswordViewModel
 
 @Composable
 fun SendEmailScreen(
     isSignUp: Boolean,
+    email: String,
+    emailState: TextFieldState,
+    resetPasswordEvents: ResetPasswordEvents,
+    setEmail: (String) -> Unit,
     onClickBackButton: () -> Unit,
     onClickSendEmailButton: () -> Unit,
-    viewModel: ResetPasswordViewModel = hiltViewModel()
+    onClickAlert: () -> Unit
 ) {
     val focusManager = LocalFocusManager.current
-
-    val email: String by viewModel.email.collectAsStateWithLifecycle()
-    val emailState: TextFieldState by viewModel.emailState.collectAsStateWithLifecycle()
-    val resetPasswordEvents: ResetPasswordEvents by viewModel.resetPasswordEvents.collectAsStateWithLifecycle(ResetPasswordEvents.Init)
-
-    when(resetPasswordEvents) {
-        ResetPasswordEvents.SendEmail -> {
-            onClickSendEmailButton()
-        }
-        else -> {}
-    }
 
     Box {
         Column(
@@ -95,9 +84,7 @@ fun SendEmailScreen(
                         },
                         onChangeText = { newValue ->
                             val newEmail = newValue.removeSpace() ?: ""
-                            viewModel.setResetPasswordEvents(ResetPasswordEvents.Init)
-                            viewModel.setEmail(newEmail)
-                            viewModel.setEmailState(newEmail)
+                            setEmail(newEmail)
                         }
                     )
                 }
@@ -106,7 +93,7 @@ fun SendEmailScreen(
                         modifier = Modifier.fillMaxWidth(),
                         onClick = {
                             focusManager.clearFocus()
-                            if (isSignUp) viewModel.sendEmailToSignUp() else viewModel.checkResetEmail()
+                            onClickSendEmailButton()
                         },
                         enabled = emailState == TextFieldState.CONFIRM && resetPasswordEvents != ResetPasswordEvents.NotRegisterEmail && resetPasswordEvents != ResetPasswordEvents.DuplicatedEmail,
                         text = R.string.send_button,
@@ -148,9 +135,7 @@ fun SendEmailScreen(
                     modifier = Modifier.align(Alignment.Center),
                     value = R.string.exceeded_email_verification,
                     buttonString = arrayListOf(R.string.confirm),
-                    onClickButton = arrayListOf(
-                        { viewModel.setResetPasswordEvents(ResetPasswordEvents.Init) }
-                    )
+                    onClickButton = arrayListOf(onClickAlert)
                 )
             }
         }
@@ -164,5 +149,5 @@ fun SendEmailScreen(
 @Preview
 @Composable
 fun PreviewCheckEmailVerificationScreen() {
-    SendEmailScreen(isSignUp = true, {}, {})
+    SendEmailScreen(isSignUp = true, email = "", emailState = TextFieldState.ACTIVE, resetPasswordEvents = ResetPasswordEvents.Init, {}, {}, {}, {})
 }

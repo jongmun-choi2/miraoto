@@ -14,10 +14,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.illuminarean.miraoto.view.CheckEmailVerificationScreen
 import com.illuminarean.miraoto.view.LoginScreen
+import com.illuminarean.miraoto.view.LoginSuccessScreen
 import com.illuminarean.miraoto.view.SendEmailScreen
 import com.illuminarean.miraoto.view.SetPasswordScreen
 import com.illuminarean.miraoto.view.SplashScreen
-import com.illuminarean.miraoto.view.LoginSuccessScreen
 import com.illuminarean.miraoto.viewmodel.ResetPasswordEvents
 import com.illuminarean.miraoto.viewmodel.ResetPasswordViewModel
 
@@ -78,8 +78,22 @@ fun LoginNavHost(
                 )
             }
         ) {
+
+            val viewModel = hiltViewModel<ResetPasswordViewModel>()
+            val email = viewModel.email.collectAsStateWithLifecycle()
+            val emailState = viewModel.emailState.collectAsStateWithLifecycle()
+            val resetPasswordEvents = viewModel.resetPasswordEvents.collectAsStateWithLifecycle(ResetPasswordEvents.Init)
+
             SendEmailScreen(
                 isSignUp = isSignUp,
+                email = email.value,
+                emailState = emailState.value,
+                resetPasswordEvents = resetPasswordEvents.value,
+                setEmail = { newEmail ->
+                    viewModel.setResetPasswordEvents(ResetPasswordEvents.Init)
+                    viewModel.setEmail(newEmail)
+                    viewModel.setEmailState(newEmail)
+                },
                 onClickBackButton = {
                     navController.navigate(LoginScreen.Login.route) {
                         launchSingleTop = true
@@ -87,9 +101,18 @@ fun LoginNavHost(
                     }
                 },
                 onClickSendEmailButton = {
-                    navController.navigate(LoginScreen.CheckEmailVerification.route) {
-                        launchSingleTop = true
+                    if (isSignUp) viewModel.sendEmailToSignUp {
+                        navController.navigate(LoginScreen.CheckEmailVerification.route) {
+                            launchSingleTop = true
+                        }
+                    } else viewModel.checkResetEmail {
+                        navController.navigate(LoginScreen.CheckEmailVerification.route) {
+                            launchSingleTop = true
+                        }
                     }
+                },
+                onClickAlert = {
+                    viewModel.setResetPasswordEvents(ResetPasswordEvents.Init)
                 }
             )
         }
@@ -126,7 +149,11 @@ fun LoginNavHost(
                 isSignUp = isSignUp,
                 email = email.value,
                 events = events.value,
-                checkResetEmail = viewModel::checkResetEmail,
+                checkResetEmail = {
+                    viewModel.checkResetEmail {
+                        viewModel.setResetPasswordEvents(ResetPasswordEvents.SendEmail)
+                    }
+                },
                 confirmResetEmail = {
                     viewModel.confirmResetEmail {
                         navController.navigate(LoginScreen.SetPassword.route) {

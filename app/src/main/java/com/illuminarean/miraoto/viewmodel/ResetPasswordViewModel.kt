@@ -78,12 +78,12 @@ class ResetPasswordViewModel @Inject constructor(
         }
     }
 
-    fun sendEmailToSignUp() {
+    fun sendEmailToSignUp(success: () -> Unit) {
         viewModelScope.launch {
             val response = repository.sendEmailToSignUp(email.value)
             try {
                 if (response.isSuccessful) {
-                    setResetPasswordEvents(ResetPasswordEvents.SendEmail)
+                    success()
                 } else {
                     when (response.code()) {
                         401 -> {
@@ -105,12 +105,12 @@ class ResetPasswordViewModel @Inject constructor(
         }
     }
 
-    fun checkResetEmail() {
+    fun checkResetEmail(success: () -> Unit) {
         viewModelScope.launch {
             val response = repository.checkResetEmail(email.value)
             try {
                 if (response.isSuccessful) {
-                    setResetPasswordEvents(ResetPasswordEvents.SendEmail)
+                    success()
                 } else {
                     when (response.code()) {
                         401 -> {
