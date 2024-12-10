@@ -31,6 +31,12 @@ interface ApiService {
     suspend fun checkResetEmail(@Body email: EmailRequest): Response<CheckResetEmailResponse>
 
     /**
+     * 회원가입 시 이메일 인증 상태 확인
+     */
+    @POST("/api/v1/users/email/verify/confirm")
+    suspend fun confirmEmailToSignUp(@Body email: EmailRequest): Response<com.illuminarean.miraoto.model.Response>
+
+    /**
      * 비밀번호 재설정 시 이메일 링크 처리 확인
      */
     @POST("/api/v1/auths/password/reset/confirm")

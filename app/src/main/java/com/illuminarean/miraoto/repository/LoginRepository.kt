@@ -24,6 +24,10 @@ class LoginRepository @Inject constructor(private val apiHelper: ApiHelper) : Ba
         return apiHelper.checkResetEmail(EmailRequest(email))
     }
 
+    suspend fun confirmEmailToSignUp(email: String) : Response<com.illuminarean.miraoto.model.Response> {
+        return apiHelper.confirmEmailToSignUp(EmailRequest(email))
+    }
+
     suspend fun confirmResetEmail(email: String) : Response<com.illuminarean.miraoto.model.Response> {
         return apiHelper.confirmResetEmail(EmailRequest(email))
     }

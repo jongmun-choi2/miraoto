@@ -23,6 +23,10 @@ class ApiHelperImpl @Inject constructor(private val apiService: ApiService) : Ap
         return apiService.checkResetEmail(email)
     }
 
+    override suspend fun confirmEmailToSignUp(email: EmailRequest): Response<com.illuminarean.miraoto.model.Response> {
+        return apiService.confirmEmailToSignUp(email)
+    }
+
     override suspend fun confirmResetEmail(email: EmailRequest): Response<com.illuminarean.miraoto.model.Response> {
         return apiService.confirmResetEmail(email)
     }
