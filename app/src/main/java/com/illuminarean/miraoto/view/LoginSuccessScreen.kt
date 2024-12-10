@@ -24,7 +24,7 @@ import com.illuminarean.miraoto.customCompose.CustomFilledButton
 import com.illuminarean.miraoto.customCompose.CustomText
 
 @Composable
-fun SuccessScreen(
+fun LoginSuccessScreen(
     isSignUp: Boolean,
     onClickButton: () -> Unit
 ) {
@@ -74,5 +74,5 @@ fun SuccessScreen(
 @Preview
 @Composable
 fun PreviewSuccessScreen() {
-    SuccessScreen(false) {}
+    LoginSuccessScreen(false) {}
 }

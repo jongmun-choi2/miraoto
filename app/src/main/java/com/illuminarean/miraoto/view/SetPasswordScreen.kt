@@ -32,7 +32,7 @@ import com.illuminarean.miraoto.utils.Utils.removeSpace
 import com.illuminarean.miraoto.viewmodel.ResetPasswordEvents
 
 @Composable
-fun SetNewPasswordScreen(
+fun SetPasswordScreen(
     password: Pair<String, String>,
     passwordStates: Pair<TextFieldState, TextFieldState>,
     setPassword: (Pair<String?, String?>) -> Unit,
@@ -136,5 +136,5 @@ fun SetNewPasswordScreen(
 @Preview
 @Composable
 fun PreviewSetNewPasswordScreen() {
-    SetNewPasswordScreen(Pair("",""), Pair(TextFieldState.ACTIVE, TextFieldState.ACTIVE), {}, ResetPasswordEvents.Init, {}, {}, {}, {})
+    SetPasswordScreen(Pair("",""), Pair(TextFieldState.ACTIVE, TextFieldState.ACTIVE), {}, ResetPasswordEvents.Init, {}, {}, {}, {})
 }
