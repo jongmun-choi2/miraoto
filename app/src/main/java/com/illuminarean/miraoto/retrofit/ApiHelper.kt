@@ -13,6 +13,7 @@ interface ApiHelper {
     suspend fun login(loginInfo: LoginRequest) : Response<LoginResponse>
     suspend fun sendEmailToSignUp(email: EmailRequest) : Response<CheckResetEmailResponse>
     suspend fun checkResetEmail(email: EmailRequest) : Response<CheckResetEmailResponse>
+    suspend fun confirmEmailToSignUp(email: EmailRequest) : Response<com.illuminarean.miraoto.model.Response>
     suspend fun confirmResetEmail(email: EmailRequest) : Response<com.illuminarean.miraoto.model.Response>
     suspend fun setNewPassword(setNewPassword: SetNewPasswordRequest) : Response<com.illuminarean.miraoto.model.Response>
     suspend fun resetEmailVerification(resetEmailVerificationRequest: ResetEmailVerificationRequest) : Response<com.illuminarean.miraoto.model.Response>

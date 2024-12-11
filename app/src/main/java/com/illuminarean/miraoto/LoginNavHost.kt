@@ -150,12 +150,18 @@ fun LoginNavHost(
                 email = email.value,
                 events = events.value,
                 checkResetEmail = {
-                    viewModel.checkResetEmail {
+                    if (isSignUp) viewModel.sendEmailToSignUp {
+                        viewModel.setResetPasswordEvents(ResetPasswordEvents.SendEmail)
+                    } else viewModel.checkResetEmail {
                         viewModel.setResetPasswordEvents(ResetPasswordEvents.SendEmail)
                     }
                 },
                 confirmResetEmail = {
-                    viewModel.confirmResetEmail {
+                    if (isSignUp) viewModel.confirmEmailToSignUp {
+                        navController.navigate(LoginScreen.SetPassword.route) {
+                            launchSingleTop = true
+                        }
+                    } else viewModel.confirmResetEmail {
                         navController.navigate(LoginScreen.SetPassword.route) {
                             launchSingleTop = true
                         }

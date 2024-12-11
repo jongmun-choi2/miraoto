@@ -30,7 +30,7 @@
     <!-- SignUp Email -->
     <string name="signup_email_content">ようこそ!\n会員登録にはメール認証が必要です。</string>
     <string name="signin_email">アカウントをお持ちの方</string>
-    <string name="signup_send_email_content">メールが送信されました。\n入力されたメールアドレスの\nメールボックスをご確認ください。。</string>
+    <string name="signup_send_email_content">メールが送信されました。\n入力されたメールアドレスの\nメールボックスをご確認ください。</string>
     <string name="signup_send_email_limit_30">リンクの有効時間は30分です。</string>
     <string name="verification_completed">認証完了</string>
     <string name="signup_completed_content">会員登録が完了しました。\n今すぐアーティストを応援しましょう。</string>
@@ -39,10 +39,14 @@
     <!-- Alert -->
     <string name="resend_email_complete">メールを再度送信しました。</string>
     <string name="alert_check_email_password">メールアドレスとパスワードをを再度確認してください。</string>
+    <string name="exceeded_email_verification_singup">認証要請は最大5回まで可能です。30分後に再度お試しください。</string>
     <string name="exceeded_email_verification">パスワードの再設定要請は最大5回まで可能です。30分後に再度お試しください。</string>
     <string name="reset_password_settings">パスワードの再設定がすべて初期化されます。 最初からやり直しますか？</string>
+    <string name="not_confirm_email_signup">メール認証が完了していません。送信されたメールで再度メールアドレスを認証してください。</string>
     <string name="not_confirm_email">まだパスワードの再設定ができません。\n送信されたメールを再度確認してください。</string>
-    <string name="resend_email">メールを送信しました。\nしばらくしてもメールが届かない場合、再度お試しください。。</string>
+    <string name="resend_email">メールを送信しました。\nしばらくしてもメールが届かない場合、再度お試しください。</string>
+    <string name="click_close_signup">会員登録を最初からやり直しますか？</string>
+    <string name="click_close_reset_password">パスワードの再設定を最初からやり直しますか？</string>
     <string name="confirm">確認</string>
     <string name="cancel">キャンセル</string>
 

@@ -129,6 +129,27 @@ class ResetPasswordViewModel @Inject constructor(
         }
     }
 
+    fun confirmEmailToSignUp(success: () -> Unit) {
+        viewModelScope.launch {
+            val response = repository.confirmEmailToSignUp(email.value)
+            try {
+                if (response.isSuccessful) {
+                    success()
+                } else {
+                    when (response.code()) {
+                        403 -> {
+                            setResetPasswordEvents(ResetPasswordEvents.NotConfirmEmail)
+                        }
+                    }
+                }
+            } catch (e: UnknownHostException) {
+                setResetPasswordEvents(ResetPasswordEvents.Error(response.code(), response.errorBody().toString()))
+            } catch (e: SocketTimeoutException) {
+                setResetPasswordEvents(ResetPasswordEvents.Error(response.code(), response.errorBody().toString()))
+            }
+        }
+    }
+
     fun confirmResetEmail(success: () -> Unit) {
         viewModelScope.launch {
             val response = repository.confirmResetEmail(email.value)
