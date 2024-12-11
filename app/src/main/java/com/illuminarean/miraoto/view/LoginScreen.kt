@@ -95,7 +95,7 @@ fun LoginScreen(
                 Spacer(modifier = Modifier.padding(top = 24.dp))
                 CustomOutlinedTextField(
                     value = password,
-                    placeHolder = R.string.password_placeholder,
+                    placeHolder = R.string.setting_password_content,
                     state = if (loginTextState.second == TextFieldState.CONFIRM) TextFieldState.ACTIVE else loginTextState.second,
                     maxLength = 20,
                     keyboardType = KeyboardType.Password,
