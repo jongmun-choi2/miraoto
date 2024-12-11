@@ -132,7 +132,7 @@ fun CheckEmailVerificationScreen(
                     value = when (events) {
                         ResetPasswordEvents.SendEmail -> R.string.resend_email_complete
                         ResetPasswordEvents.NotConfirmEmail -> if (isSignUp) R.string.not_confirm_email_signup else R.string.not_confirm_email
-                        ResetPasswordEvents.ExceededEmailVerification -> if (isSignUp) R.string.exceeded_email_verification_singup else R.string.exceeded_email_verification_reset_password
+                        ResetPasswordEvents.ExceededEmailVerification -> if (isSignUp) R.string.exceeded_email_verification_singup else R.string.exceeded_email_verification
                         ResetPasswordEvents.ClickClose -> if (isSignUp) R.string.click_close_signup else R.string.resend_email
                         else -> R.string.reset_password_settings
                     },
