@@ -33,6 +33,7 @@ import com.illuminarean.miraoto.viewmodel.ResetPasswordEvents
 
 @Composable
 fun SetPasswordScreen(
+    isSignUp: Boolean,
     password: Pair<String, String>,
     passwordStates: Pair<TextFieldState, TextFieldState>,
     setPassword: (Pair<String?, String?>) -> Unit,
@@ -54,7 +55,7 @@ fun SetPasswordScreen(
                 .safeContentPadding()
         ) {
             CustomHeader(
-                headerTitle = R.string.setting_new_password,
+                headerTitle = if (isSignUp) R.string.setting_password else R.string.setting_new_password,
                 headerIconType = HeaderIconType.CLOSE,
                 onClick = onClickBackButton
             )
@@ -65,14 +66,15 @@ fun SetPasswordScreen(
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
                 Column {
-                    CustomText(value = R.string.setting_new_password_content, textSize = 16)
+                    CustomText(value = if (isSignUp)R.string.setting_password_content else R.string.setting_new_password_content, textSize = 16)
                     Spacer(modifier = Modifier.padding(top = 32.dp))
                     CustomOutlinedTextField(
                         value = password.first,
-                        placeHolder = R.string.setting_new_password_content,
+                        placeHolder = if (isSignUp)R.string.setting_password_content else R.string.setting_new_password_content,
                         state = passwordStates.first,
                         keyboardType = KeyboardType.Password,
                         errorMessage = R.string.password_guideline,
+                        maxLength = 20,
                         onChangeText = { newValue ->
                             val newPassword = newValue.removeSpace() ?: ""
                             setPassword(Pair(newPassword, null))
@@ -90,6 +92,7 @@ fun SetPasswordScreen(
                         state = passwordStates.second,
                         keyboardType = KeyboardType.Password,
                         errorMessage = R.string.not_match_password,
+                        maxLength = 20,
                         onChangeText = { newValue ->
                             val newPassword = newValue.removeSpace() ?: ""
                             setPassword(Pair(null, newPassword))
@@ -103,7 +106,7 @@ fun SetPasswordScreen(
                         onClickSetPassword()
                     },
                     enabled = passwordStates.first == TextFieldState.CONFIRM && passwordStates.second == TextFieldState.CONFIRM,
-                    text = R.string.complete,
+                    text = if (isSignUp) R.string.next else R.string.complete,
                     textSize = 14
                 )
             }
@@ -116,7 +119,7 @@ fun SetPasswordScreen(
             ) {
                 CustomAlertDialog(
                     modifier = Modifier.align(Alignment.Center),
-                    value = R.string.reset_password_settings,
+                    value = if (isSignUp) R.string.click_close_signup else R.string.reset_password_settings,
                     buttonString = arrayListOf(
                         R.string.cancel, R.string.confirm
                     ),
@@ -136,5 +139,5 @@ fun SetPasswordScreen(
 @Preview
 @Composable
 fun PreviewSetNewPasswordScreen() {
-    SetPasswordScreen(Pair("",""), Pair(TextFieldState.ACTIVE, TextFieldState.ACTIVE), {}, ResetPasswordEvents.Init, {}, {}, {}, {})
+    SetPasswordScreen(true, Pair("",""), Pair(TextFieldState.ACTIVE, TextFieldState.ACTIVE), {}, ResetPasswordEvents.Init, {}, {}, {}, {})
 }

@@ -210,6 +210,7 @@ fun LoginNavHost(
             }
 
             SetPasswordScreen(
+                isSignUp = isSignUp,
                 password = password.value,
                 passwordStates = passwordStates.value,
                 setPassword = viewModel::setPassword,
@@ -224,13 +225,16 @@ fun LoginNavHost(
                     }
                 },
                 onClickSetPassword = {
-                    viewModel.setNewPassword {
-                        navController.navigate(LoginScreen.LoginSuccess.route) {
+                    if (isSignUp) {
+                        navController.navigate(LoginScreen.SetUserInfo.route) {
                             launchSingleTop = true
                         }
-                    }
-                    navController.navigate(LoginScreen.LoginSuccess.route) {
-                        launchSingleTop = true
+                    } else {
+                        viewModel.setNewPassword {
+                            navController.navigate(LoginScreen.LoginSuccess.route) {
+                                launchSingleTop = true
+                            }
+                        }
                     }
                                      },
                 onClickAlert = viewModel::setResetPasswordEvents
