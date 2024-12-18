@@ -6,6 +6,8 @@ import com.illuminarean.miraoto.model.LoginRequest
 import com.illuminarean.miraoto.model.LoginResponse
 import com.illuminarean.miraoto.model.ResetEmailVerificationRequest
 import com.illuminarean.miraoto.model.SetNewPasswordRequest
+import com.illuminarean.miraoto.model.SignUpRequest
+import com.illuminarean.miraoto.model.SignUpResponse
 import retrofit2.Response
 import javax.inject.Inject
 
@@ -29,6 +31,10 @@ class ApiHelperImpl @Inject constructor(private val apiService: ApiService) : Ap
 
     override suspend fun confirmResetEmail(email: EmailRequest): Response<com.illuminarean.miraoto.model.Response> {
         return apiService.confirmResetEmail(email)
+    }
+
+    override suspend fun signUp(userInfo: SignUpRequest): Response<SignUpResponse> {
+        return apiService.signUp(userInfo)
     }
 
     override suspend fun setNewPassword(setNewPassword: SetNewPasswordRequest): Response<com.illuminarean.miraoto.model.Response> {

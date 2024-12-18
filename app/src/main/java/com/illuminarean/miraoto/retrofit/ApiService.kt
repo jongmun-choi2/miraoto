@@ -6,6 +6,8 @@ import com.illuminarean.miraoto.model.LoginRequest
 import com.illuminarean.miraoto.model.LoginResponse
 import com.illuminarean.miraoto.model.ResetEmailVerificationRequest
 import com.illuminarean.miraoto.model.SetNewPasswordRequest
+import com.illuminarean.miraoto.model.SignUpRequest
+import com.illuminarean.miraoto.model.SignUpResponse
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.POST
@@ -41,6 +43,12 @@ interface ApiService {
      */
     @POST("/api/v1/auths/password/reset/confirm")
     suspend fun confirmResetEmail(@Body email: EmailRequest): Response<com.illuminarean.miraoto.model.Response>
+
+    /**
+     * 회원 가입
+     */
+    @POST("/api/v1/users")
+    suspend fun signUp(@Body userInfo: SignUpRequest): Response<SignUpResponse>
 
     /**
      * 새 비밀번호 설정
