@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <integer-array name="main_tab_icon_list">
+        <item>@drawable/selector_ico_home</item>
+        <item>@drawable/selector_ico_project</item>
+        <item>@drawable/selector_ico_card</item>
+        <item>@drawable/selector_ico_mypage</item>
+    </integer-array>
+
+</resources>
