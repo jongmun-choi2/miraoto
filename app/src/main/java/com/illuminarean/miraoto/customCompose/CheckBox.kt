@@ -1,0 +1,72 @@
+package com.illuminarean.miraoto.customCompose
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.illuminarean.miraoto.R
+import com.illuminarean.miraoto.ui.theme.Color
+
+@Composable
+fun CustomCheckBox(
+    value: Int,
+    checkBoxClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    textColor: androidx.compose.ui.graphics.Color = Color.grey_500,
+    textSize: Int = 16,
+    isBoolean: Boolean = false,
+    checked: Boolean = false,
+    arrowIcon: Boolean = false,
+    arrowIconClick: () -> Unit = {}
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            IconButton(
+                onClick = { checkBoxClick() },
+                modifier = Modifier.size(24.dp)
+            ) {
+                Image(
+                    painter = if (checked) painterResource(id = R.drawable.ic_checked) else painterResource(
+                        id = R.drawable.ic_unchecked
+                    ),
+                    contentDescription = "checkIcon"
+                )
+            }
+           Spacer(modifier = Modifier.padding(start = 8.dp))
+           CustomText(value = stringResource(id = value), textSize = textSize, textColor = textColor, isBold = isBoolean)
+       }
+        if (arrowIcon) Icon(
+            modifier = Modifier.clickable{ arrowIconClick() },
+            painter = painterResource(id = R.drawable.ic_angle_right),
+            contentDescription = "goToDetailPage",)
+    }
+}
+
+
+@Preview
+@Composable
+fun PreviewCustomCheckBox() {
+    Box(modifier = Modifier.background(Color.white)) {
+        CustomCheckBox(R.string.full_agreement, checkBoxClick = {}, arrowIcon = true)
+    }
+}
