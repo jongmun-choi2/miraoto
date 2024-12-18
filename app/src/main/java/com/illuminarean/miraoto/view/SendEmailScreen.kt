@@ -77,6 +77,7 @@ fun SendEmailScreen(
                         placeHolder = R.string.enter_email,
                         state = if (resetPasswordEvents == ResetPasswordEvents.NotRegisterEmail || resetPasswordEvents == ResetPasswordEvents.DuplicatedEmail) TextFieldState.ERROR else emailState,
                         keyboardType = KeyboardType.Email,
+                        maxLength = 50,
                         errorMessage = when (resetPasswordEvents) {
                             ResetPasswordEvents.DuplicatedEmail -> R.string.duplicated_email
                             ResetPasswordEvents.NotRegisterEmail -> R.string.not_register_email
