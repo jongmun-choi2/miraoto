@@ -90,7 +90,7 @@ fun CheckEmailVerificationScreen(
                     )
                     Spacer(modifier = Modifier.padding(top = 16.dp))
                     CustomText(
-                        value = if (isSignUp) R.string.signup_send_email_limit_30 else R.string.reset_pw_send_email_limit_20,
+                        value = R.string.signup_send_email_limit_30,
                         textSize = 14,
                         textColor = Color.grey_300
                     )
