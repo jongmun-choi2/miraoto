@@ -24,7 +24,7 @@ import com.illuminarean.miraoto.ui.theme.Color
 
 @Composable
 fun CustomCheckBox(
-    value: Int,
+    title: Int,
     checkBoxClick: () -> Unit,
     modifier: Modifier = Modifier,
     textColor: androidx.compose.ui.graphics.Color = Color.grey_500,
@@ -53,7 +53,7 @@ fun CustomCheckBox(
                 )
             }
            Spacer(modifier = Modifier.padding(start = 8.dp))
-           CustomText(value = stringResource(id = value), textSize = textSize, textColor = textColor, isBold = isBold)
+           CustomText(value = stringResource(id = title), textSize = textSize, textColor = textColor, isBold = isBold)
        }
         if (arrowIcon) Icon(
             modifier = Modifier.clickable{ arrowIconClick() },

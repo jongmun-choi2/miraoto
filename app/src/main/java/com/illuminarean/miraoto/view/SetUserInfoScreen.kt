@@ -163,7 +163,7 @@ fun SetUserInfoScreen(
                             modifier = Modifier
                                 .background(Color.grey_25)
                                 .padding(start = 16.dp, top = 12.dp, bottom = 12.dp),
-                            value = R.string.full_agreement,
+                            title = R.string.full_agreement,
                             textColor = Color.grey_300,
                             isBold = true,
                             checked = fullAgreement,
@@ -176,7 +176,7 @@ fun SetUserInfoScreen(
                     Spacer(modifier = Modifier.padding(top = 16.dp))
                     Column(modifier = Modifier.padding(horizontal = 16.dp)) {
                         CustomCheckBox(
-                            value = R.string.service_policy,
+                            title = R.string.service_policy,
                             checked = policeConsents.first,
                             checkBoxClick = {
                                 focusManager.clearFocus()
@@ -191,7 +191,7 @@ fun SetUserInfoScreen(
                         )
                         Spacer(modifier = Modifier.padding(top = 16.dp))
                         CustomCheckBox(
-                            value = R.string.privacy_policy,
+                            title = R.string.privacy_policy,
                             checked = policeConsents.second,
                             checkBoxClick = {
                                 focusManager.clearFocus()
@@ -206,7 +206,7 @@ fun SetUserInfoScreen(
                         )
                         Spacer(modifier = Modifier.padding(top = 16.dp))
                         CustomCheckBox(
-                            value = R.string.marketing_policy,
+                            title = R.string.marketing_policy,
                             checked = policeConsents.third,
                             checkBoxClick = {
                                 focusManager.clearFocus()
