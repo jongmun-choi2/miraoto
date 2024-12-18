@@ -127,6 +127,7 @@ class ResetPasswordViewModel @Inject constructor(
         _policeConsents.value = Triple(fullAgreement.value, fullAgreement.value, fullAgreement.value)
     }
 
+    // checkBox를 통해 약관을 동의할 경우
     fun setPoliceConsent(policeConsent: PoliceConsent) {
         _policeConsents.value = Triple(
             if (policeConsent == PoliceConsent.SERVICE) !_policeConsents.value.first else _policeConsents.value.first,
@@ -135,6 +136,7 @@ class ResetPasswordViewModel @Inject constructor(
         _fullAgreement.value = _policeConsents.value.first && _policeConsents.value.second && _policeConsents.value.third
     }
 
+    // 약관 상세인 BottomSheet에서 버튼을 통해 약관을 동의할 경우
     fun agreePoliceConsent(policeConsent: PoliceConsent) {
         _policeConsents.value = Triple(
             if (policeConsent == PoliceConsent.SERVICE) true else _policeConsents.value.first,
