@@ -7,8 +7,10 @@ import com.illuminarean.miraoto.model.ResetEmailVerificationRequest
 import com.illuminarean.miraoto.model.SetNewPasswordRequest
 import com.illuminarean.miraoto.model.SignUpRequest
 import com.illuminarean.miraoto.repository.LoginRepository
+import com.illuminarean.miraoto.utils.Utils.calculateAge
 import com.illuminarean.miraoto.utils.Utils.checkPassword
 import com.illuminarean.miraoto.utils.Utils.setEmailTextFieldState
+import com.illuminarean.miraoto.view.PoliceConsent
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -37,6 +39,24 @@ class ResetPasswordViewModel @Inject constructor(
 
     private val _passwordState = MutableStateFlow<Pair<TextFieldState, TextFieldState>>(Pair(TextFieldState.ACTIVE, TextFieldState.ACTIVE))
     val passwordState: StateFlow<Pair<TextFieldState, TextFieldState>> = _passwordState.asStateFlow()
+
+    private val _name = MutableStateFlow("")
+    val name: StateFlow<String> = _name.asStateFlow()
+
+    private val _dateOfBirth = MutableStateFlow("")
+    val dateOfBirth: StateFlow<String> = _dateOfBirth.asStateFlow()
+
+    // 사용자 정보 - 이름, 생년월일
+    private val _userInfoState = MutableStateFlow(Pair(TextFieldState.ACTIVE, TextFieldState.ACTIVE))
+    val userInfoState: StateFlow<Pair<TextFieldState, TextFieldState>> = _userInfoState.asStateFlow()
+
+    // 이용 약관 전체 동의
+    private val _fullAgreement = MutableStateFlow(false)
+    val fullAgreement: StateFlow<Boolean> = _fullAgreement.asStateFlow()
+
+    // 약관 동의 변수 (서비스 이용 약관, 개인정보 처리 방침, 마케팅 정보 수신)
+    private val _policeConsents = MutableStateFlow(Triple(false, false, false))
+    val policeConsents: StateFlow<Triple<Boolean, Boolean, Boolean>> = _policeConsents.asStateFlow()
 
     private val _resetPasswordEvents = MutableSharedFlow<ResetPasswordEvents>()
     val resetPasswordEvents: SharedFlow<ResetPasswordEvents> = _resetPasswordEvents.asSharedFlow()
@@ -71,6 +91,56 @@ class ResetPasswordViewModel @Inject constructor(
                 else -> TextFieldState.ERROR
             }
         )
+    }
+
+    fun setName(name: String) {
+        _name.value = name
+        setNameState(name)
+    }
+
+    fun setNameState(name: String) {
+        val nameState = when(name.length) {
+            0 -> TextFieldState.ACTIVE
+            1 -> TextFieldState.ERROR
+            else -> TextFieldState.CONFIRM
+        }
+        _userInfoState.value = Pair(nameState, userInfoState.value.second)
+    }
+
+    fun setDateOfBirth(dateOfBirth: String?) {
+        if (dateOfBirth.isNullOrEmpty()) {
+            _userInfoState.value = Pair(userInfoState.value.first, TextFieldState.ACTIVE)
+        } else {
+            val date = "${dateOfBirth.substring(0,4)}-${dateOfBirth.substring(4,6)}-${dateOfBirth.substring(6)}"
+            _dateOfBirth.value = date
+            setDateOfBirthState(dateOfBirth.toLong())
+        }
+    }
+
+    fun setDateOfBirthState(dateOfBirth: Long) {
+        val dateOfBirthState = if (calculateAge(dateOfBirth) < 14) TextFieldState.ERROR else TextFieldState.CONFIRM
+        _userInfoState.value = Pair(userInfoState.value.first, dateOfBirthState)
+    }
+
+    fun setFullAgreement() {
+        _fullAgreement.value = !fullAgreement.value
+        _policeConsents.value = Triple(fullAgreement.value, fullAgreement.value, fullAgreement.value)
+    }
+
+    fun setPoliceConsent(policeConsent: PoliceConsent) {
+        _policeConsents.value = Triple(
+            if (policeConsent == PoliceConsent.SERVICE) !_policeConsents.value.first else _policeConsents.value.first,
+            if (policeConsent == PoliceConsent.PRIVACY) !_policeConsents.value.second else _policeConsents.value.second,
+            if (policeConsent == PoliceConsent.MARKETING) !_policeConsents.value.third else _policeConsents.value.third)
+        _fullAgreement.value = _policeConsents.value.first && _policeConsents.value.second && _policeConsents.value.third
+    }
+
+    fun agreePoliceConsent(policeConsent: PoliceConsent) {
+        _policeConsents.value = Triple(
+            if (policeConsent == PoliceConsent.SERVICE) true else _policeConsents.value.first,
+            if (policeConsent == PoliceConsent.PRIVACY) true else _policeConsents.value.second,
+            if (policeConsent == PoliceConsent.MARKETING) true else _policeConsents.value.third)
+        _fullAgreement.value = _policeConsents.value.first && _policeConsents.value.second && _policeConsents.value.third
     }
 
     fun setResetPasswordEvents(events: ResetPasswordEvents) {
