@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.illuminarean.miraoto.customCompose.TextFieldState
 import com.illuminarean.miraoto.model.ResetEmailVerificationRequest
 import com.illuminarean.miraoto.model.SetNewPasswordRequest
+import com.illuminarean.miraoto.model.SignUpRequest
 import com.illuminarean.miraoto.repository.LoginRepository
 import com.illuminarean.miraoto.utils.Utils.checkPassword
 import com.illuminarean.miraoto.utils.Utils.setEmailTextFieldState
@@ -160,6 +161,27 @@ class ResetPasswordViewModel @Inject constructor(
                     when (response.code()) {
                         403 -> {
                             setResetPasswordEvents(ResetPasswordEvents.NotConfirmEmail)
+                        }
+                    }
+                }
+            } catch (e: UnknownHostException) {
+                setResetPasswordEvents(ResetPasswordEvents.Error(response.code(), response.errorBody().toString()))
+            } catch (e: SocketTimeoutException) {
+                setResetPasswordEvents(ResetPasswordEvents.Error(response.code(), response.errorBody().toString()))
+            }
+        }
+    }
+
+    fun signUp(success: () -> Unit) {
+        viewModelScope.launch {
+            val response = repository.signUp(SignUpRequest(name.value, email.value, password.value.first, password.value.second, dateOfBirth.value, policeConsents.value.third))
+            try {
+                if (response.isSuccessful) {
+                    success()
+                } else {
+                    when (response.code()) {
+                        401 -> {
+                            setResetPasswordEvents(ResetPasswordEvents.NotRegisterEmail)
                         }
                     }
                 }
