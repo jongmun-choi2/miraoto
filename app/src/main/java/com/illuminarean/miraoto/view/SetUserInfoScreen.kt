@@ -165,7 +165,7 @@ fun SetUserInfoScreen(
                                 .padding(start = 16.dp, top = 12.dp, bottom = 12.dp),
                             value = R.string.full_agreement,
                             textColor = Color.grey_300,
-                            isBoolean = true,
+                            isBold = true,
                             checked = fullAgreement,
                             checkBoxClick = {
                                 focusManager.clearFocus()
