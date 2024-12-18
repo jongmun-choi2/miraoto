@@ -17,6 +17,7 @@ import com.illuminarean.miraoto.view.LoginScreen
 import com.illuminarean.miraoto.view.LoginSuccessScreen
 import com.illuminarean.miraoto.view.SendEmailScreen
 import com.illuminarean.miraoto.view.SetPasswordScreen
+import com.illuminarean.miraoto.view.SetUserInfoScreen
 import com.illuminarean.miraoto.view.SplashScreen
 import com.illuminarean.miraoto.viewmodel.ResetPasswordEvents
 import com.illuminarean.miraoto.viewmodel.ResetPasswordViewModel
@@ -236,8 +237,59 @@ fun LoginNavHost(
                             }
                         }
                     }
-                                     },
+                },
                 onClickAlert = viewModel::setResetPasswordEvents
+            )
+        }
+        composable(route = LoginScreen.SetUserInfo.route,
+            enterTransition = {
+                slideInHorizontally(
+                    initialOffsetX = { it }
+                )
+            },
+            popEnterTransition = {
+                fadeIn(animationSpec = tween(200))
+            },
+            popExitTransition = {
+                slideOutHorizontally(
+                    targetOffsetX = { 1000 }
+                )
+            }
+        ) { backStackEntry ->
+            val parentEntry = remember(backStackEntry) {
+                navController.getBackStackEntry(LoginScreen.SendEmail.route)
+            }
+            val viewModel = hiltViewModel<ResetPasswordViewModel>(parentEntry)
+            val name = viewModel.name.collectAsStateWithLifecycle()
+            val dateOfBirth = viewModel.dateOfBirth.collectAsStateWithLifecycle()
+            val userInfoState = viewModel.userInfoState.collectAsStateWithLifecycle()
+            val fullAgreement = viewModel.fullAgreement.collectAsStateWithLifecycle()
+            val policeConsents = viewModel.policeConsents.collectAsStateWithLifecycle()
+
+            SetUserInfoScreen(
+                name = name.value,
+                dateOfBirth = dateOfBirth.value,
+                userInfoState = userInfoState.value,
+                fullAgreement = fullAgreement.value,
+                policeConsents = policeConsents.value,
+                onClickBackButton = {
+                    navController.navigate(LoginScreen.SetPassword.route) {
+                        launchSingleTop = true
+                        popUpTo(LoginScreen.SetPassword.route) { inclusive = false }
+                    }
+                },
+                onClickFullAgreement = viewModel::setFullAgreement,
+                onClickPoliceConsent = viewModel::setPoliceConsent,
+                setName = viewModel::setName,
+                setDateOfBirth = viewModel::setDateOfBirth,
+                onClickBottomSheetAgree = viewModel::agreePoliceConsent,
+                onClickSignUp = {
+                    viewModel.signUp {
+                        navController.navigate(LoginScreen.LoginSuccess.route) {
+                            launchSingleTop = true
+                        }
+                    }
+                }
             )
         }
         composable(route = LoginScreen.LoginSuccess.route,
@@ -256,7 +308,7 @@ fun LoginNavHost(
             }
         ) {
             LoginSuccessScreen(
-                isSignUp = false,
+                isSignUp = isSignUp,
                 onClickButton = {
                     navController.navigate(LoginScreen.Login.route) {
                         launchSingleTop = true
