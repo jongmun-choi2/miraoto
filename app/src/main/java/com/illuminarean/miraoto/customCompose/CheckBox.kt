@@ -29,7 +29,7 @@ fun CustomCheckBox(
     modifier: Modifier = Modifier,
     textColor: androidx.compose.ui.graphics.Color = Color.grey_500,
     textSize: Int = 16,
-    isBoolean: Boolean = false,
+    isBold: Boolean = false,
     checked: Boolean = false,
     arrowIcon: Boolean = false,
     arrowIconClick: () -> Unit = {}
@@ -53,7 +53,7 @@ fun CustomCheckBox(
                 )
             }
            Spacer(modifier = Modifier.padding(start = 8.dp))
-           CustomText(value = stringResource(id = value), textSize = textSize, textColor = textColor, isBold = isBoolean)
+           CustomText(value = stringResource(id = value), textSize = textSize, textColor = textColor, isBold = isBold)
        }
         if (arrowIcon) Icon(
             modifier = Modifier.clickable{ arrowIconClick() },
