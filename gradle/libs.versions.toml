@@ -16,6 +16,7 @@ retrofit = "2.11.0"
 okhttp = "4.12.0"
 moshiVersion = "1.15.1"
 moshiConvertor = "2.11.0"
+wheelview = "2.0.5"
 
 
 [libraries]
@@ -43,6 +44,7 @@ okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
 logging-interceptor = { module = "com.squareup.okhttp3:logging-interceptor", version.ref = "okhttp" }
 moshi-converter = { module = "com.squareup.retrofit2:converter-moshi", version.ref = "moshiConvertor"}
 moshi-kotlin-codegen = { module = "com.squareup.moshi:moshi-kotlin-codegen", version.ref = "moshiVersion" }
+wheelview = { module = "com.github.ozcanalasalvar.picker:wheelview", version.ref = "wheelview" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
