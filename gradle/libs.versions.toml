@@ -23,6 +23,7 @@ constraintlayout = "2.2.0"
 viewpager2 = "1.1.0"
 material = "1.12.0"
 wheelview = "2.0.5"
+activity = "1.9.3"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -55,6 +56,7 @@ androidx-constraintlayout = { module = "androidx.constraintlayout:constraintlayo
 androidx-viewpager2 = { module = "androidx.viewpager2:viewpager2", version.ref = "viewpager2" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 wheelview = { module = "com.github.ozcanalasalvar.picker:wheelview", version.ref = "wheelview" }
+androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
