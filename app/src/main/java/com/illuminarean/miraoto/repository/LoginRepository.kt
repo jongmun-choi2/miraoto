@@ -23,7 +23,7 @@ class LoginRepository @Inject constructor(private val apiHelper: ApiHelper) : Ba
         return apiHelper.sendEmailToSignUp(EmailRequest(email))
     }
 
-    suspend fun checkResetEmail(email: String) : Response<CheckResetEmailResponse> {
+    suspend fun checkResetEmail(email: String) : Result<CheckResetEmailResponse> {
         return apiHelper.checkResetEmail(EmailRequest(email))
     }
 

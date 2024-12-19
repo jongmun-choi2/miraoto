@@ -15,7 +15,7 @@ interface ApiHelper {
 
     suspend fun login(loginInfo: LoginRequest) : Response<LoginResponse>
     suspend fun sendEmailToSignUp(email: EmailRequest) : Result<CheckResetEmailResponse>
-    suspend fun checkResetEmail(email: EmailRequest) : Response<CheckResetEmailResponse>
+    suspend fun checkResetEmail(email: EmailRequest) : Result<CheckResetEmailResponse>
     suspend fun confirmEmailToSignUp(email: EmailRequest) : Response<MiraotoResponse>
     suspend fun confirmResetEmail(email: EmailRequest) : Response<MiraotoResponse>
     suspend fun signUp(userInfo: SignUpRequest) : Response<SignUpResponse>

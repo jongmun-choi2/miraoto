@@ -161,7 +161,7 @@ class ResetPasswordViewModel @Inject constructor(
                 when (it) {
                     is NetworkException -> {
                         when(it.code) {
-                            "11003" -> setResetPasswordEvents(ResetPasswordEvents.NotRegisterEmail)
+                            "12002" -> setResetPasswordEvents(ResetPasswordEvents.ExceededEmailVerification)
                             "12004" -> setResetPasswordEvents(ResetPasswordEvents.DuplicatedEmail)
                             "12006" -> resetEmailVerification { sendEmailToSignUp(success) }
                         }
@@ -177,23 +177,22 @@ class ResetPasswordViewModel @Inject constructor(
     fun checkResetEmail(success: () -> Unit) {
         viewModelScope.launch {
             val response = repository.checkResetEmail(email.value)
-            try {
-                if (response.isSuccessful) {
-                    success()
-                } else {
-                    when (response.code()) {
-                        401 -> {
-                            setResetPasswordEvents(ResetPasswordEvents.NotRegisterEmail)
-                        }
-                        429 -> {
-                            setResetPasswordEvents(ResetPasswordEvents.ExceededEmailVerification)
+            response.onSuccess {
+                success()
+            }.onFailure {
+                when (it) {
+                    is NetworkException -> {
+                        when(it.code) {
+                            "11003" -> setResetPasswordEvents(ResetPasswordEvents.NotRegisterEmail)
+                            "12002" -> setResetPasswordEvents(ResetPasswordEvents.ExceededEmailVerification)
+                            "12004" -> setResetPasswordEvents(ResetPasswordEvents.DuplicatedEmail)
+                            "12006" -> resetEmailVerification { sendEmailToSignUp(success) }
                         }
                     }
+                    else -> {
+                        setResetPasswordEvents(ResetPasswordEvents.Error(errorMessage = it.message ?: ""))
+                    }
                 }
-            } catch (e: UnknownHostException) {
-                setResetPasswordEvents(ResetPasswordEvents.Error(response.code(), response.errorBody().toString()))
-            } catch (e: SocketTimeoutException) {
-                setResetPasswordEvents(ResetPasswordEvents.Error(response.code(), response.errorBody().toString()))
             }
         }
     }
