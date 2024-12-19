@@ -119,7 +119,7 @@ fun SetPasswordScreen(
             ) {
                 CustomAlertDialog(
                     modifier = Modifier.align(Alignment.Center),
-                    value = if (isSignUp) R.string.click_close_signup else R.string.reset_password_settings,
+                    value = if (isSignUp) R.string.click_close_signup else R.string.click_close_reset_password,
                     buttonString = arrayListOf(
                         R.string.cancel, R.string.confirm
                     ),

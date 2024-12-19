@@ -133,8 +133,8 @@ fun CheckEmailVerificationScreen(
                         ResetPasswordEvents.SendEmail -> R.string.resend_email_complete
                         ResetPasswordEvents.NotConfirmEmail -> if (isSignUp) R.string.not_confirm_email_signup else R.string.not_confirm_email
                         ResetPasswordEvents.ExceededEmailVerification -> R.string.exceeded_email_verification
-                        ResetPasswordEvents.ClickClose -> if (isSignUp) R.string.click_close_signup else R.string.resend_email
-                        else -> R.string.reset_password_settings
+                        ResetPasswordEvents.ClickClose -> if (isSignUp) R.string.click_close_signup else R.string.click_close_reset_password
+                        else -> R.string.click_close_reset_password
                     },
                     buttonString = if (events == ResetPasswordEvents.ClickClose) arrayListOf(R.string.cancel, R.string.confirm) else arrayListOf(R.string.confirm),
                     onClickButton = if (events == ResetPasswordEvents.ClickClose) arrayListOf(
