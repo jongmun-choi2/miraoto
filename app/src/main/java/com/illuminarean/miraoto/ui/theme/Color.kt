@@ -22,7 +22,6 @@ object Color {
 
     val white = Color(0xFFFFFFFF)
     val white_100 = Color(0xFFF7FAFC)
-    val text_background = Color(0xFFF7F7F7)
     val transparent = Color(0x00000000)
     val border = Color(0xFFEFF2F5)
 }

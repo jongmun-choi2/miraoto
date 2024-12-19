@@ -5,9 +5,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -16,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -48,6 +52,7 @@ fun CustomText(
         textAlign = textAlign,
         textDecoration = if (isUnderline) TextDecoration.Underline else TextDecoration.None,
         color = textColor,
+        lineHeight = 25.6.sp,
         fontSize = textSize.sp,
         fontFamily = notoSansJpFont,
         fontWeight = if (isBold) FontWeight.W700 else FontWeight.W400
@@ -70,6 +75,7 @@ fun CustomText(
         textAlign = textAlign,
         textDecoration = if (isUnderline) TextDecoration.Underline else TextDecoration.None,
         color = textColor,
+        lineHeight = 25.6.sp,
         fontSize = textSize.sp,
         fontFamily = notoSansJpFont,
         fontWeight = if (isBold) FontWeight.W700 else FontWeight.W400
@@ -96,7 +102,7 @@ fun CustomOutlinedTextField(
         }
         Box {
             OutlinedTextField(
-                modifier = modifier.fillMaxWidth(),
+                modifier = modifier.fillMaxWidth().height(52.dp),
                 value = value,
                 onValueChange = { newValue ->
                     onChangeText(
@@ -106,9 +112,11 @@ fun CustomOutlinedTextField(
                 textStyle = TextStyle(color = Color.grey_700),
                 placeholder = {
                     Text(
+                        modifier = Modifier.defaultMinSize(0.dp, 0.dp),
                         text = stringResource(id = placeHolder),
                         fontSize = 14.sp,
-                        color = if (state == TextFieldState.READONLY) Color.grey_200 else Color.grey_100
+                        color = if (state == TextFieldState.READONLY) Color.grey_200 else Color.grey_100,
+                        style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
                     )
                 },
                 isError = state == TextFieldState.ERROR,
@@ -130,8 +138,10 @@ fun CustomOutlinedTextField(
                     unfocusedPlaceholderColor = Color.grey_100,
                     errorContainerColor = Color.white,
                     errorIndicatorColor = Color.red_500,
-                    disabledContainerColor = Color.grey_50
+                    disabledContainerColor = Color.grey_50,
+                    disabledIndicatorColor = Color.grey_100
                 ),
+                shape = RoundedCornerShape(8.dp),
                 keyboardOptions = KeyboardOptions.Default.copy(keyboardType = keyboardType),
                 visualTransformation = if (keyboardType == KeyboardType.Password) PasswordVisualTransformation() else VisualTransformation.None
             )
