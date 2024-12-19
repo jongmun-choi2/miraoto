@@ -18,6 +18,8 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object ApiModule {
 
+    private val resultFactory = ResultFactory()
+
     @Provides
     @Singleton
     fun provideInterceptor(): Interceptor {
@@ -49,6 +51,7 @@ object ApiModule {
         val moshi = Moshi.Builder().build()
         return Retrofit.Builder()
             .addConverterFactory(MoshiConverterFactory.create(moshi))
+            .addCallAdapterFactory(resultFactory)
             .baseUrl(BuildConfig.SERVER_URL)
             .client(okHttpClient)
             .build()

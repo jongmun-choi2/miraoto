@@ -25,7 +25,7 @@ interface ApiService {
      * 회원가입 시 중복 체크를 위한 인증 메일 발송
      */
     @POST("/api/v1/users/email/verification")
-    suspend fun sendEmailToSignUp(@Body email: EmailRequest): Response<CheckResetEmailResponse>
+    suspend fun sendEmailToSignUp(@Body email: EmailRequest): Result<CheckResetEmailResponse>
 
     /**
      * 비밀번호 재설정 시 메일 발송
