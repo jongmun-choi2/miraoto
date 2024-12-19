@@ -141,11 +141,6 @@ fun LoginNavHost(
             val events =
                 viewModel.resetPasswordEvents.collectAsStateWithLifecycle(ResetPasswordEvents.Init)
 
-            when (events.value) {
-                ResetPasswordEvents.ResetEmailVerification -> viewModel.resetEmailVerification()
-                else -> {}
-            }
-
             CheckEmailVerificationScreen(
                 isSignUp = isSignUp,
                 email = email.value,
@@ -204,11 +199,6 @@ fun LoginNavHost(
             val passwordStates = viewModel.passwordState.collectAsStateWithLifecycle()
             val events =
                 viewModel.resetPasswordEvents.collectAsStateWithLifecycle(ResetPasswordEvents.Init)
-
-            when (events.value) {
-                ResetPasswordEvents.ResetEmailVerification -> viewModel.resetEmailVerification()
-                else -> {}
-            }
 
             SetPasswordScreen(
                 isSignUp = isSignUp,
