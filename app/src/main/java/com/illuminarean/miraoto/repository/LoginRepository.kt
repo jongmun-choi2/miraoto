@@ -4,6 +4,7 @@ import com.illuminarean.miraoto.model.CheckResetEmailResponse
 import com.illuminarean.miraoto.model.EmailRequest
 import com.illuminarean.miraoto.model.LoginRequest
 import com.illuminarean.miraoto.model.LoginResponse
+import com.illuminarean.miraoto.model.MiraotoResponse
 import com.illuminarean.miraoto.model.ResetEmailVerificationRequest
 import com.illuminarean.miraoto.model.SetNewPasswordRequest
 import com.illuminarean.miraoto.model.SignUpRequest
@@ -18,19 +19,19 @@ class LoginRepository @Inject constructor(private val apiHelper: ApiHelper) : Ba
         return apiHelper.login(loginInfo)
     }
 
-    suspend fun sendEmailToSignUp(email: String) : Response<CheckResetEmailResponse> {
+    suspend fun sendEmailToSignUp(email: String) : Result<CheckResetEmailResponse> {
         return apiHelper.sendEmailToSignUp(EmailRequest(email))
     }
 
-    suspend fun checkResetEmail(email: String) : Response<CheckResetEmailResponse> {
+    suspend fun checkResetEmail(email: String) : Result<CheckResetEmailResponse> {
         return apiHelper.checkResetEmail(EmailRequest(email))
     }
 
-    suspend fun confirmEmailToSignUp(email: String) : Response<com.illuminarean.miraoto.model.Response> {
+    suspend fun confirmEmailToSignUp(email: String) : Response<MiraotoResponse> {
         return apiHelper.confirmEmailToSignUp(EmailRequest(email))
     }
 
-    suspend fun confirmResetEmail(email: String) : Response<com.illuminarean.miraoto.model.Response> {
+    suspend fun confirmResetEmail(email: String) : Response<MiraotoResponse> {
         return apiHelper.confirmResetEmail(EmailRequest(email))
     }
 
@@ -38,11 +39,11 @@ class LoginRepository @Inject constructor(private val apiHelper: ApiHelper) : Ba
         return apiHelper.signUp(userInfo)
     }
 
-    suspend fun setNewPassword(setNewPassword: SetNewPasswordRequest) : Response<com.illuminarean.miraoto.model.Response> {
+    suspend fun setNewPassword(setNewPassword: SetNewPasswordRequest) : Response<MiraotoResponse> {
         return apiHelper.setNewPassword(setNewPassword)
     }
 
-    suspend fun resetEmailVerification(resetEmailVerificationRequest: ResetEmailVerificationRequest) : Response<com.illuminarean.miraoto.model.Response> {
+    suspend fun resetEmailVerification(resetEmailVerificationRequest: ResetEmailVerificationRequest) : Response<MiraotoResponse> {
         return apiHelper.resetEmailVerification(resetEmailVerificationRequest)
     }
 }

@@ -4,6 +4,7 @@ import com.illuminarean.miraoto.model.CheckResetEmailResponse
 import com.illuminarean.miraoto.model.EmailRequest
 import com.illuminarean.miraoto.model.LoginRequest
 import com.illuminarean.miraoto.model.LoginResponse
+import com.illuminarean.miraoto.model.MiraotoResponse
 import com.illuminarean.miraoto.model.ResetEmailVerificationRequest
 import com.illuminarean.miraoto.model.SetNewPasswordRequest
 import com.illuminarean.miraoto.model.SignUpRequest
@@ -17,19 +18,19 @@ class ApiHelperImpl @Inject constructor(private val apiService: ApiService) : Ap
         return apiService.login(loginInfo)
     }
 
-    override suspend fun sendEmailToSignUp(email: EmailRequest): Response<CheckResetEmailResponse> {
+    override suspend fun sendEmailToSignUp(email: EmailRequest): Result<CheckResetEmailResponse> {
         return apiService.sendEmailToSignUp(email)
     }
 
-    override suspend fun checkResetEmail(email: EmailRequest): Response<CheckResetEmailResponse> {
+    override suspend fun checkResetEmail(email: EmailRequest): Result<CheckResetEmailResponse> {
         return apiService.checkResetEmail(email)
     }
 
-    override suspend fun confirmEmailToSignUp(email: EmailRequest): Response<com.illuminarean.miraoto.model.Response> {
+    override suspend fun confirmEmailToSignUp(email: EmailRequest): Response<MiraotoResponse> {
         return apiService.confirmEmailToSignUp(email)
     }
 
-    override suspend fun confirmResetEmail(email: EmailRequest): Response<com.illuminarean.miraoto.model.Response> {
+    override suspend fun confirmResetEmail(email: EmailRequest): Response<MiraotoResponse> {
         return apiService.confirmResetEmail(email)
     }
 
@@ -37,11 +38,11 @@ class ApiHelperImpl @Inject constructor(private val apiService: ApiService) : Ap
         return apiService.signUp(userInfo)
     }
 
-    override suspend fun setNewPassword(setNewPassword: SetNewPasswordRequest): Response<com.illuminarean.miraoto.model.Response> {
+    override suspend fun setNewPassword(setNewPassword: SetNewPasswordRequest): Response<MiraotoResponse> {
         return apiService.setNewPassword(setNewPassword)
     }
 
-    override suspend fun resetEmailVerification(resetEmailVerificationRequest: ResetEmailVerificationRequest): Response<com.illuminarean.miraoto.model.Response> {
+    override suspend fun resetEmailVerification(resetEmailVerificationRequest: ResetEmailVerificationRequest): Response<MiraotoResponse> {
         return apiService.resetEmailVerification(resetEmailVerificationRequest)
     }
 }
