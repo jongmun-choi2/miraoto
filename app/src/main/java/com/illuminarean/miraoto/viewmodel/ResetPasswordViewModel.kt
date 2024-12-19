@@ -307,17 +307,11 @@ sealed class ResetPasswordEvents {
     data object Init : ResetPasswordEvents()
     data object NotRegisterEmail : ResetPasswordEvents()
     data object SendEmail : ResetPasswordEvents()
-    data object SuccessResetEmailVerification : ResetPasswordEvents()
-    data object ConfirmEmail : ResetPasswordEvents()
-    data object SuccessResetPassword : ResetPasswordEvents()
     data class Error(val errorCode: Int? = null, val errorMessage: String) : ResetPasswordEvents()
 
     // Alert
-    data object ResendEmail : ResetPasswordEvents()
     data object NotConfirmEmail : ResetPasswordEvents()
     data object DuplicatedEmail : ResetPasswordEvents()
     data object ExceededEmailVerification : ResetPasswordEvents()
     data object ClickClose : ResetPasswordEvents()
-    data object ResetEmailVerification : ResetPasswordEvents()
-    data object MoveToLogin : ResetPasswordEvents()
 }
