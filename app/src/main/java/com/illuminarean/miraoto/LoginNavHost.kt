@@ -4,6 +4,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -128,8 +129,8 @@ fun LoginNavHost(
                 fadeIn(animationSpec = tween(200))
             },
             popExitTransition = {
-                slideOutHorizontally(
-                    targetOffsetX = { it }
+                slideOutVertically (
+                    targetOffsetY = { it }
                 )
             }
         ) { backStackEntry ->
@@ -186,8 +187,8 @@ fun LoginNavHost(
                 fadeIn(animationSpec = tween(200))
             },
             popExitTransition = {
-                slideOutHorizontally(
-                    targetOffsetX = { it }
+                slideOutVertically (
+                    targetOffsetY = { it }
                 )
             }
         ) { backStackEntry ->
