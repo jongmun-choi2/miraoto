@@ -13,13 +13,12 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.illuminarean.miraoto.view.CheckEmailVerificationScreen
-import com.illuminarean.miraoto.view.LoginScreen
-import com.illuminarean.miraoto.view.LoginSuccessScreen
-import com.illuminarean.miraoto.view.SendEmailScreen
-import com.illuminarean.miraoto.view.SetPasswordScreen
-import com.illuminarean.miraoto.view.SetUserInfoScreen
-import com.illuminarean.miraoto.view.SplashScreen
+import com.illuminarean.miraoto.view.login.CheckEmailVerificationScreen
+import com.illuminarean.miraoto.view.login.LoginScreen
+import com.illuminarean.miraoto.view.login.LoginSuccessScreen
+import com.illuminarean.miraoto.view.login.SendEmailScreen
+import com.illuminarean.miraoto.view.login.SetPasswordScreen
+import com.illuminarean.miraoto.view.login.SetUserInfoScreen
 import com.illuminarean.miraoto.viewmodel.ResetPasswordEvents
 import com.illuminarean.miraoto.viewmodel.ResetPasswordViewModel
 
@@ -28,20 +27,12 @@ fun LoginNavHost(
     moveMainScreen: () -> Unit,
     appFinish: () -> Unit,
     navController: NavHostController = rememberNavController(),
-    startDestination: String = LoginScreen.Splash.route
+    startDestination: String = LoginScreen.Login.route
 ) {
     // 이메일 회원가입, 비밀번호 재설정 시 이메일 확인하는 화면의 구성이 유사하여 "isSignUp"으로 분기처리하여 화면 구성
     var isSignUp: Boolean = true
 
     NavHost(navController = navController, startDestination = startDestination) {
-        composable(LoginScreen.Splash.route) {
-            SplashScreen {
-                navController.navigate(LoginScreen.Login.route) {
-                    launchSingleTop = true
-                    popUpTo(LoginScreen.Splash.route) { inclusive = true }
-                }
-            }
-        }
         composable(LoginScreen.Login.route) {
             LoginScreen(
                 onClickSignUp = {
@@ -312,7 +303,6 @@ fun LoginNavHost(
 }
 
 sealed class LoginScreen(val route: String) {
-    data object Splash : LoginScreen("splash")
     data object Login : LoginScreen("login")
     data object SendEmail : LoginScreen("sendEmail")
     data object CheckEmailVerification : LoginScreen("checkEmailVerification")

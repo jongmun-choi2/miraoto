@@ -1,4 +1,4 @@
-package com.illuminarean.miraoto.view
+package com.illuminarean.miraoto.view.login
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -67,7 +67,7 @@ fun LoginScreen(
                 .background(Color.white)
                 .safeContentPadding()
         ) {
-            CustomHeader(headerTitle = null, headerIconType = HeaderIconType.CLOSE, onClick = {})
+            CustomHeader(headerTitle = null, headerIconType = HeaderIconType.CLOSE, onClick = {moveMainScreen()})
             Column(
                 modifier = Modifier.padding(start = 20.dp, top = 40.dp, end = 20.dp)
             ) {

@@ -1,4 +1,4 @@
-package com.illuminarean.miraoto.view
+package com.illuminarean.miraoto.view.login
 
 import android.content.Intent
 import android.os.Bundle
