@@ -2,6 +2,9 @@ package com.illuminarean.miraoto.utils
 
 import android.util.Patterns
 import com.illuminarean.miraoto.customCompose.TextFieldState
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import java.util.regex.Pattern
 
 object Utils {
@@ -34,5 +37,15 @@ object Utils {
             password.checkPassword() -> TextFieldState.CONFIRM
             else -> TextFieldState.ERROR
         }
+    }
+
+    fun currentDate(dateForm: String): String {
+        return SimpleDateFormat(dateForm, Locale.JAPAN).format(Date())
+    }
+
+    fun calculateAge(dateOfBirth: Long): Int {
+        val currentDate = currentDate("yyyyMMdd").toLong()
+        val calculatedDate = if (currentDate <= dateOfBirth) "000000" else (currentDate - dateOfBirth).toString()
+        return calculatedDate.take(if (calculatedDate.length == 6) 2 else 1).toInt()
     }
 }

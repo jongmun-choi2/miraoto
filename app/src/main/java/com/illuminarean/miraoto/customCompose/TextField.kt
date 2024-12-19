@@ -1,13 +1,19 @@
 package com.illuminarean.miraoto.customCompose
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
@@ -78,67 +84,77 @@ fun CustomOutlinedTextField(
     modifier: Modifier = Modifier,
     onChangeText: (String) -> Unit = {},
     maxLength: Int? = null,
-    keyboardType: KeyboardType = KeyboardType.Text
+    keyboardType: KeyboardType = KeyboardType.Text,
+    @StringRes headerTitle: Int? = null,
+    @StringRes errorMessage: Int? = null,
+    hint: String? = null
 ) {
-    if (state == TextFieldState.READONLY) ReadOnlyOutlinedTextField(stringResource(id = placeHolder)) else {
-        OutlinedTextField(
-            modifier = modifier.fillMaxWidth(),
-            value = value,
-            onValueChange = { newValue ->
-                onChangeText(
-                    if (maxLength != null) limitTextLength(newValue, maxLength) else newValue
-                )
-            },
-            textStyle = TextStyle(color = Color.grey_700),
-            placeholder = {
-                Text(
-                    text = stringResource(id = placeHolder),
-                    fontSize = 14.sp
-                )
-            },
-            isError = state == TextFieldState.ERROR,
-            singleLine = true,
-            colors = TextFieldDefaults.colors(
-                focusedContainerColor = Color.white,
-                focusedIndicatorColor = when (state) {
-                    TextFieldState.ACTIVE -> Color.grey_900
-                    TextFieldState.CONFIRM -> Color.green_500
-                    else -> Color.grey_900
+    Column {
+        if (headerTitle != null) {
+            CustomText(value = headerTitle, textSize = 14, textColor = Color.grey_400)
+            Spacer(modifier = Modifier.padding(top = 4.dp))
+        }
+        Box {
+            OutlinedTextField(
+                modifier = modifier.fillMaxWidth(),
+                value = value,
+                onValueChange = { newValue ->
+                    onChangeText(
+                        if (maxLength != null) limitTextLength(newValue, maxLength) else newValue
+                    )
                 },
-                focusedPlaceholderColor = Color.grey_100,
-                unfocusedContainerColor = Color.white,
-                unfocusedIndicatorColor = when (state) {
-                    TextFieldState.CONFIRM -> Color.green_500
-                    else -> Color.grey_100
+                textStyle = TextStyle(color = Color.grey_700),
+                placeholder = {
+                    Text(
+                        text = stringResource(id = placeHolder),
+                        fontSize = 14.sp,
+                        color = if (state == TextFieldState.READONLY) Color.grey_200 else Color.grey_100
+                    )
                 },
-                unfocusedPlaceholderColor = Color.grey_100,
-                errorContainerColor = Color.white,
-                errorIndicatorColor = Color.red_500
-            ),
-            keyboardOptions = KeyboardOptions.Default.copy(keyboardType = keyboardType),
-            visualTransformation = if (keyboardType == KeyboardType.Password) PasswordVisualTransformation() else VisualTransformation.None
-        )
+                isError = state == TextFieldState.ERROR,
+                enabled = state != TextFieldState.READONLY,
+                singleLine = true,
+                colors = TextFieldDefaults.colors(
+                    focusedContainerColor = Color.white,
+                    focusedIndicatorColor = when (state) {
+                        TextFieldState.ACTIVE -> Color.grey_900
+                        TextFieldState.CONFIRM -> Color.green_500
+                        else -> Color.grey_900
+                    },
+                    focusedPlaceholderColor = Color.grey_100,
+                    unfocusedContainerColor = Color.white,
+                    unfocusedIndicatorColor = when (state) {
+                        TextFieldState.CONFIRM -> Color.green_500
+                        else -> Color.grey_100
+                    },
+                    unfocusedPlaceholderColor = Color.grey_100,
+                    errorContainerColor = Color.white,
+                    errorIndicatorColor = Color.red_500,
+                    disabledContainerColor = Color.grey_50
+                ),
+                keyboardOptions = KeyboardOptions.Default.copy(keyboardType = keyboardType),
+                visualTransformation = if (keyboardType == KeyboardType.Password) PasswordVisualTransformation() else VisualTransformation.None
+            )
+            if (hint != null) {
+                Row(
+                    modifier = Modifier.align(Alignment.CenterEnd).padding(end = 15.dp)
+                ) {
+                    CustomText(value = hint, textSize = 13, textColor = Color.grey_100)
+                }
+            }
+        }
+        if (errorMessage != null && state == TextFieldState.ERROR) {
+            Spacer(modifier = Modifier.padding(top = 4.dp))
+            CustomText(value = errorMessage, textSize = 12, textColor = Color.red_500)
+        }
     }
-}
-
-
-// 추후 수정 요함. 수정 후 해당 주석 제거 예정
-@Composable
-fun ReadOnlyOutlinedTextField(value: String) {
-    OutlinedTextField(
-        modifier = Modifier.fillMaxWidth(),
-        value = value,
-        onValueChange = {},
-        enabled = false,
-        colors = TextFieldDefaults.colors(
-            focusedIndicatorColor = Color.grey_100
-        )
-    )
 }
 
 @Preview
 @Composable
-fun PreviewTextField() {}
+fun PreviewTextField() {
+    CustomOutlinedTextField("", R.string.marketing_policy, TextFieldState.ACTIVE)
+}
 
 val notoSansJpFont = FontFamily(
     Font(R.font.notosansjp_400, FontWeight.W400),

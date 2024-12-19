@@ -29,8 +29,7 @@ android {
             isDebuggable = true
             isShrinkResources = false
             isMinifyEnabled = false
-            // Base Url 추후 수정 요함.
-            buildConfigField("String", "SERVER_URL", "\"https://user-api-gw.dev.miraoto.jp\"")
+            buildConfigField("String", "SERVER_URL", "\"https://m.user-api-gw.dev.miraoto.jp\"")
         }
         create("qa") {
             applicationIdSuffix = ".qa"
@@ -38,7 +37,7 @@ android {
             isShrinkResources = false
             isMinifyEnabled = false
             signingConfig = signingConfigs.getByName("debug")
-            buildConfigField("String", "SERVER_URL", "\"https://user-api-gw.qa.miraoto.jp\"")
+            buildConfigField("String", "SERVER_URL", "\"https://m.user-api-gw.qa.miraoto.jp\"")
         }
         create("stg") {
             applicationIdSuffix = ".stg"
@@ -128,4 +127,7 @@ dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.crashlytics)
     implementation(libs.firebase.analytics)
+
+    // Wheel Date Picker - Compose
+    implementation(libs.wheelview)
 }

@@ -3,6 +3,7 @@ package com.illuminarean.miraoto.ui.theme
 import androidx.compose.ui.graphics.Color
 
 object Color {
+    val grey_25 = Color(0xFFF5F6F6)
     val grey_50 = Color(0xFFeceded)
     val grey_100 = Color(0xFFc4c6c8)
     val grey_200 = Color(0xFFa8aaad)
@@ -23,4 +24,5 @@ object Color {
     val white_100 = Color(0xFFF7FAFC)
     val text_background = Color(0xFFF7F7F7)
     val transparent = Color(0x00000000)
+    val border = Color(0xFFEFF2F5)
 }
