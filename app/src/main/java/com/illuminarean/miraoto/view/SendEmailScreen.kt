@@ -62,7 +62,7 @@ fun SendEmailScreen(
             )
             Column(
                 modifier = Modifier
-                    .padding(horizontal = 20.dp, vertical = 40.dp)
+                    .padding(start = 20.dp, top = 24.dp, end = 20.dp, bottom = 40.dp)
                     .fillMaxHeight(),
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
@@ -71,7 +71,7 @@ fun SendEmailScreen(
                         value = if (isSignUp) R.string.signup_email_content else R.string.reset_password_content,
                         textSize = 16
                     )
-                    Spacer(modifier = Modifier.padding(top = 32.dp))
+                    Spacer(modifier = Modifier.padding(top = 24.dp))
                     CustomOutlinedTextField(
                         value = email,
                         placeHolder = R.string.enter_email,

@@ -80,7 +80,7 @@ fun CheckEmailVerificationScreen(
                     CustomText(
                         modifier = Modifier
                             .background(
-                                Color.text_background, RoundedCornerShape(8)
+                                Color.grey_25, RoundedCornerShape(8.dp)
                             )
                             .padding(vertical = 14.dp)
                             .fillMaxWidth(),

@@ -69,7 +69,7 @@ fun CustomAlertDialog(
                 for (i in 0..numberOfButton!!) {
                     Button(
                         modifier = Modifier.weight(numberOfButton + 1f),
-                        shape = RoundedCornerShape(8),
+                        shape = RoundedCornerShape(8.dp),
                         contentPadding = PaddingValues(0.dp, 0.dp, 0.dp, 0.dp),
                         colors = ButtonDefaults.buttonColors(
                             // 디자인이 최대 버튼이 2개까지만 설계되어있어 해당 디자인에 맞게 버튼 색상을 설계

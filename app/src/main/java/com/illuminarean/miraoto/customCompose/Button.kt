@@ -32,7 +32,7 @@ fun CustomFilledButton(
         enabled = enabled,
         modifier = modifier.defaultMinSize(1.dp, 1.dp),
         contentPadding = PaddingValues(0.dp, 0.dp, 0.dp, 0.dp),
-        shape = RoundedCornerShape(8),
+        shape = RoundedCornerShape(8.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = Color.grey_900,
             disabledContainerColor = Color.grey_100
