@@ -1,4 +1,4 @@
-package com.illuminarean.miraoto.view
+package com.illuminarean.miraoto.view.login
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background

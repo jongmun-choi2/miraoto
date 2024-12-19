@@ -11,7 +11,7 @@ import com.illuminarean.miraoto.retrofit.NetworkException
 import com.illuminarean.miraoto.utils.Utils.calculateAge
 import com.illuminarean.miraoto.utils.Utils.checkPassword
 import com.illuminarean.miraoto.utils.Utils.setEmailTextFieldState
-import com.illuminarean.miraoto.view.PoliceConsent
+import com.illuminarean.miraoto.view.login.PoliceConsent
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow

@@ -1,23 +1,18 @@
 package com.illuminarean.miraoto.view.main
 
-import android.graphics.BlendMode
-import android.graphics.BlendModeColorFilter
-import android.graphics.PorterDuff
-import android.os.Build
+import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
-import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.adapter.MainViewPagerAdapter
 import com.illuminarean.miraoto.databinding.MainActivityBinding
 import com.illuminarean.miraoto.view.card.CardListFragment
+import com.illuminarean.miraoto.view.login.LoginActivity
 import com.illuminarean.miraoto.view.mypage.MyPageFragment
 import com.illuminarean.miraoto.view.project.ProjectListFragment
-import java.util.ArrayList
 
 class MainActivity : AppCompatActivity() {
 
@@ -29,6 +24,10 @@ class MainActivity : AppCompatActivity() {
         binding.lifecycleOwner = this
         initAdapter()
         setTabLayout()
+
+        binding.loginButton.setOnClickListener {
+            moveLoginActivity()
+        }
     }
 
     private fun initAdapter() {
@@ -50,5 +49,8 @@ class MainActivity : AppCompatActivity() {
         iconList.recycle()
     }
 
-
+    private fun moveLoginActivity() {
+        val intent = Intent(this, LoginActivity::class.java)
+        startActivity(intent)
+    }
 }
