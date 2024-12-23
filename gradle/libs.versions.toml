@@ -1,8 +1,7 @@
 [versions]
-
-agp = "8.5.2"
+agp = "8.7.3"
 firebaseBom = "33.7.0"
-hiltAndroid = "2.52"
+hiltAndroid = "2.53.1"
 hiltNavigationCompose = "1.2.0"
 kotlin = "2.0.21"
 coreKtx = "1.15.0"
@@ -15,9 +14,8 @@ composeBom = "2024.12.01"
 navigationCompose = "2.8.5"
 retrofit = "2.11.0"
 okhttp = "4.12.0"
-moshiVersion = "1.15.1"
+moshiVersion = "1.15.2"
 moshiConvertor = "2.11.0"
-
 appcompat = "1.7.0"
 constraintlayout = "2.2.0"
 viewpager2 = "1.1.0"

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+    <data>
+        <variable
+            name="isClose"
+            type="Boolean" />
+
+        <variable
+            name="isBtnHidden"
+            type="Boolean" />
+
+        <variable
+            name="title"
+            type="String" />
+
+        <import type="android.view.View"/>
+    </data>
+<androidx.constraintlayout.widget.ConstraintLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="11dp"
+    >
+
+    <ImageView
+        android:id="@+id/btnLeftBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@{isClose ? @drawable/ic_close : @drawable/ic_arrow_left}"
+        android:visibility="@{isBtnHidden ? View.GONE : View.VISIBLE}"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <ImageView
+        android:id="@+id/btnRight"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textSize="16dp"
+        android:textColor="@color/grey_900"
+        android:includeFontPadding="false"
+        android:text="@{title}"
+        android:gravity="center"
+        android:fontFamily="@font/notosansjp_700"
+        app:layout_constraintStart_toEndOf="@id/btnLeftBtn"
+        app:layout_constraintEnd_toStartOf="@id/btnRight"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

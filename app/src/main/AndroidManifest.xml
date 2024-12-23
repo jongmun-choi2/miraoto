@@ -13,12 +13,11 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Miraoto_android"
+        android:theme="@style/Theme.Miraoto.Kotlin"
         tools:targetApi="31">
         <activity
             android:name=".view.SplashActivity"
-            android:exported="true"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -28,13 +27,11 @@
         <activity
             android:name=".view.login.LoginActivity"
             android:exported="true"
-            android:label="@string/app_name"
-            android:theme="@style/Theme.Miraoto_android">
+            android:label="@string/app_name">
         </activity>
         <activity
             android:name=".view.main.MainActivity"
-            android:exported="true"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar"></activity>
+            android:exported="true"></activity>
     </application>
 
 </manifest>
