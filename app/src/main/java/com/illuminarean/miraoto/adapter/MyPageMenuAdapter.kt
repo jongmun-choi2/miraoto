@@ -1,6 +1,5 @@
 package com.illuminarean.miraoto.adapter
 
-import android.content.res.Resources
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
@@ -8,16 +7,16 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.illuminarean.miraoto.databinding.ItemMyPageMenuBinding
 
-class MyPageMenuAdapter : ListAdapter<String, MyPageMenuAdapter.ViewHolder>(Companion) {
+class MyPageMenuAdapter : ListAdapter<Pair<String, ()->Unit>, MyPageMenuAdapter.ViewHolder>(Companion) {
 
     class ViewHolder(val binding : ItemMyPageMenuBinding) : RecyclerView.ViewHolder(binding.root)
 
-    companion object : DiffUtil.ItemCallback<String>() {
-        override fun areItemsTheSame(oldItem: String, newItem: String): Boolean {
-            return oldItem == newItem
+    companion object : DiffUtil.ItemCallback<Pair<String, ()->Unit>>() {
+        override fun areItemsTheSame(oldItem: Pair<String, ()->Unit>, newItem: Pair<String, ()->Unit>): Boolean {
+            return oldItem.first == newItem.first
         }
 
-        override fun areContentsTheSame(oldItem: String, newItem: String): Boolean {
+        override fun areContentsTheSame(oldItem: Pair<String, ()->Unit>, newItem: Pair<String, ()->Unit>): Boolean {
             return oldItem == newItem
         }
     }
@@ -30,12 +29,11 @@ class MyPageMenuAdapter : ListAdapter<String, MyPageMenuAdapter.ViewHolder>(Comp
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        try {
-            holder.binding.tvMenuTitle.setText(currentList[position])
-        }catch (e : Resources.NotFoundException) {
-            e.printStackTrace()
+
+        holder.binding.tvMenuTitle.text = currentList[position].first
+        holder.binding.root.setOnClickListener {
+            currentList[position].second()
         }
     }
 
-    override fun getItemCount() = currentList.size
 }

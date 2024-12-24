@@ -1,5 +1,6 @@
 package com.illuminarean.miraoto.view.mypage
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -25,12 +26,40 @@ class MyPageFragment : Fragment() {
         binding.header.isBtnHidden = true
         binding.header.title = getString(R.string.my_page_title)
 
+        setMenuList()
+
+        return binding.root
+    }
+
+    private fun setMenuList() {
+        val menuUnitArray = arrayListOf<Pair<String,(() -> Unit)>>()
+        resources.getStringArray(R.array.my_page_menu_list).forEach {
+            when(it) {
+                getString(R.string.event_list_title) -> {
+                    menuUnitArray.add(Pair(it) {})
+                }
+                getString(R.string.notice_title) -> {
+                    menuUnitArray.add(Pair(it) {})
+                }
+                getString(R.string.faq_title) -> {
+                    menuUnitArray.add(Pair(it) {})
+                }
+                getString(R.string.contact_title) -> {
+                    menuUnitArray.add(Pair(it) {})
+                }
+                getString(R.string.app_info_title) -> {
+                    menuUnitArray.add(Pair(it)
+                    {
+                        startActivity(Intent(context, AppInfoActivity::class.java))
+                    })
+                }
+            }
+        }
+
         val adapter =  MyPageMenuAdapter()
-        adapter.submitList(context?.resources?.getStringArray(R.array.my_page_menu_list)?.toMutableList())
+        adapter.submitList(menuUnitArray)
 
         binding.rvMenuList.adapter = adapter
         binding.rvMenuList.addItemDecoration(RecyclerDecorationDivideHeight(24))
-
-        return binding.root
     }
 }

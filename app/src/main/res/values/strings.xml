@@ -78,5 +78,13 @@
     <string name="faq_title">よくある質問</string>
     <string name="contact_title">お問い合わせ</string>
     <string name="app_info_title">アプリ情報</string>
+
+    <string name="term_service">サービス利用規約</string>
+    <string name="privacy_protect">個人情報保護方針</string>
+    <string name="specific_transaction">特定商取引法に基づく表示</string>
+    <string name="open_license">オープンライセンス</string>
+    
+    <string name="app_version_title">バージョン情報</string>
+    <string name="app_update_desc">アップデート</string>
     
 </resources>

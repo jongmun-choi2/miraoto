@@ -10,6 +10,7 @@ import com.google.android.material.tabs.TabLayoutMediator
 import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.adapter.MainViewPagerAdapter
 import com.illuminarean.miraoto.databinding.MainActivityBinding
+import com.illuminarean.miraoto.utils.Utils.setStatusBar
 import com.illuminarean.miraoto.view.card.CardListFragment
 import com.illuminarean.miraoto.view.login.LoginActivity
 import com.illuminarean.miraoto.view.mypage.MyPageFragment
@@ -21,27 +22,12 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        WindowCompat.setDecorFitsSystemWindows(window, false)
-
-        var statusBarHeight = 0
-        var navigationBarHeight = 0
-
-        val statusBarId = resources.getIdentifier("status_bar_height", "dimen", "android")
-        val navigationBarId = resources.getIdentifier("navigation_bar_height", "dimen", "android")
-        if (statusBarId > 0) statusBarHeight = resources.getDimensionPixelSize(statusBarId)
-        if(navigationBarId > 0) navigationBarHeight = resources.getDimensionPixelSize(navigationBarId)
-
         binding = DataBindingUtil.setContentView(this, R.layout.main_activity)
-        val rootView = binding.root
-        rootView.setPadding(rootView.paddingLeft, rootView.paddingTop + statusBarHeight, rootView.paddingRight, rootView.paddingBottom + navigationBarHeight)
         binding.lifecycleOwner = this
+        setStatusBar(binding.root)
         initAdapter()
         setTabLayout()
 
-//        binding.loginButton.setOnClickListener {
-//            moveLoginActivity()
-//        }
     }
 
     private fun initAdapter() {

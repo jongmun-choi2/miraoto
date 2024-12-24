@@ -1,6 +1,9 @@
 package com.illuminarean.miraoto.utils
 
 import android.util.Patterns
+import android.view.View
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowCompat
 import com.illuminarean.miraoto.customCompose.TextFieldState
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -48,4 +51,20 @@ object Utils {
         val calculatedDate = if (currentDate <= dateOfBirth) "000000" else (currentDate - dateOfBirth).toString()
         return calculatedDate.take(if (calculatedDate.length == 6) 2 else 1).toInt()
     }
+
+    fun AppCompatActivity.setStatusBar(rootView : View) {
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+
+        var statusBarHeight = 0
+        var navigationBarHeight = 0
+
+        val statusBarId = resources.getIdentifier("status_bar_height", "dimen", "android")
+        val navigationBarId = resources.getIdentifier("navigation_bar_height", "dimen", "android")
+        if (statusBarId > 0) statusBarHeight = resources.getDimensionPixelSize(statusBarId)
+        if(navigationBarId > 0) navigationBarHeight = resources.getDimensionPixelSize(navigationBarId)
+
+
+        rootView.setPadding(rootView.paddingLeft, rootView.paddingTop + statusBarHeight, rootView.paddingRight, rootView.paddingBottom + navigationBarHeight)
+    }
+
 }
