@@ -8,4 +8,12 @@
         <item>@drawable/selector_ico_mypage</item>
     </integer-array>
 
+    <string-array name="my_page_menu_list">
+        <item>@string/event_list_title</item>
+        <item>@string/notice_title</item>
+        <item>@string/faq_title</item>
+        <item>@string/contact_title</item>
+        <item>@string/app_info_title</item>
+    </string-array>
+
 </resources>

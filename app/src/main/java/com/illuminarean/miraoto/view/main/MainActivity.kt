@@ -3,6 +3,7 @@ package com.illuminarean.miraoto.view.main
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowCompat
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import com.google.android.material.tabs.TabLayoutMediator
@@ -20,14 +21,27 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+
+        var statusBarHeight = 0
+        var navigationBarHeight = 0
+
+        val statusBarId = resources.getIdentifier("status_bar_height", "dimen", "android")
+        val navigationBarId = resources.getIdentifier("navigation_bar_height", "dimen", "android")
+        if (statusBarId > 0) statusBarHeight = resources.getDimensionPixelSize(statusBarId)
+        if(navigationBarId > 0) navigationBarHeight = resources.getDimensionPixelSize(navigationBarId)
+
         binding = DataBindingUtil.setContentView(this, R.layout.main_activity)
+        val rootView = binding.root
+        rootView.setPadding(rootView.paddingLeft, rootView.paddingTop + statusBarHeight, rootView.paddingRight, rootView.paddingBottom + navigationBarHeight)
         binding.lifecycleOwner = this
         initAdapter()
         setTabLayout()
 
-        binding.loginButton.setOnClickListener {
-            moveLoginActivity()
-        }
+//        binding.loginButton.setOnClickListener {
+//            moveLoginActivity()
+//        }
     }
 
     private fun initAdapter() {
