@@ -156,6 +156,7 @@ fun LoginScreen(
                     modifier = Modifier
                         .fillMaxSize()
                         .background(Color.grey_900_alpha_40)
+                        .clickable(enabled = false) {}
                 ) {
                     CustomAlertDialog(
                         modifier = Modifier.align(Alignment.Center),
