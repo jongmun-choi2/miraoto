@@ -95,6 +95,7 @@ fun SetUserInfoScreen(
                 headerTitle = R.string.user_info,
                 headerIconType = HeaderIconType.ARROW,
                 onClick = {
+                    focusManager.clearFocus()
                     onClickBackButton(ResetPasswordEvents.ClickClose)
                 }
             )
@@ -223,7 +224,10 @@ fun SetUserInfoScreen(
                 }
                 CustomFilledButton(
                     modifier = Modifier.fillMaxWidth(),
-                    onClick = onClickSignUp,
+                    onClick = {
+                        focusManager.clearFocus()
+                        onClickSignUp()
+                    },
                     enabled = userInfoState.first == TextFieldState.CONFIRM && userInfoState.second == TextFieldState.CONFIRM && policeConsents.first && policeConsents.second,
                     text = R.string.signup_complete,
                     textSize = 14

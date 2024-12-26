@@ -2,6 +2,7 @@ package com.illuminarean.miraoto.view.login
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -57,7 +58,10 @@ fun SetPasswordScreen(
             CustomHeader(
                 headerTitle = if (isSignUp) R.string.setting_password else R.string.setting_new_password,
                 headerIconType = HeaderIconType.CLOSE,
-                onClick = onClickBackButton
+                onClick = {
+                    focusManager.clearFocus()
+                    onClickBackButton()
+                }
             )
             Column(
                 modifier = Modifier

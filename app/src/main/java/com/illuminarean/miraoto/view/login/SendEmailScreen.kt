@@ -57,6 +57,7 @@ fun SendEmailScreen(
                 headerTitle = if (isSignUp) R.string.email_sign_up else R.string.reset_password,
                 headerIconType = HeaderIconType.ARROW,
                 onClick = {
+                    focusManager.clearFocus()
                     onClickBackButton()
                 }
             )
