@@ -11,6 +11,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -18,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.illuminarean.miraoto.ui.theme.Color
 
+// 버튼 클릭 시 다른 TextField 등의 포커싱을 없애고 싶을 경우 focusManager 선언
 @Composable
 fun CustomFilledButton(
     onClick: () -> Unit,
@@ -25,10 +27,14 @@ fun CustomFilledButton(
     @StringRes text: Int,
     textSize: Int,
     modifier: Modifier = Modifier,
-    isBold: Boolean = true
+    isBold: Boolean = true,
+    focusManager: FocusManager? = null
 ) {
     Button(
-        onClick = { onClick() },
+        onClick = {
+            focusManager?.clearFocus()
+            onClick()
+                  },
         enabled = enabled,
         modifier = modifier.defaultMinSize(1.dp, 1.dp),
         contentPadding = PaddingValues(0.dp, 0.dp, 0.dp, 0.dp),

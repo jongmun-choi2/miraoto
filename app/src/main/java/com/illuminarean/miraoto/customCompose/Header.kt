@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -21,12 +22,14 @@ import androidx.compose.ui.unit.sp
 import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.ui.theme.Color
 
-// "isClose"는 총 3가지 값으로 null - 버튼 없음 / true - X 버튼 / false - 화살표(<-) 버튼으로 구성)
+// 버튼 클릭 시 다른 TextField 등의 포커싱을 없애고 싶을 경우 focusManager 선언
 @Composable
 fun CustomHeader(
     @StringRes headerTitle: Int?,
     headerIconType: HeaderIconType = HeaderIconType.NOT_THING,
-    onClick: () -> Unit = {}) {
+    onClick: () -> Unit = {},
+    focusManager: FocusManager? = null
+) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -34,7 +37,10 @@ fun CustomHeader(
     ) {
         if (headerIconType != HeaderIconType.NOT_THING) {
             IconButton(
-                onClick = { onClick() },
+                onClick = {
+                    focusManager?.clearFocus()
+                    onClick()
+                          },
                 modifier = Modifier.size(24.dp)
             ) {
                 Icon(
@@ -61,7 +67,7 @@ fun CustomHeader(
 @Preview
 @Composable
 fun PreviewHeader() {
-    CustomHeader(headerTitle = null) {}
+    CustomHeader(headerTitle = null)
 }
 
 enum class HeaderIconType {
