@@ -15,6 +15,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -22,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.ui.theme.Color
 
+// 버튼 클릭 시 다른 TextField 등의 포커싱을 없애고 싶을 경우 focusManager 선언
 @Composable
 fun CustomCheckBox(
     title: Int,
@@ -32,7 +34,8 @@ fun CustomCheckBox(
     isBold: Boolean = false,
     checked: Boolean = false,
     arrowIcon: Boolean = false,
-    arrowIconClick: () -> Unit = {}
+    arrowIconClick: () -> Unit = {},
+    focusManager: FocusManager? = null
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -42,7 +45,10 @@ fun CustomCheckBox(
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(
-                onClick = { checkBoxClick() },
+                onClick = {
+                    focusManager?.clearFocus()
+                    checkBoxClick()
+                          },
                 modifier = Modifier.size(24.dp)
             ) {
                 Image(
@@ -56,7 +62,10 @@ fun CustomCheckBox(
            CustomText(value = stringResource(id = title), textSize = textSize, textColor = textColor, isBold = isBold)
        }
         if (arrowIcon) Icon(
-            modifier = Modifier.clickable{ arrowIconClick() },
+            modifier = Modifier.clickable{
+                focusManager?.clearFocus()
+                arrowIconClick()
+                                         },
             painter = painterResource(id = R.drawable.ic_angle_right),
             contentDescription = "goToDetailPage",)
     }
