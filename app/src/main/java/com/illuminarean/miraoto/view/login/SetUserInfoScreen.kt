@@ -54,6 +54,7 @@ import com.illuminarean.miraoto.customCompose.CustomText
 import com.illuminarean.miraoto.customCompose.HeaderIconType
 import com.illuminarean.miraoto.customCompose.TextFieldState
 import com.illuminarean.miraoto.ui.theme.Color
+import com.illuminarean.miraoto.utils.ComposeUtils.addFocusCleaner
 import com.illuminarean.miraoto.utils.Utils.currentDate
 import com.illuminarean.miraoto.utils.Utils.removeSpace
 import com.illuminarean.miraoto.viewmodel.ResetPasswordEvents
@@ -90,6 +91,7 @@ fun SetUserInfoScreen(
                 .fillMaxSize()
                 .background(Color.white)
                 .safeContentPadding()
+                .addFocusCleaner(focusManager)
         ) {
             CustomHeader(
                 headerTitle = R.string.user_info,
