@@ -2,9 +2,11 @@ package com.illuminarean.miraoto.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.illuminarean.miraoto.MiraotoEncryptedSharedPreferencesHelper
 import com.illuminarean.miraoto.customCompose.TextFieldState
 import com.illuminarean.miraoto.model.LoginRequest
 import com.illuminarean.miraoto.repository.LoginRepository
+import com.illuminarean.miraoto.repository.UserRepository
 import com.illuminarean.miraoto.utils.Utils.setEmailTextFieldState
 import com.illuminarean.miraoto.utils.Utils.setPasswordTextFieldState
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -18,7 +20,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class LoginViewModel @Inject constructor(
-    private val repository: LoginRepository
+    private val repository: LoginRepository,
 ) : ViewModel() {
 
     private val _email = MutableStateFlow("")
@@ -67,6 +69,8 @@ class LoginViewModel @Inject constructor(
             try {
                 if (response.isSuccessful) {
                     setLoginEvents(LoginEvents.LoginSuccess)
+                    MiraotoEncryptedSharedPreferencesHelper.setToken(response.body()!!)
+                    repository.getUserData()
                 } else {
                     when (response.code()) {
                         401 -> {

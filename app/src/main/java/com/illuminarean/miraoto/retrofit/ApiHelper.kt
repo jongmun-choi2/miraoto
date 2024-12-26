@@ -5,14 +5,17 @@ import com.illuminarean.miraoto.model.EmailRequest
 import com.illuminarean.miraoto.model.LoginRequest
 import com.illuminarean.miraoto.model.LoginResponse
 import com.illuminarean.miraoto.model.MiraotoResponse
+import com.illuminarean.miraoto.model.RefreshTokenRequest
 import com.illuminarean.miraoto.model.ResetEmailVerificationRequest
 import com.illuminarean.miraoto.model.SetNewPasswordRequest
 import com.illuminarean.miraoto.model.SignUpRequest
 import com.illuminarean.miraoto.model.SignUpResponse
+import com.illuminarean.miraoto.model.User
 import retrofit2.Response
 
 interface ApiHelper {
 
+    suspend fun refreshToken(refreshToken: RefreshTokenRequest) : Response<LoginResponse>
     suspend fun login(loginInfo: LoginRequest) : Response<LoginResponse>
     suspend fun sendEmailToSignUp(email: EmailRequest) : Result<CheckResetEmailResponse>
     suspend fun checkResetEmail(email: EmailRequest) : Result<CheckResetEmailResponse>
@@ -21,4 +24,6 @@ interface ApiHelper {
     suspend fun signUp(userInfo: SignUpRequest) : Response<SignUpResponse>
     suspend fun setNewPassword(setNewPassword: SetNewPasswordRequest) : Response<MiraotoResponse>
     suspend fun resetEmailVerification(resetEmailVerificationRequest: ResetEmailVerificationRequest) : Response<MiraotoResponse>
+    suspend fun getUserData() : Response<User>
+
 }

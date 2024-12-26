@@ -15,7 +15,9 @@ import com.illuminarean.miraoto.view.card.CardListFragment
 import com.illuminarean.miraoto.view.login.LoginActivity
 import com.illuminarean.miraoto.view.mypage.MyPageFragment
 import com.illuminarean.miraoto.view.project.ProjectListFragment
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: MainActivityBinding

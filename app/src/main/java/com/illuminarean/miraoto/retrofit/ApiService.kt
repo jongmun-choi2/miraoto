@@ -5,15 +5,24 @@ import com.illuminarean.miraoto.model.EmailRequest
 import com.illuminarean.miraoto.model.LoginRequest
 import com.illuminarean.miraoto.model.LoginResponse
 import com.illuminarean.miraoto.model.MiraotoResponse
+import com.illuminarean.miraoto.model.RefreshTokenRequest
 import com.illuminarean.miraoto.model.ResetEmailVerificationRequest
 import com.illuminarean.miraoto.model.SetNewPasswordRequest
 import com.illuminarean.miraoto.model.SignUpRequest
 import com.illuminarean.miraoto.model.SignUpResponse
+import com.illuminarean.miraoto.model.User
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.GET
 import retrofit2.http.POST
 
 interface ApiService {
+
+    /**
+     * AccessToken 갱신
+     */
+    @POST("/api/v1/auths/refresh-token")
+    suspend fun refreshToken(@Body refreshToken: RefreshTokenRequest): Response<LoginResponse>
 
     /**
      * 이메일로 로그인하기
@@ -62,4 +71,10 @@ interface ApiService {
      */
     @POST("/api/v1/users/email/verification/reset")
     suspend fun resetEmailVerification(@Body setNewPassword: ResetEmailVerificationRequest): Response<MiraotoResponse>
+
+    /**
+     * User 데이터 받아 오기
+     */
+    @GET("/api/v1/users/me")
+    suspend fun getUserData(): Response<User>
 }

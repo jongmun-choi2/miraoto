@@ -12,6 +12,8 @@ import java.util.regex.Pattern
 
 object Utils {
 
+    var SHARED_PREFERENCE_NAME = "miraoto"
+
     fun String?.checkEmail(): Boolean {
         return this?.let { Patterns.EMAIL_ADDRESS.matcher(it).matches() } ?: false
     }

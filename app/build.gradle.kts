@@ -146,4 +146,9 @@ dependencies {
 
     // Wheel Date Picker - Compose
     implementation(libs.wheelview)
+
+    // EncryptedSharedPreferences
+    implementation(libs.androidx.security.crypto.ktx)
+
+    implementation(libs.androidx.fragment.ktx)
 }

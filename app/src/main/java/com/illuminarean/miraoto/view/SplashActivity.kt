@@ -3,6 +3,7 @@ package com.illuminarean.miraoto.view
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.lifecycleScope
@@ -12,17 +13,23 @@ import com.illuminarean.miraoto.BuildConfig
 import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.databinding.ActivitySplashBinding
 import com.illuminarean.miraoto.view.main.MainActivity
+import com.illuminarean.miraoto.viewmodel.UserViewModel
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class SplashActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivitySplashBinding
+    private val viewModel: UserViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = DataBindingUtil.setContentView(this, R.layout.activity_splash)
         lifecycleScope.launch {
+            viewModel.getUserData()
             initRemoteConfig()
+            initCollection()
         }
     }
 
@@ -30,6 +37,14 @@ class SplashActivity : AppCompatActivity() {
         val intent = Intent(this, MainActivity::class.java)
         startActivity(intent)
         finish()
+    }
+
+    private fun initCollection() {
+        lifecycleScope.launch {
+            viewModel.userData.collect {
+                moveMainActivity()
+            }
+        }
     }
 
     private fun initRemoteConfig() {

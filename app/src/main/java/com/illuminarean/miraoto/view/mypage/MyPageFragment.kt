@@ -1,22 +1,35 @@
 package com.illuminarean.miraoto.view.mypage
 
+import android.app.Activity.RESULT_OK
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
+
 import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.adapter.MyPageMenuAdapter
 import com.illuminarean.miraoto.databinding.MypageFragmentBinding
-import com.illuminarean.miraoto.model.User
 import com.illuminarean.miraoto.view.decoration.RecyclerDecorationDivideHeight
+import com.illuminarean.miraoto.viewmodel.UserViewModel
+import dagger.hilt.android.AndroidEntryPoint
+import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.lifecycleScope
+import com.illuminarean.miraoto.view.login.LoginActivity
+import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class MyPageFragment : Fragment() {
 
     private val binding by lazy(LazyThreadSafetyMode.NONE) {
         MypageFragmentBinding.inflate(layoutInflater)
     }
+    private val viewModel : UserViewModel by activityViewModels()
+
+    private lateinit var loginLauncher : ActivityResultLauncher<Intent?>
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -26,10 +39,28 @@ class MyPageFragment : Fragment() {
         binding.header.isClose = false
         binding.header.isBtnHidden = true
         binding.header.title = getString(R.string.my_page_title)
-        binding.layoutUserInfo.user = User(id = -1, name = "", email = "")
+
+        setClickListener()
+        setFlow()
+
+        viewModel.getUserData()
+
         setMenuList()
 
+        loginLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            viewModel.loadUserData()
+        }
+
         return binding.root
+    }
+
+    private fun setFlow() {
+        lifecycleScope.launch {
+            viewModel.userData.collect {
+                binding.layoutUserInfo.user = it
+            }
+        }
+
     }
 
     private fun setMenuList() {
@@ -62,5 +93,16 @@ class MyPageFragment : Fragment() {
 
         binding.rvMenuList.adapter = adapter
         binding.rvMenuList.addItemDecoration(RecyclerDecorationDivideHeight(24))
+    }
+
+    private fun setClickListener() {
+        binding.layoutUserInfo.layoutUserInfo.setOnClickListener {
+            if(viewModel.isLogin()) {
+                startActivity(Intent(context, ManageAccountActivity::class.java))
+            }else {
+                val intent = Intent(context, LoginActivity::class.java)
+                loginLauncher.launch(intent)
+            }
+        }
     }
 }

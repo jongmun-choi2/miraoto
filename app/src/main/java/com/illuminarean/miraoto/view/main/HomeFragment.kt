@@ -24,10 +24,6 @@ class HomeFragment : Fragment() {
         binding.header.isBtnHidden = true
         binding.header.title = "홈"
 
-        binding.loginButton.setOnClickListener {
-            startActivity(Intent(context, LoginActivity::class.java))
-        }
-
         return binding.root
     }
 }
