@@ -448,7 +448,7 @@ fun SetUserInfoScreen(
                             showBottomSheet = false
                         },
                         enabled = true,
-                        text = R.string.signup_complete,
+                        text = R.string.agree,
                         textSize = 14
                     )
                 }
