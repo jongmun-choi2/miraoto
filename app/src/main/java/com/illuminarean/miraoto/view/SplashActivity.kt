@@ -6,14 +6,12 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.lifecycleScope
-import com.google.firebase.FirebaseApp
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 import com.illuminarean.miraoto.BuildConfig
 import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.databinding.ActivitySplashBinding
 import com.illuminarean.miraoto.view.main.MainActivity
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class SplashActivity : AppCompatActivity() {
@@ -23,10 +21,7 @@ class SplashActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = DataBindingUtil.setContentView(this, R.layout.activity_splash)
-//        FirebaseApp.initializeApp(this)
         lifecycleScope.launch {
-//            delay(2000)
-//            moveMainActivity()
             initRemoteConfig()
         }
     }

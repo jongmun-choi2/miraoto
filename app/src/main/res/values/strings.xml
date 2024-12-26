@@ -72,7 +72,9 @@
     <string name="event_history_title">イベント応募履歴</string>
     <string name="recent_project_title">閲覧したプロジェクト</string>
     <string name="move_project_list">プロジェクトを見に行く</string>
-    
+
+    <string name="login_desc_email">好きなアーティストを応援してください!</string>
+
     <string name="event_list_title">イベント一覧</string>
     <string name="notice_title">お知らせ</string>
     <string name="faq_title">よくある質問</string>

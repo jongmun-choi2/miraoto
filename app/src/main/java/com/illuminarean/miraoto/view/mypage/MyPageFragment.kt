@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment
 import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.adapter.MyPageMenuAdapter
 import com.illuminarean.miraoto.databinding.MypageFragmentBinding
+import com.illuminarean.miraoto.model.User
 import com.illuminarean.miraoto.view.decoration.RecyclerDecorationDivideHeight
 
 class MyPageFragment : Fragment() {
@@ -25,7 +26,7 @@ class MyPageFragment : Fragment() {
         binding.header.isClose = false
         binding.header.isBtnHidden = true
         binding.header.title = getString(R.string.my_page_title)
-
+        binding.layoutUserInfo.user = User(id = -1, name = "", email = "")
         setMenuList()
 
         return binding.root

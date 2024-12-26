@@ -16,4 +16,11 @@
         <item>@string/app_info_title</item>
     </string-array>
 
+    <string-array name="app_info_menu_list">
+        <item>@string/term_service</item>
+        <item>@string/privacy_protect</item>
+        <item>@string/specific_transaction</item>
+        <item>@string/open_license</item>
+    </string-array>
+
 </resources>

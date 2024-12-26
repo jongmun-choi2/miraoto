@@ -3,7 +3,9 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <data>
-
+        <variable
+            name="user"
+            type="com.illuminarean.miraoto.model.User" />
     </data>
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -43,6 +45,7 @@
                 android:fontFamily="@font/notosansjp_700"
                 android:includeFontPadding="false"
                 android:textSize="20sp"
+                android:text="@{user.name.empty ? @string/app_name : user.name}"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintStart_toStartOf="parent"/>
 
@@ -69,6 +72,7 @@
                 android:layout_height="wrap_content"
                 android:textColor="@color/grey_300"
                 android:textSize="14sp"
+                android:text="@{user.email.empty ? @string/login_desc_email : user.email}"
                 app:layout_constraintTop_toBottomOf="@id/tvUserName"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"/>
