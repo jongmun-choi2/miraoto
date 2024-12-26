@@ -186,7 +186,7 @@ class ResetPasswordViewModel @Inject constructor(
                             "11003" -> setResetPasswordEvents(ResetPasswordEvents.NotRegisterEmail)
                             "12002" -> setResetPasswordEvents(ResetPasswordEvents.ExceededEmailVerification)
                             "12004" -> setResetPasswordEvents(ResetPasswordEvents.DuplicatedEmail)
-                            "12006" -> resetEmailVerification { sendEmailToSignUp(success) }
+                            "12006" -> resetEmailVerification { checkResetEmail(success) }
                         }
                     }
                     else -> {
