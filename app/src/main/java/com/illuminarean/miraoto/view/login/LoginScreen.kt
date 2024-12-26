@@ -108,14 +108,12 @@ fun LoginScreen(
                 )
                 Spacer(modifier = Modifier.padding(top = 40.dp))
                 CustomFilledButton(
-                    onClick = {
-                        focusManager.clearFocus()
-                        loginViewModel.requestLogin()
-                    },
+                    onClick = { loginViewModel.requestLogin() },
                     loginTextState.first == TextFieldState.CONFIRM && loginTextState.second == TextFieldState.CONFIRM,
                     text = R.string.login,
                     14,
-                    Modifier.fillMaxWidth()
+                    Modifier.fillMaxWidth(),
+                    focusManager = focusManager
                 )
                 Spacer(modifier = Modifier.padding(top = 14.dp))
                 Row(

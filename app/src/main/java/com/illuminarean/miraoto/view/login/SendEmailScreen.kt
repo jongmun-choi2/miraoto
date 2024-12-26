@@ -56,10 +56,8 @@ fun SendEmailScreen(
             CustomHeader(
                 headerTitle = if (isSignUp) R.string.email_sign_up else R.string.reset_password,
                 headerIconType = HeaderIconType.ARROW,
-                onClick = {
-                    focusManager.clearFocus()
-                    onClickBackButton()
-                }
+                onClick = onClickBackButton,
+                focusManager = focusManager
             )
             Column(
                 modifier = Modifier
@@ -93,13 +91,11 @@ fun SendEmailScreen(
                 Column {
                     CustomFilledButton(
                         modifier = Modifier.fillMaxWidth(),
-                        onClick = {
-                            focusManager.clearFocus()
-                            onClickSendEmailButton()
-                        },
+                        onClick = onClickSendEmailButton,
                         enabled = emailState == TextFieldState.CONFIRM && resetPasswordEvents != ResetPasswordEvents.NotRegisterEmail && resetPasswordEvents != ResetPasswordEvents.DuplicatedEmail,
                         text = R.string.send_button,
-                        textSize = 14
+                        textSize = 14,
+                        focusManager = focusManager
                     )
                     if (isSignUp) {
                         Spacer(modifier = Modifier.padding(top = 16.dp))

@@ -58,10 +58,8 @@ fun SetPasswordScreen(
             CustomHeader(
                 headerTitle = if (isSignUp) R.string.setting_password else R.string.setting_new_password,
                 headerIconType = HeaderIconType.CLOSE,
-                onClick = {
-                    focusManager.clearFocus()
-                    onClickBackButton()
-                }
+                onClick = onClickBackButton,
+                focusManager = focusManager
             )
             Column(
                 modifier = Modifier
@@ -105,13 +103,11 @@ fun SetPasswordScreen(
                 }
                 CustomFilledButton(
                     modifier = Modifier.fillMaxWidth(),
-                    onClick = {
-                        focusManager.clearFocus()
-                        onClickSetPassword()
-                    },
+                    onClick = onClickSetPassword,
                     enabled = passwordStates.first == TextFieldState.CONFIRM && passwordStates.second == TextFieldState.CONFIRM,
                     text = if (isSignUp) R.string.next else R.string.complete,
-                    textSize = 14
+                    textSize = 14,
+                    focusManager = focusManager
                 )
             }
         }
