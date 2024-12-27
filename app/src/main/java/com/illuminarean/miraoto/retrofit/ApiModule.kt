@@ -1,6 +1,7 @@
 package com.illuminarean.miraoto.retrofit
 
 import com.illuminarean.miraoto.BuildConfig
+import com.illuminarean.miraoto.MiraotoEncryptedSharedPreferencesHelper
 import com.squareup.moshi.Moshi
 import dagger.Module
 import dagger.Provides
@@ -25,6 +26,11 @@ object ApiModule {
     fun provideInterceptor(): Interceptor {
         return Interceptor { chain ->
             val requestBuilder = chain.request().newBuilder()
+            val token = MiraotoEncryptedSharedPreferencesHelper.getString("accessToken")
+            if (token.isNotEmpty()) {
+                val bearText = "Bearer $token"
+                requestBuilder.addHeader("Authorization", bearText)
+            }
             chain.proceed(requestBuilder.build())
         }
     }
@@ -60,5 +66,8 @@ object ApiModule {
     @Singleton
     @Provides
     fun provideApiService(retrofit: Retrofit): ApiService = retrofit.create(ApiService::class.java)
+
+
+
 }
 

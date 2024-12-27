@@ -1,6 +1,7 @@
 [versions]
-agp = "8.5.2"
+agp = "8.7.3"
 firebaseBom = "33.7.0"
+fragmentKtx = "1.8.5"
 hiltAndroid = "2.53.1"
 hiltNavigationCompose = "1.2.0"
 kotlin = "2.0.21"
@@ -18,15 +19,19 @@ moshiVersion = "1.15.2"
 moshiConvertor = "2.11.0"
 appcompat = "1.7.0"
 constraintlayout = "2.2.0"
+securityCryptoKtx = "1.1.0-alpha06"
 viewpager2 = "1.1.0"
 material = "1.12.0"
 wheelview = "2.0.5"
 activity = "1.9.3"
+firebaseConfigKtx = "22.0.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-fragment-ktx = { module = "androidx.fragment:fragment-ktx", version.ref = "fragmentKtx" }
 androidx-hilt-navigation-compose = { module = "androidx.hilt:hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
 androidx-navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
+androidx-security-crypto-ktx = { module = "androidx.security:security-crypto-ktx", version.ref = "securityCryptoKtx" }
 firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
 firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
@@ -55,6 +60,7 @@ androidx-viewpager2 = { module = "androidx.viewpager2:viewpager2", version.ref =
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 wheelview = { module = "com.github.ozcanalasalvar.picker:wheelview", version.ref = "wheelview" }
 androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
+firebase-config-ktx = { group = "com.google.firebase", name = "firebase-config-ktx", version.ref = "firebaseConfigKtx" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
