@@ -1,6 +1,6 @@
 package com.illuminarean.miraoto.view.mypage
 
-import android.app.Activity.RESULT_OK
+
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -47,7 +47,7 @@ class MyPageFragment : Fragment() {
 
         setMenuList()
 
-        loginLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        loginLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { _ ->
             viewModel.loadUserData()
         }
 

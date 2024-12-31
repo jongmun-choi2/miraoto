@@ -88,5 +88,23 @@
     
     <string name="app_version_title">バージョン情報</string>
     <string name="app_update_desc">アップデート</string>
-    
+
+    <!-- Project Detail -->
+    <string name="btn_pay">応援購入する</string>
+    <string name="totalAmountRaisedTitle">目標金額</string>
+    <string name="raisedPerOneTitle">プロジェクト参加券１個</string>
+    <string name="currentAmountRaisedTitle">支援総額</string>
+    <string name="lastDateTimeTitle">残り期間</string>
+    <string name="projectEndDateTitle">予想グッズ配達開始日</string>
+    <string name="projectDetailMore">もっと見る</string>
+    <string name="caution_title">注意事項</string>
+    <string name="event_title">イベント</string>
+
+    <!-- Project State -->
+    <string name="project_ing">募集中</string>
+    <string name="project_wait">募集予定</string>
+    <string name="project_success">募金成功</string>
+    <string name="project_end">募集完了</string>
+
+
 </resources>

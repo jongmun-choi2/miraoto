@@ -1,5 +1,6 @@
 package com.illuminarean.miraoto.utils
 
+import android.content.Context
 import android.util.Patterns
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
@@ -67,6 +68,11 @@ object Utils {
 
 
         rootView.setPadding(rootView.paddingLeft, rootView.paddingTop + statusBarHeight, rootView.paddingRight, rootView.paddingBottom + navigationBarHeight)
+    }
+
+    fun dpToPx(context: Context, dp: Float): Int {
+        val scale: Float = context.resources.displayMetrics.density
+        return (dp * scale + 0.5f).toInt()
     }
 
 }

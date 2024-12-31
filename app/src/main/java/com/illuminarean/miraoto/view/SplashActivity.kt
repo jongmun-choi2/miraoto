@@ -27,7 +27,6 @@ class SplashActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = DataBindingUtil.setContentView(this, R.layout.activity_splash)
         lifecycleScope.launch {
-            viewModel.getUserData()
             initRemoteConfig()
             initCollection()
         }
