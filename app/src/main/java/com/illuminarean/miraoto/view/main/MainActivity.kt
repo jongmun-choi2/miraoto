@@ -2,8 +2,8 @@ package com.illuminarean.miraoto.view.main
 
 import android.content.Intent
 import android.os.Bundle
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.WindowCompat
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import com.google.android.material.tabs.TabLayoutMediator
@@ -12,7 +12,7 @@ import com.illuminarean.miraoto.adapter.MainViewPagerAdapter
 import com.illuminarean.miraoto.databinding.MainActivityBinding
 import com.illuminarean.miraoto.utils.Utils.setStatusBar
 import com.illuminarean.miraoto.view.card.CardListFragment
-import com.illuminarean.miraoto.view.login.LoginActivity
+import com.illuminarean.miraoto.view.mypage.ManageAccountActivity
 import com.illuminarean.miraoto.view.mypage.MyPageFragment
 import com.illuminarean.miraoto.view.project.ProjectListFragment
 import dagger.hilt.android.AndroidEntryPoint
@@ -22,6 +22,12 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: MainActivityBinding
 
+    private val logoutLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == RESULT_OK) {
+            selectTab()
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = DataBindingUtil.setContentView(this, R.layout.main_activity)
@@ -29,7 +35,6 @@ class MainActivity : AppCompatActivity() {
         setStatusBar(binding.root)
         initAdapter()
         setTabLayout()
-
     }
 
     private fun initAdapter() {
@@ -51,8 +56,12 @@ class MainActivity : AppCompatActivity() {
         iconList.recycle()
     }
 
-    private fun moveLoginActivity() {
-        val intent = Intent(this, LoginActivity::class.java)
-        startActivity(intent)
+    fun moveManageAccountActivity() {
+        val intent = Intent(this, ManageAccountActivity::class.java)
+        logoutLauncher.launch(intent)
+    }
+
+    private fun selectTab() {
+        binding.tabLayout.getTabAt(0)?.select()
     }
 }
