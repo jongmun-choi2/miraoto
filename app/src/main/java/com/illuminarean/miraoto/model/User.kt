@@ -23,7 +23,9 @@ data class User(
     @field:Json(name="delivery")
     val delivery: Delivery = Delivery(),
     @field:Json(name="phone")
-    val phone: String? = ""
+    val phone: String? = "",
+    var isInit: Boolean = false
+
 ) {
     @JsonClass(generateAdapter = true)
     data class Delivery(
