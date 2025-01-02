@@ -54,6 +54,7 @@ import com.illuminarean.miraoto.customCompose.CustomText
 import com.illuminarean.miraoto.customCompose.HeaderIconType
 import com.illuminarean.miraoto.customCompose.TextFieldState
 import com.illuminarean.miraoto.ui.theme.Color
+import com.illuminarean.miraoto.utils.ComposeUtils.addFocusCleaner
 import com.illuminarean.miraoto.utils.Utils.currentDate
 import com.illuminarean.miraoto.utils.Utils.removeSpace
 import com.illuminarean.miraoto.viewmodel.ResetPasswordEvents
@@ -90,13 +91,13 @@ fun SetUserInfoScreen(
                 .fillMaxSize()
                 .background(Color.white)
                 .safeContentPadding()
+                .addFocusCleaner(focusManager)
         ) {
             CustomHeader(
                 headerTitle = R.string.user_info,
                 headerIconType = HeaderIconType.ARROW,
-                onClick = {
-                    onClickBackButton(ResetPasswordEvents.ClickClose)
-                }
+                onClick = { onClickBackButton(ResetPasswordEvents.ClickClose) },
+                focusManager = focusManager
             )
             Column(
                 modifier = Modifier
@@ -167,10 +168,8 @@ fun SetUserInfoScreen(
                             textColor = Color.grey_300,
                             isBold = true,
                             checked = fullAgreement,
-                            checkBoxClick = {
-                                focusManager.clearFocus()
-                                onClickFullAgreement()
-                            }
+                            checkBoxClick = onClickFullAgreement,
+                            focusManager = focusManager
                         )
                     }
                     Spacer(modifier = Modifier.padding(top = 16.dp))
@@ -179,45 +178,42 @@ fun SetUserInfoScreen(
                             title = R.string.service_policy,
                             checked = policeConsents.first,
                             checkBoxClick = {
-                                focusManager.clearFocus()
                                 onClickPoliceConsent(PoliceConsent.SERVICE)
                             },
                             arrowIcon = true,
                             arrowIconClick = {
-                                focusManager.clearFocus()
                                 police = PoliceConsent.SERVICE
                                 showBottomSheet = true
-                            }
+                            },
+                            focusManager = focusManager
                         )
                         Spacer(modifier = Modifier.padding(top = 16.dp))
                         CustomCheckBox(
                             title = R.string.privacy_policy,
                             checked = policeConsents.second,
                             checkBoxClick = {
-                                focusManager.clearFocus()
                                 onClickPoliceConsent(PoliceConsent.PRIVACY)
                             },
                             arrowIcon = true,
                             arrowIconClick = {
-                                focusManager.clearFocus()
                                 police = PoliceConsent.PRIVACY
                                 showBottomSheet = true
-                            }
+                            },
+                            focusManager = focusManager
                         )
                         Spacer(modifier = Modifier.padding(top = 16.dp))
                         CustomCheckBox(
                             title = R.string.marketing_policy,
                             checked = policeConsents.third,
                             checkBoxClick = {
-                                focusManager.clearFocus()
                                 onClickPoliceConsent(PoliceConsent.MARKETING)
                             },
                             arrowIcon = true,
                             arrowIconClick = {
-                                focusManager.clearFocus()
                                 police = PoliceConsent.MARKETING
                                 showBottomSheet = true
-                            }
+                            },
+                            focusManager = focusManager
                         )
                     }
                 }
@@ -226,7 +222,8 @@ fun SetUserInfoScreen(
                     onClick = onClickSignUp,
                     enabled = userInfoState.first == TextFieldState.CONFIRM && userInfoState.second == TextFieldState.CONFIRM && policeConsents.first && policeConsents.second,
                     text = R.string.signup_complete,
-                    textSize = 14
+                    textSize = 14,
+                    focusManager = focusManager
                 )
             }
         }

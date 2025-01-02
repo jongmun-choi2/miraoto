@@ -4,6 +4,8 @@ plugins {
     alias(libs.plugins.compose.compiler)
     id("com.google.devtools.ksp")
     id("com.google.dagger.hilt.android")
+    id("com.google.gms.google-services")
+    id("com.google.firebase.crashlytics")
 }
 
 android {
@@ -14,8 +16,8 @@ android {
         applicationId = "com.illuminarean.miraoto"
         minSdk = 30
         targetSdk = 34
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.2.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -29,15 +31,22 @@ android {
             isDebuggable = true
             isShrinkResources = false
             isMinifyEnabled = false
+
             buildConfigField("String", "SERVER_URL", "\"https://m.user-api-gw.dev.miraoto.jp\"")
+            buildConfigField("String", "VERSION_NAME_KEY", "\"android_dev_app_version_name\"")
+            buildConfigField("String", "VERSION_CODE_KEY", "\"android_dev_app_version_code\"")
+            buildConfigField("String", "ESSENTIAL_KEY", "\"android_dev_app_essential\"")
         }
         create("qa") {
             applicationIdSuffix = ".qa"
-            isDebuggable = true
+            isDebuggable = false
             isShrinkResources = false
             isMinifyEnabled = false
             signingConfig = signingConfigs.getByName("debug")
             buildConfigField("String", "SERVER_URL", "\"https://m.user-api-gw.qa.miraoto.jp\"")
+            buildConfigField("String", "VERSION_NAME_KEY", "\"android_prod_app_version_name\"")
+            buildConfigField("String", "VERSION_CODE_KEY", "\"android_prod_app_version_code\"")
+            buildConfigField("String", "ESSENTIAL_KEY", "\"android_prod_app_essential\"")
         }
         create("stg") {
             applicationIdSuffix = ".stg"
@@ -46,6 +55,9 @@ android {
             isMinifyEnabled = true
             signingConfig = signingConfigs.getByName("debug")
             buildConfigField("String", "SERVER_URL", "\"https://user-api-gw.stg.miraoto.jp\"")
+            buildConfigField("String", "VERSION_NAME_KEY", "\"android_stg_app_version_name\"")
+            buildConfigField("String", "VERSION_CODE_KEY", "\"android_stg_app_version_code\"")
+            buildConfigField("String", "ESSENTIAL_KEY", "\"android_stg_app_essential\"")
         }
         release {
             isMinifyEnabled = false
@@ -53,6 +65,9 @@ android {
             isMinifyEnabled = true
             signingConfig = signingConfigs.getByName("debug")
             buildConfigField("String", "SERVER_URL", "\"https://user-api-gw.dev.miraoto.jp\"")
+            buildConfigField("String", "VERSION_NAME_KEY", "\"android_prod_app_version_name\"")
+            buildConfigField("String", "VERSION_CODE_KEY", "\"android_prod_app_version_code\"")
+            buildConfigField("String", "ESSENTIAL_KEY", "\"android_prod_app_essential\"")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -90,6 +105,7 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
     implementation(libs.androidx.activity)
+    implementation(libs.firebase.config.ktx)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
@@ -102,7 +118,6 @@ dependencies {
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
-    implementation(libs.androidx.material3)
     debugImplementation(libs.androidx.ui.tooling)
     implementation(libs.androidx.navigation.compose)
 
@@ -131,4 +146,9 @@ dependencies {
 
     // Wheel Date Picker - Compose
     implementation(libs.wheelview)
+
+    // EncryptedSharedPreferences
+    implementation(libs.androidx.security.crypto.ktx)
+
+    implementation(libs.androidx.fragment.ktx)
 }

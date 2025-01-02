@@ -17,13 +17,12 @@ class LoginActivity : ComponentActivity() {
         setContent {
             LoginNavHost(
                 moveMainScreen = { moveMainActivity() },
-                appFinish = { finishAffinity() }
+                appFinish = { finish() }
             )
         }
     }
 
     private fun moveMainActivity() {
-        val intent = Intent(this, MainActivity::class.java)
-        startActivity(intent)
+        finish()
     }
 }

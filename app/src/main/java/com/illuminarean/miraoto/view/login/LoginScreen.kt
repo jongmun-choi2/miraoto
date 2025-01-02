@@ -31,6 +31,7 @@ import com.illuminarean.miraoto.customCompose.CustomText
 import com.illuminarean.miraoto.customCompose.HeaderIconType
 import com.illuminarean.miraoto.customCompose.TextFieldState
 import com.illuminarean.miraoto.ui.theme.Color
+import com.illuminarean.miraoto.utils.ComposeUtils.addFocusCleaner
 import com.illuminarean.miraoto.utils.Utils.removeSpace
 import com.illuminarean.miraoto.viewmodel.LoginEvents
 import com.illuminarean.miraoto.viewmodel.LoginStates
@@ -66,6 +67,7 @@ fun LoginScreen(
                 .fillMaxSize()
                 .background(Color.white)
                 .safeContentPadding()
+                .addFocusCleaner(focusManager)
         ) {
             CustomHeader(headerTitle = null, headerIconType = HeaderIconType.CLOSE, onClick = {moveMainScreen()})
             Column(
@@ -108,14 +110,12 @@ fun LoginScreen(
                 )
                 Spacer(modifier = Modifier.padding(top = 40.dp))
                 CustomFilledButton(
-                    onClick = {
-                        focusManager.clearFocus()
-                        loginViewModel.requestLogin()
-                    },
+                    onClick = { loginViewModel.requestLogin() },
                     loginTextState.first == TextFieldState.CONFIRM && loginTextState.second == TextFieldState.CONFIRM,
                     text = R.string.login,
                     14,
-                    Modifier.fillMaxWidth()
+                    Modifier.fillMaxWidth(),
+                    focusManager = focusManager
                 )
                 Spacer(modifier = Modifier.padding(top = 14.dp))
                 Row(
@@ -156,6 +156,7 @@ fun LoginScreen(
                     modifier = Modifier
                         .fillMaxSize()
                         .background(Color.grey_900_alpha_40)
+                        .clickable(enabled = false) {}
                 ) {
                     CustomAlertDialog(
                         modifier = Modifier.align(Alignment.Center),

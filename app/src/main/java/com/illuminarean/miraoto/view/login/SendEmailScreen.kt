@@ -30,6 +30,7 @@ import com.illuminarean.miraoto.customCompose.CustomText
 import com.illuminarean.miraoto.customCompose.HeaderIconType
 import com.illuminarean.miraoto.customCompose.TextFieldState
 import com.illuminarean.miraoto.ui.theme.Color
+import com.illuminarean.miraoto.utils.ComposeUtils.addFocusCleaner
 import com.illuminarean.miraoto.utils.Utils.removeSpace
 import com.illuminarean.miraoto.viewmodel.ResetPasswordEvents
 
@@ -52,13 +53,13 @@ fun SendEmailScreen(
                 .fillMaxSize()
                 .background(Color.white)
                 .safeContentPadding()
+                .addFocusCleaner(focusManager)
         ) {
             CustomHeader(
                 headerTitle = if (isSignUp) R.string.email_sign_up else R.string.reset_password,
                 headerIconType = HeaderIconType.ARROW,
-                onClick = {
-                    onClickBackButton()
-                }
+                onClick = onClickBackButton,
+                focusManager = focusManager
             )
             Column(
                 modifier = Modifier
@@ -92,13 +93,11 @@ fun SendEmailScreen(
                 Column {
                     CustomFilledButton(
                         modifier = Modifier.fillMaxWidth(),
-                        onClick = {
-                            focusManager.clearFocus()
-                            onClickSendEmailButton()
-                        },
+                        onClick = onClickSendEmailButton,
                         enabled = emailState == TextFieldState.CONFIRM && resetPasswordEvents != ResetPasswordEvents.NotRegisterEmail && resetPasswordEvents != ResetPasswordEvents.DuplicatedEmail,
                         text = R.string.send_button,
-                        textSize = 14
+                        textSize = 14,
+                        focusManager = focusManager
                     )
                     if (isSignUp) {
                         Spacer(modifier = Modifier.padding(top = 16.dp))
@@ -130,7 +129,7 @@ fun SendEmailScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(Color.grey_900_alpha_40)
-                    .clickable(enabled = false, onClickLabel = null, role = null, onClick = {})
+                    .clickable(enabled = false) {}
             ) {
                 CustomAlertDialog(
                     modifier = Modifier.align(Alignment.Center),

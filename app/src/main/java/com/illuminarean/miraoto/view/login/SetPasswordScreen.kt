@@ -2,6 +2,7 @@ package com.illuminarean.miraoto.view.login
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,6 +29,7 @@ import com.illuminarean.miraoto.customCompose.CustomText
 import com.illuminarean.miraoto.customCompose.HeaderIconType
 import com.illuminarean.miraoto.customCompose.TextFieldState
 import com.illuminarean.miraoto.ui.theme.Color
+import com.illuminarean.miraoto.utils.ComposeUtils.addFocusCleaner
 import com.illuminarean.miraoto.utils.Utils.removeSpace
 import com.illuminarean.miraoto.viewmodel.ResetPasswordEvents
 
@@ -53,11 +55,13 @@ fun SetPasswordScreen(
             modifier = Modifier
                 .background(Color.white)
                 .safeContentPadding()
+                .addFocusCleaner(focusManager)
         ) {
             CustomHeader(
                 headerTitle = if (isSignUp) R.string.setting_password else R.string.setting_new_password,
                 headerIconType = HeaderIconType.CLOSE,
-                onClick = onClickBackButton
+                onClick = onClickBackButton,
+                focusManager = focusManager
             )
             Column(
                 modifier = Modifier
@@ -101,13 +105,11 @@ fun SetPasswordScreen(
                 }
                 CustomFilledButton(
                     modifier = Modifier.fillMaxWidth(),
-                    onClick = {
-                        focusManager.clearFocus()
-                        onClickSetPassword()
-                    },
+                    onClick = onClickSetPassword,
                     enabled = passwordStates.first == TextFieldState.CONFIRM && passwordStates.second == TextFieldState.CONFIRM,
                     text = if (isSignUp) R.string.next else R.string.complete,
-                    textSize = 14
+                    textSize = 14,
+                    focusManager = focusManager
                 )
             }
         }
@@ -116,6 +118,7 @@ fun SetPasswordScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(Color.grey_900_alpha_40)
+                    .clickable(enabled = false) {}
             ) {
                 CustomAlertDialog(
                     modifier = Modifier.align(Alignment.Center),

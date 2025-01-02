@@ -1,5 +1,9 @@
 package com.illuminarean.miraoto.retrofit
 
+import com.google.firebase.crashlytics.internal.concurrency.CrashlyticsWorker
+import com.google.firebase.crashlytics.internal.concurrency.CrashlyticsWorkers
+import com.google.firebase.crashlytics.ktx.crashlytics
+import com.google.firebase.ktx.Firebase
 import com.illuminarean.miraoto.model.MiraotoResponse
 import okhttp3.Request
 import okio.Timeout
@@ -22,7 +26,11 @@ class ResultCall<T>(private val call: Call<T>, private val retrofit: Retrofit) :
                         Response.success(response.code(), Result.success(response.body()!!))
                     )
                 } else {
+                    if(response.code() == 500) {
+                        Firebase.crashlytics.log("서버 에러 발생 : ${response.raw().request.url}")
+                    }
                     val errorBody = response.errorBody()
+
                     if (errorBody == null) {
                         callback.onResponse(this@ResultCall, Response.success(Result.failure(Throwable(response.code().toString(), HttpException(response)))))
                     } else {
