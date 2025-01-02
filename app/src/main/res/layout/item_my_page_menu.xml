@@ -21,6 +21,8 @@
             android:layout_height="wrap_content"
             android:textColor="@color/grey_700"
             android:textSize="14dp"
+            android:fontFamily="@font/notosansjp_700"
+            android:includeFontPadding="false"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintStart_toEndOf="@id/rightArrow"/>
