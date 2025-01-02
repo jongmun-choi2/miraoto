@@ -99,7 +99,9 @@
     <string name="projectDetailMore">もっと見る</string>
     <string name="caution_title">注意事項</string>
     <string name="event_title">イベント</string>
-
+    <string name="pay_info_title">プロジェクト参加券</string>
+    <string name="pay_button_title">購入手続きへ進む</string>
+    <string name="pay_bottom_sheet_title">参加券の数を選ぶ</string>
     <!-- Project State -->
     <string name="project_ing">募集中</string>
     <string name="project_wait">募集予定</string>

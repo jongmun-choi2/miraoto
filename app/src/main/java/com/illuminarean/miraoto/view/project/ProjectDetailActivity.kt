@@ -8,7 +8,10 @@ import androidx.core.view.isVisible
 import androidx.databinding.DataBindingUtil
 import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.databinding.ActivityProjectDetailBinding
+import com.illuminarean.miraoto.databinding.BottomPayProjectBinding
 import com.illuminarean.miraoto.utils.Utils
+import com.illuminarean.miraoto.view.bottomsheet.BaseBottomSheet
+import com.illuminarean.miraoto.view.bottomsheet.ProjectBottomSheet
 
 class ProjectDetailActivity : AppCompatActivity() {
 
@@ -44,5 +47,22 @@ class ProjectDetailActivity : AppCompatActivity() {
                 }
             }
         })
+
+        binding.btnPay.setOnClickListener {
+            val payBottomSheet = ProjectBottomSheet(object : BaseBottomSheet.OnClickListener {
+                override fun onClick(id : Int) {
+                    when (id) {
+                        R.id.btnPay -> {
+                            // 결제 버튼 클릭시 로직 필요
+                        }
+                        else -> {
+                            return
+                        }
+                    }
+                }
+            })
+
+            payBottomSheet.show(supportFragmentManager, payBottomSheet.tag)
+        }
     }
 }
