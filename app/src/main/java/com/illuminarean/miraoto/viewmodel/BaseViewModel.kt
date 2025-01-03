@@ -97,5 +97,13 @@ abstract class BaseViewModel(application: Application) : AndroidViewModel(applic
         viewModelScope.launch {
             _userData.emit(MiraotoEncryptedSharedPreferencesHelper.getUserData())
         }
+
+
+    }
+
+    fun setNetworkDisconnect(value: Boolean) {
+        viewModelScope.launch {
+            _networkDisconnect.emit(value)
+        }
     }
 }

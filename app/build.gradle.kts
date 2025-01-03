@@ -106,6 +106,7 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.firebase.config.ktx)
+    implementation(libs.androidx.window)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
@@ -151,4 +152,10 @@ dependencies {
     implementation(libs.androidx.security.crypto.ktx)
 
     implementation(libs.androidx.fragment.ktx)
+
+    // glide
+    // Glide
+    implementation(libs.glide)
+    ksp(libs.compiler)
+
 }
