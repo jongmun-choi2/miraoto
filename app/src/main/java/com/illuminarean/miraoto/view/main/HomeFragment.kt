@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.illuminarean.miraoto.databinding.HomeFragmentBinding
 import com.illuminarean.miraoto.view.login.LoginActivity
+import com.illuminarean.miraoto.view.project.ProjectDetailActivity
 
 class HomeFragment : Fragment() {
     private val binding by lazy(LazyThreadSafetyMode.NONE) {
@@ -23,6 +24,10 @@ class HomeFragment : Fragment() {
         binding.header.isClose = false
         binding.header.isBtnHidden = true
         binding.header.title = "홈"
+
+        binding.btnProjectDetail.setOnClickListener {
+            startActivity(Intent(activity, ProjectDetailActivity::class.java))
+        }
 
         return binding.root
     }
