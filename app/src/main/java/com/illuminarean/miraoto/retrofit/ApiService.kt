@@ -11,10 +11,12 @@ import com.illuminarean.miraoto.model.SetNewPasswordRequest
 import com.illuminarean.miraoto.model.SignUpRequest
 import com.illuminarean.miraoto.model.SignUpResponse
 import com.illuminarean.miraoto.model.User
+import com.illuminarean.miraoto.model.UpdateUserDataRequest
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.PUT
 
 interface ApiService {
 
@@ -77,4 +79,10 @@ interface ApiService {
      */
     @GET("/api/v1/users/me")
     suspend fun getUserData(): Response<User>
+
+    /**
+     * User 데이터 수정하기
+     */
+    @PUT("/api/v1/users/me")
+    suspend fun updateUserData(@Body userData: UpdateUserDataRequest): Response<MiraotoResponse>
 }

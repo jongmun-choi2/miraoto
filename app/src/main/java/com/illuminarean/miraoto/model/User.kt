@@ -2,7 +2,6 @@ package com.illuminarean.miraoto.model
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
-import java.time.LocalDateTime
 
 @JsonClass(generateAdapter = true)
 data class User(
@@ -17,7 +16,7 @@ data class User(
     @field:Json(name="marketing_agree")
     val marketingAgree: Boolean = false,
     @field:Json(name="date_of_birth")
-    val dateOfBirth: String = "",
+    val dateOfBirth: String? = "",
     @field:Json(name="created_datetime")
     val createdDateTime: String = "",
     @field:Json(name="delivery")

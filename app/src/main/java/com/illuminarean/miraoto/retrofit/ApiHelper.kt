@@ -11,6 +11,7 @@ import com.illuminarean.miraoto.model.SetNewPasswordRequest
 import com.illuminarean.miraoto.model.SignUpRequest
 import com.illuminarean.miraoto.model.SignUpResponse
 import com.illuminarean.miraoto.model.User
+import com.illuminarean.miraoto.model.UpdateUserDataRequest
 import retrofit2.Response
 
 interface ApiHelper {
@@ -25,5 +26,5 @@ interface ApiHelper {
     suspend fun setNewPassword(setNewPassword: SetNewPasswordRequest) : Response<MiraotoResponse>
     suspend fun resetEmailVerification(resetEmailVerificationRequest: ResetEmailVerificationRequest) : Response<MiraotoResponse>
     suspend fun getUserData() : Response<User>
-
+    suspend fun updateUserData(userData: UpdateUserDataRequest) : Response<MiraotoResponse>
 }
