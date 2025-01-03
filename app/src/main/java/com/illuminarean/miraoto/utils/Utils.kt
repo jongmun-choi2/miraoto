@@ -34,6 +34,12 @@ object Utils {
         return this?.let { passwordPattern.matcher(it).matches() } ?: false
     }
 
+    fun String?.checkPhoneNumber(): Boolean {
+        // 전화번호 정규식 - 0부터 시작, 숫자 / 10~11자 사이
+        val phoneNumberPattern = Pattern.compile("^0(?=.*[0-9]).{9,10}\$")
+        return this?.let { phoneNumberPattern.matcher(it).matches() } ?: false
+    }
+
     fun String?.removeSpace(): String? {
         return this?.replace(" ", "")
     }
