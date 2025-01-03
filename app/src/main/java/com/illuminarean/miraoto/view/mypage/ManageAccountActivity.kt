@@ -1,24 +1,97 @@
 package com.illuminarean.miraoto.view.mypage
 
-import android.app.ActivityManager
+import CommonAlertDialog
+import android.app.Activity
+import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.databinding.DataBindingUtil
+import com.illuminarean.miraoto.MiraotoEncryptedSharedPreferencesHelper
 import com.illuminarean.miraoto.R
+import com.illuminarean.miraoto.adapter.MyPageMenuAdapter
 import com.illuminarean.miraoto.databinding.ActivityManageAccountBinding
+import com.illuminarean.miraoto.utils.Utils.dpToPx
+import com.illuminarean.miraoto.utils.Utils.setStatusBar
+import com.illuminarean.miraoto.view.decoration.RecyclerDecorationDivideHeight
+import com.illuminarean.miraoto.view.main.MainActivity
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class ManageAccountActivity : AppCompatActivity() {
-    private lateinit var binding : ActivityManageAccountBinding
+    private lateinit var binding: ActivityManageAccountBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = DataBindingUtil.setContentView(this, R.layout.activity_manage_account)
 
+        if (Build.VERSION.SDK_INT >= 34) {
+            overrideActivityTransition(Activity.OVERRIDE_TRANSITION_OPEN, R.anim.page_slide_right_enter, R.anim.page_slide_none)
+        } else {
+            overridePendingTransition(R.anim.page_slide_right_enter, R.anim.page_slide_none)
+        }
+
+        binding = DataBindingUtil.setContentView(this, R.layout.activity_manage_account)
+        setStatusBar(binding.root)
+        binding.header.isClose = false
+        binding.header.title = getString(R.string.manage_account)
+
+        setOnClickListener()
+        setMenuList()
+    }
+
+    private fun setMenuList() {
+        val menuUnitArray = arrayListOf<Pair<String, (() -> Unit)>>()
+        resources.getStringArray(R.array.manage_account_menu_list).forEach {
+            when (it) {
+                getString(R.string.user_info) -> {
+                    menuUnitArray.add(Pair(it) {
+                        startActivity(Intent(this, EditPersonalInfoActivity::class.java))
+                    })
+                }
+
+                getString(R.string.change_password) -> {
+                    menuUnitArray.add(Pair(it) {
+                        startActivity(Intent(this, ChangePasswordActivity::class.java))
+                    })
+                }
+
+                getString(R.string.manage_delivery_address) -> {
+                    menuUnitArray.add(Pair(it) {
+                        startActivity(Intent(this, ManageDeliveryAddressActivity::class.java))
+                    })
+                }
+            }
+        }
+
+        val adapter = MyPageMenuAdapter()
+        adapter.submitList(menuUnitArray)
+
+        binding.rvManuAccountInfoMenu.adapter = adapter
+        binding.rvManuAccountInfoMenu.addItemDecoration(RecyclerDecorationDivideHeight(dpToPx(this, 24)))
+    }
+
+    private fun setOnClickListener() {
         binding.header.btnLeftBtn.setOnClickListener {
             finish()
         }
 
+        binding.btnLogout.setOnClickListener {
+            val dialog = CommonAlertDialog(context = this@ManageAccountActivity, textResource = R.string.logout_content, isShowCancelBtn = true) {
+                MiraotoEncryptedSharedPreferencesHelper.removeData()
+                val intent = Intent(this, MainActivity::class.java)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+            dialog.show()
+        }
+    }
+
+    override fun finish() {
+        super.finish()
+        if (Build.VERSION.SDK_INT >= 34) {
+            overrideActivityTransition(Activity.OVERRIDE_TRANSITION_CLOSE, R.anim.page_slide_left_exit, R.anim.page_slide_none)
+        } else  {
+            overridePendingTransition(R.anim.page_slide_none, R.anim.page_slide_left_exit)
+        }
     }
 }
