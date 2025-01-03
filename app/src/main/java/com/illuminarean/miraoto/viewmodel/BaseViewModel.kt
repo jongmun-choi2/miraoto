@@ -35,7 +35,9 @@ abstract class BaseViewModel(application: Application) : AndroidViewModel(applic
     private var requestRefresh = false
 
     fun setUserData(userData: User) {
-        _userData.value = userData
+        viewModelScope.launch {
+            _userData.emit(userData)
+        }
     }
 
     suspend fun refreshToken(repository: BaseRepository, operation: () -> Unit) {
