@@ -10,6 +10,7 @@ import androidx.lifecycle.lifecycleScope
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 import com.illuminarean.miraoto.BuildConfig
+import com.illuminarean.miraoto.MiraotoEncryptedSharedPreferencesHelper
 import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.databinding.ActivitySplashBinding
 import com.illuminarean.miraoto.view.main.MainActivity
@@ -26,6 +27,8 @@ class SplashActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = DataBindingUtil.setContentView(this, R.layout.activity_splash)
+        binding.lifecycleOwner = this
+
         lifecycleScope.launch {
             initRemoteConfig()
             initCollection()
@@ -41,7 +44,7 @@ class SplashActivity : AppCompatActivity() {
     private fun initCollection() {
         lifecycleScope.launch {
             viewModel.userData.collect {
-                moveMainActivity()
+                if(it.isInit) moveMainActivity()
             }
         }
     }
@@ -64,11 +67,11 @@ class SplashActivity : AppCompatActivity() {
                     Toast.makeText(this@SplashActivity, "필수 업데이트가 있어요", Toast.LENGTH_SHORT).show()
                 }
                 else {
-                    moveMainActivity()
+                    viewModel.getUserData()
                 }
             }
             else {
-                moveMainActivity()
+                viewModel.getUserData()
             }
         }
     }

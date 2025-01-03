@@ -2,8 +2,8 @@ package com.illuminarean.miraoto.entries
 
 import com.illuminarean.miraoto.R
 
-enum class ProjectState {
-    ING {
+enum class ProjectState(s: String) {
+    ACTIVE("ACTIVE") {
         override fun getTextResource(): Int {
             return R.string.project_ing
         }
@@ -12,7 +12,7 @@ enum class ProjectState {
             return R.drawable.bg_stroke_radius_200_green_500
         }
     },
-    WAITING {
+    UPCOMING("UPCOMING") {
         override fun getTextResource(): Int {
             return R.string.project_wait
         }
@@ -21,7 +21,7 @@ enum class ProjectState {
             return R.drawable.bg_stroke_radius_200_yellow_500
         }
     },
-    SUCCESS {
+    FUNDED("FUNDED") {
         override fun getTextResource(): Int {
             return R.string.project_success
         }
@@ -30,7 +30,7 @@ enum class ProjectState {
             return R.drawable.bg_stroke_radius_200_grey_100
         }
     },
-    END {
+    CLOSED("CLOSED") {
         override fun getTextResource(): Int {
             return R.string.project_end
         }

@@ -2,8 +2,6 @@ package com.illuminarean.miraoto.viewmodel
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import com.illuminarean.miraoto.MiraotoEncryptedSharedPreferencesHelper
 import com.illuminarean.miraoto.model.User
@@ -28,7 +26,7 @@ abstract class BaseViewModel(application: Application) : AndroidViewModel(applic
     val loading : StateFlow<Boolean>
         get() = _loading
 
-    private val _userData = MutableStateFlow<User>(value = User())
+    val _userData = MutableStateFlow<User>(value = User())
     val userData: StateFlow<User>
         get() = _userData
 
@@ -50,6 +48,7 @@ abstract class BaseViewModel(application: Application) : AndroidViewModel(applic
                     }
                 } else {
                     MiraotoEncryptedSharedPreferencesHelper.removeData()
+                    _userData.emit(User(isInit = true))
                 }
             }
         } else {
@@ -68,7 +67,7 @@ abstract class BaseViewModel(application: Application) : AndroidViewModel(applic
                 repository.getUserData().let { response ->
                     _loading.emit(false)
                     if (response.isSuccessful) {
-                        _userData.emit(response.body()!!)
+                        _userData.emit(response.body()!!.copy(isInit = true))
                     } else {
                         when (response.code()) {
                             401 -> {
@@ -91,6 +90,14 @@ abstract class BaseViewModel(application: Application) : AndroidViewModel(applic
     fun loadUserData() {
         viewModelScope.launch {
             _userData.emit(MiraotoEncryptedSharedPreferencesHelper.getUserData())
+        }
+
+
+    }
+
+    fun setNetworkDisconnect(value: Boolean) {
+        viewModelScope.launch {
+            _networkDisconnect.emit(value)
         }
     }
 }
