@@ -13,7 +13,6 @@ import com.illuminarean.miraoto.model.SetNewPasswordRequest
 import com.illuminarean.miraoto.model.SignUpRequest
 import com.illuminarean.miraoto.model.SignUpResponse
 import com.illuminarean.miraoto.model.User
-import com.illuminarean.miraoto.model.UpdateUserDataRequest
 import retrofit2.Response
 import javax.inject.Inject
 
@@ -60,6 +59,7 @@ class ApiHelperImpl @Inject constructor(private val apiService: ApiService) : Ap
 
     override suspend fun updateUserData(userData: UpdateUserDataRequest): Response<MiraotoResponse> {
         return apiService.updateUserData(userData)
+    }
 
     override suspend fun getProjectList(page: Int): Response<ProjectListResponse> {
         return apiService.getProjectList(page)

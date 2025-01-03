@@ -98,7 +98,7 @@ interface ApiService {
 
     /**
      * 프로젝트 상세 조회
-     */
+ */
     @GET("/api/v1/projects/{id}")
     suspend fun getProjectDetail(@Path("id") id : Int): Response<ProjectDetailResponse>
 
