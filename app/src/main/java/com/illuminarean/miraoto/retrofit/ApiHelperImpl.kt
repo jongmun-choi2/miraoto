@@ -5,6 +5,7 @@ import com.illuminarean.miraoto.model.EmailRequest
 import com.illuminarean.miraoto.model.LoginRequest
 import com.illuminarean.miraoto.model.LoginResponse
 import com.illuminarean.miraoto.model.MiraotoResponse
+import com.illuminarean.miraoto.model.ProjectListResponse
 import com.illuminarean.miraoto.model.RefreshTokenRequest
 import com.illuminarean.miraoto.model.ResetEmailVerificationRequest
 import com.illuminarean.miraoto.model.SetNewPasswordRequest
@@ -53,5 +54,9 @@ class ApiHelperImpl @Inject constructor(private val apiService: ApiService) : Ap
 
     override suspend fun getUserData(): Response<User> {
         return apiService.getUserData()
+    }
+
+    override suspend fun getProjectList(page: Int): Response<ProjectListResponse> {
+        return apiService.getProjectList(page)
     }
 }

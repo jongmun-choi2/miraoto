@@ -46,7 +46,7 @@ class MyPageFragment : Fragment() {
 
         setMenuList()
 
-        loginLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        loginLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { _ ->
             viewModel.loadUserData()
         }
 

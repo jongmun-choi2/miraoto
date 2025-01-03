@@ -5,6 +5,7 @@ import com.illuminarean.miraoto.model.EmailRequest
 import com.illuminarean.miraoto.model.LoginRequest
 import com.illuminarean.miraoto.model.LoginResponse
 import com.illuminarean.miraoto.model.MiraotoResponse
+import com.illuminarean.miraoto.model.ProjectListResponse
 import com.illuminarean.miraoto.model.RefreshTokenRequest
 import com.illuminarean.miraoto.model.ResetEmailVerificationRequest
 import com.illuminarean.miraoto.model.SetNewPasswordRequest
@@ -15,6 +16,7 @@ import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.Query
 
 interface ApiService {
 
@@ -77,4 +79,12 @@ interface ApiService {
      */
     @GET("/api/v1/users/me")
     suspend fun getUserData(): Response<User>
+
+    /**
+     * 프로젝트 리스트 조회
+     */
+    @GET("/api/v1/projects")
+    suspend fun getProjectList(@Query("page") page : Int, @Query("limit") limit : Int = 20): Response<ProjectListResponse>
+
+
 }
