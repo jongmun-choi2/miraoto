@@ -152,4 +152,10 @@ dependencies {
     implementation(libs.androidx.security.crypto.ktx)
 
     implementation(libs.androidx.fragment.ktx)
+
+    // glide
+    // Glide
+    implementation(libs.glide)
+    ksp(libs.compiler)
+
 }

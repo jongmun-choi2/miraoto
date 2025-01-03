@@ -3,9 +3,11 @@ package com.illuminarean.miraoto.utils
 import android.content.Context
 import android.util.Patterns
 import android.view.View
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import com.illuminarean.miraoto.customCompose.TextFieldState
+import java.text.DecimalFormat
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -70,6 +72,10 @@ object Utils {
         rootView.setPadding(rootView.paddingLeft, rootView.paddingTop + statusBarHeight, rootView.paddingRight, rootView.paddingBottom + navigationBarHeight)
     }
 
+    fun TextView.decimalText(amount : Long) {
+        val decimalFormat = DecimalFormat("#,###円")
+        text = decimalFormat.format(amount)
+    }
     fun dpToPx(context: Context, dp: Float): Int {
         val scale: Float = context.resources.displayMetrics.density
         return (dp * scale + 0.5f).toInt()
