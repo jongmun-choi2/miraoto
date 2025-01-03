@@ -5,6 +5,7 @@ import com.illuminarean.miraoto.model.EmailRequest
 import com.illuminarean.miraoto.model.LoginRequest
 import com.illuminarean.miraoto.model.LoginResponse
 import com.illuminarean.miraoto.model.MiraotoResponse
+import com.illuminarean.miraoto.model.ProjectDetailResponse
 import com.illuminarean.miraoto.model.ProjectListResponse
 import com.illuminarean.miraoto.model.RefreshTokenRequest
 import com.illuminarean.miraoto.model.ResetEmailVerificationRequest
@@ -27,5 +28,5 @@ interface ApiHelper {
     suspend fun resetEmailVerification(resetEmailVerificationRequest: ResetEmailVerificationRequest) : Response<MiraotoResponse>
     suspend fun getUserData() : Response<User>
     suspend fun getProjectList(page:Int) : Response<ProjectListResponse>
-
+    suspend fun getProjectDetail(id:Int) : Response<ProjectDetailResponse>
 }

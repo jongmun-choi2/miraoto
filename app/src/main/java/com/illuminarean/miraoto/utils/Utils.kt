@@ -11,6 +11,7 @@ import java.text.DecimalFormat
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.TimeZone
 import java.util.regex.Pattern
 
 object Utils {
@@ -75,6 +76,20 @@ object Utils {
     fun TextView.decimalText(amount : Long) {
         val decimalFormat = DecimalFormat("#,###円")
         text = decimalFormat.format(amount)
+    }
+
+    fun TextView.raisedAmountText(amount : Long, targetAmount : Long) {
+        val decimalFormat = DecimalFormat("#,###円")
+        val percent = if(amount >0) (targetAmount/amount*100).toInt() else 0
+        text = "${decimalFormat.format(amount)}(${percent}%)"
+    }
+
+    fun TextView.dateText(originDate : String) {
+        val SERVER_DATE_FORMAT = "yyyy-MM-dd'T'HH:mm:ss"
+        val sdf = SimpleDateFormat(SERVER_DATE_FORMAT, Locale.getDefault())
+        sdf.timeZone = TimeZone.getDefault()
+        sdf.parse(originDate)
+        text = sdf.parse(originDate)?.toString() ?: "-"
     }
 
     fun dpToPx(context: Context, dp: Float): Int {

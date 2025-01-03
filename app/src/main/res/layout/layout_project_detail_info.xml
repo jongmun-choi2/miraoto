@@ -16,6 +16,7 @@
             android:paddingVertical="4dp"
             android:fontFamily="@font/notosansjp_400"
             android:includeFontPadding="false"
+            android:textColor="@color/white"
             android:textSize="12dp"
             android:background="@drawable/bg_stroke_radius_200_green_500"
             app:layout_constraintTop_toTopOf="parent"
@@ -181,16 +182,17 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/layoutProjectEndDate"
+            android:id="@+id/layoutDeliveryDate"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
+            android:visibility="gone"
             app:layout_constraintTop_toBottomOf="@id/layoutLastDateTime"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
 
             <TextView
-                android:id="@+id/tvProjectEndDateTitle"
+                android:id="@+id/tvDeliveryDateTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textSize="14dp"
@@ -202,7 +204,7 @@
                 app:layout_constraintStart_toStartOf="parent"/>
 
             <TextView
-                android:id="@+id/tvProjectEndDate"
+                android:id="@+id/tvDeliveryDate"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:textSize="14dp"
@@ -212,7 +214,7 @@
                 android:gravity="end"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toEndOf="@id/tvProjectEndDateTitle"
+                app:layout_constraintStart_toEndOf="@id/tvDeliveryDateTitle"
                 app:layout_constraintEnd_toEndOf="parent"/>
 
         </androidx.constraintlayout.widget.ConstraintLayout>

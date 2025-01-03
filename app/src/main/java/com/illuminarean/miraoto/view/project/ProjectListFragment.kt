@@ -1,7 +1,9 @@
 package com.illuminarean.miraoto.view.project
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
@@ -9,7 +11,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import androidx.recyclerview.widget.RecyclerView.Recycler
+import androidx.recyclerview.widget.RecyclerView.OnItemTouchListener
 import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.adapter.ProjectListAdapter
 import com.illuminarean.miraoto.databinding.ProjectFragmentBinding
@@ -22,7 +24,7 @@ class ProjectListFragment : Fragment() {
     private val binding by lazy(LazyThreadSafetyMode.NONE) {
         ProjectFragmentBinding.inflate(layoutInflater)
     }
-    private val adapter = ProjectListAdapter()
+    private lateinit var adapter : ProjectListAdapter
     private val viewModel : ProjectViewModel by activityViewModels()
 
     override fun onCreateView(
@@ -33,8 +35,16 @@ class ProjectListFragment : Fragment() {
 
         binding.header.title = getString(R.string.project_list_title)
         binding.header.btnLeftBtn.visibility = View.GONE
-
         binding.lifecycleOwner = this
+
+        adapter = ProjectListAdapter(object : ProjectListAdapter.OnItemClickListener {
+            override fun onItemClick(id: Int) {
+                val intent = Intent(requireContext(), ProjectDetailActivity::class.java)
+                intent.putExtra("projectId", id)
+                startActivity(intent)
+            }
+        })
+
         setFlow()
         setProjectList()
         return binding.root
@@ -56,6 +66,7 @@ class ProjectListFragment : Fragment() {
                 }
             }
         })
+
     }
 
     private fun setFlow() {
