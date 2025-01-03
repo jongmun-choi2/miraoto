@@ -71,8 +71,8 @@ fun EditPersonalInfoScreen(
     ) {
     val focusManager = LocalFocusManager.current
     val scrollState = rememberScrollState()
-
     var showDatePicker by remember { mutableStateOf(false) }
+    val userDateOfBirth = if(userInfo.dateOfBirth.isNullOrEmpty()) currentDate("yyyy-MM-dd").split("-") else userInfo.dateOfBirth.split("-")
     var selectedDate by remember {
         mutableStateOf(
             Triple(
@@ -138,6 +138,7 @@ fun EditPersonalInfoScreen(
                                 .fillMaxWidth()
                                 .height(52.dp)
                                 .clickable {
+                                    selectedDate = Triple(userDateOfBirth[0], userDateOfBirth[1], userDateOfBirth[2])
                                     focusManager.clearFocus()
                                     showDatePicker = true
                                 },
@@ -297,7 +298,7 @@ fun EditPersonalInfoScreen(
                         Box(modifier = Modifier.weight(1f)) {
                             WheelView(modifier = Modifier,
                                 itemSize = DpSize(150.dp, 40.dp),
-                                selection = if (userInfo.dateOfBirth != null) userInfo.dateOfBirth.split("-")[0].toInt() - 1900 else list1.size - 1,
+                                selection = if (userInfo.dateOfBirth.isNullOrEmpty()) list1.size - 1 else userDateOfBirth[0].toInt() - 1900,
                                 isEndless = false,
                                 itemCount = list1.size,
                                 rowOffset = 2,
@@ -323,7 +324,7 @@ fun EditPersonalInfoScreen(
                         Box(modifier = Modifier.weight(1f)) {
                             WheelView(modifier = Modifier,
                                 itemSize = DpSize(150.dp, 40.dp),
-                                selection = if (userInfo.dateOfBirth != null) userInfo.dateOfBirth.split("-")[1].toInt() -1 else currentDate("MM").toInt() - 1,
+                                selection = if (userInfo.dateOfBirth.isNullOrEmpty()) currentDate("MM").toInt() - 1 else userDateOfBirth[1].toInt() -1,
                                 isEndless = false,
                                 itemCount = setDatePickerMonth(selectedDate.first),
                                 rowOffset = 2,
@@ -349,7 +350,7 @@ fun EditPersonalInfoScreen(
                         Box(modifier = Modifier.weight(1f)) {
                             WheelView(modifier = Modifier,
                                 itemSize = DpSize(150.dp, 40.dp),
-                                selection = if (userInfo.dateOfBirth != null) userInfo.dateOfBirth.split("-")[2].toInt() - 1 else currentDate("dd").toInt() - 1,
+                                selection = if (userInfo.dateOfBirth.isNullOrEmpty()) currentDate("dd").toInt() - 1 else userDateOfBirth[2].toInt() - 1,
                                 isEndless = false,
                                 itemCount = setDatePickerDay(
                                     selectedDate.first,
