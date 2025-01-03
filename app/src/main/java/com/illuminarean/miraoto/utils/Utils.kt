@@ -76,9 +76,13 @@ object Utils {
         val decimalFormat = DecimalFormat("#,###円")
         text = decimalFormat.format(amount)
     }
+
     fun dpToPx(context: Context, dp: Float): Int {
         val scale: Float = context.resources.displayMetrics.density
         return (dp * scale + 0.5f).toInt()
     }
 
+    fun dpToPx(context: Context, dp: Int): Int {
+        return (dp * context.resources.displayMetrics.density).toInt()
+    }
 }
