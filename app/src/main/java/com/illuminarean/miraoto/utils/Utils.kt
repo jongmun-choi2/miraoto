@@ -2,10 +2,19 @@ package com.illuminarean.miraoto.utils
 
 import android.content.Context
 import android.util.Patterns
+import android.view.Gravity
+import android.view.LayoutInflater
 import android.view.View
+import android.view.Window
+import android.widget.FrameLayout
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
+import androidx.databinding.DataBindingUtil
+import com.google.android.material.snackbar.Snackbar
 import com.illuminarean.miraoto.customCompose.TextFieldState
+import com.illuminarean.miraoto.databinding.CustomToastBinding
+import com.illuminarean.miraoto.R
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -72,5 +81,24 @@ object Utils {
 
     fun dpToPx(context: Context, dp: Int): Int {
         return (dp * context.resources.displayMetrics.density).toInt()
+    }
+
+    fun showSnackBar(view: View, window: Window, message: Int) {
+        val snackBar = Snackbar.make(window.decorView, message, Snackbar.LENGTH_LONG)
+        val snackBarBinding = DataBindingUtil.inflate<CustomToastBinding>(window.layoutInflater, R.layout.custom_toast, null, false)
+        val snackBarLayout = snackBar.view as Snackbar.SnackbarLayout
+
+        with(snackBarLayout) {
+            val layoutParams = layoutParams as FrameLayout.LayoutParams
+
+            layoutParams.gravity = Gravity.BOTTOM
+            removeAllViews()
+            setPadding(0,0,0, dpToPx(view.context, 40))
+            setBackgroundColor(ContextCompat.getColor(context, android.R.color.transparent))
+            addView(snackBarBinding.root,0)
+        }
+        snackBarBinding.toastMessage.setText(message)
+        snackBar.animationMode = Snackbar.ANIMATION_MODE_FADE
+        snackBar.show()
     }
 }

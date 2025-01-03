@@ -11,6 +11,7 @@
     <color name="grey_300">#FF808488</color>
     <color name="grey_400">#FF686c71</color>
     <color name="grey_500">#FF42474d</color>
+    <color name="grey_500_alpha_80">#CC42474D</color>
     <color name="grey_600">#FF3c4146</color>
     <color name="grey_700">#FF2f3237</color>
     <color name="grey_800">#FF24272a</color>
