@@ -3,13 +3,10 @@ package com.illuminarean.miraoto.utils
 import android.content.Context
 import android.util.Patterns
 import android.view.Gravity
-import android.view.LayoutInflater
 import android.view.View
 import android.view.Window
 import android.widget.FrameLayout
 import android.widget.TextView
-import android.view.Window
-import android.widget.FrameLayout
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat

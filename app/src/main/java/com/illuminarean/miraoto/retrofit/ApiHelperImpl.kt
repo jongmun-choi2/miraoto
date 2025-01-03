@@ -12,6 +12,7 @@ import com.illuminarean.miraoto.model.ResetEmailVerificationRequest
 import com.illuminarean.miraoto.model.SetNewPasswordRequest
 import com.illuminarean.miraoto.model.SignUpRequest
 import com.illuminarean.miraoto.model.SignUpResponse
+import com.illuminarean.miraoto.model.UpdateUserDataRequest
 import com.illuminarean.miraoto.model.User
 import retrofit2.Response
 import javax.inject.Inject
