@@ -73,6 +73,7 @@ abstract class BaseViewModel(application: Application) : AndroidViewModel(applic
                 repository.getUserData().let { response ->
                     _loading.emit(false)
                     if (response.isSuccessful) {
+                        response.body()?.let { MiraotoEncryptedSharedPreferencesHelper.setUserInfo(it) }
                         _userData.emit(response.body()!!.copy(isInit = true))
                     } else {
                         when (response.code()) {
