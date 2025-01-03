@@ -6,16 +6,12 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.illuminarean.miraoto.R
-import com.illuminarean.miraoto.adapter.MyPageMenuAdapter.Companion
-import com.illuminarean.miraoto.adapter.MyPageMenuAdapter.ViewHolder
-import com.illuminarean.miraoto.databinding.ItemMyPageMenuBinding
 import com.illuminarean.miraoto.databinding.ItemProjectListBinding
 import com.illuminarean.miraoto.entries.ProjectState
 import com.illuminarean.miraoto.model.ProjectListResponse
 import com.illuminarean.miraoto.utils.Utils.decimalText
 
-class ProjectListAdapter : ListAdapter<ProjectListResponse.ProjectItem, ProjectListAdapter.ViewHolder>(Companion) {
+class ProjectListAdapter(val onItemClickListener : OnItemClickListener) : ListAdapter<ProjectListResponse.ProjectItem, ProjectListAdapter.ViewHolder>(Companion) {
 
     companion object : DiffUtil.ItemCallback<ProjectListResponse.ProjectItem>() {
         override fun areItemsTheSame(oldItem: ProjectListResponse.ProjectItem, newItem: ProjectListResponse.ProjectItem): Boolean {
@@ -57,5 +53,13 @@ class ProjectListAdapter : ListAdapter<ProjectListResponse.ProjectItem, ProjectL
 
         holder.binding.tvRaisedAmount.decimalText(item.raised_amount)
 
+        holder.binding.root.setOnClickListener {
+            onItemClickListener.onItemClick(item.id)
+        }
+
+    }
+
+    interface OnItemClickListener {
+        fun onItemClick(id : Int)
     }
 }

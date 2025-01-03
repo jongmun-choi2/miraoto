@@ -38,9 +38,5 @@ data class ProjectListResponse(
         var raised_amount: Long
     )
 
-    @JsonClass(generateAdapter = true)
-    data class Artist(
-        @field:Json(name = "name")
-        var name: String = ""
-    )
+
 }
