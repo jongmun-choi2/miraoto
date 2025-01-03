@@ -34,6 +34,12 @@ abstract class BaseViewModel(application: Application) : AndroidViewModel(applic
 
     private var requestRefresh = false
 
+    fun setUserData(userData: User) {
+        viewModelScope.launch {
+            _userData.emit(userData)
+        }
+    }
+
     suspend fun refreshToken(repository: BaseRepository, operation: () -> Unit) {
         if (!requestRefresh) {
             requestRefresh = true
@@ -67,6 +73,7 @@ abstract class BaseViewModel(application: Application) : AndroidViewModel(applic
                 repository.getUserData().let { response ->
                     _loading.emit(false)
                     if (response.isSuccessful) {
+                        response.body()?.let { MiraotoEncryptedSharedPreferencesHelper.setUserInfo(it) }
                         _userData.emit(response.body()!!.copy(isInit = true))
                     } else {
                         when (response.code()) {
@@ -83,7 +90,6 @@ abstract class BaseViewModel(application: Application) : AndroidViewModel(applic
                 _loading.emit(false)
                 _networkDisconnect.emit(true)
             }
-
         }
     }
 

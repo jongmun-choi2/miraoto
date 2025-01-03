@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.databinding.DataBindingUtil
 import com.illuminarean.miraoto.MiraotoEncryptedSharedPreferencesHelper
 import com.illuminarean.miraoto.R
@@ -15,11 +16,18 @@ import com.illuminarean.miraoto.utils.Utils.dpToPx
 import com.illuminarean.miraoto.utils.Utils.setStatusBar
 import com.illuminarean.miraoto.view.decoration.RecyclerDecorationDivideHeight
 import com.illuminarean.miraoto.view.main.MainActivity
+import com.illuminarean.miraoto.utils.Utils.showSnackBar
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class ManageAccountActivity : AppCompatActivity() {
     private lateinit var binding: ActivityManageAccountBinding
+
+    private val successEditUserDataLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == RESULT_OK) {
+            showSnackBar(binding.root, window, R.string.success_edit_user_data)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,7 +53,8 @@ class ManageAccountActivity : AppCompatActivity() {
             when (it) {
                 getString(R.string.user_info) -> {
                     menuUnitArray.add(Pair(it) {
-                        startActivity(Intent(this, EditPersonalInfoActivity::class.java))
+                        val intent = Intent(this, EditPersonalInfoActivity::class.java)
+                        successEditUserDataLauncher.launch(intent)
                     })
                 }
 
