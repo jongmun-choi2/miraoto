@@ -72,7 +72,6 @@ class ProjectListFragment : Fragment() {
     private fun setFlow() {
         lifecycleScope.launch {
             viewModel.projectList.collect {
-                binding.tvProjectTotalCount.text = String.format(getString(R.string.project_total_count_desc), viewModel.getTotalProjectCount())
 
                 binding.rvProjectList.adapter?.let { _ ->
                     adapter.submitList(it)

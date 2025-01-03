@@ -97,4 +97,7 @@ object Utils {
         return (dp * scale + 0.5f).toInt()
     }
 
+    fun dpToPx(context: Context, dp: Int): Int {
+        return (dp * context.resources.displayMetrics.density).toInt()
+    }
 }

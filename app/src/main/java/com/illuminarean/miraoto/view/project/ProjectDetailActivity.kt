@@ -5,6 +5,7 @@ import android.view.ViewTreeObserver
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintSet
+import androidx.constraintlayout.widget.ConstraintSet.WRAP_CONTENT
 import androidx.core.view.isVisible
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.activityViewModels
@@ -55,7 +56,7 @@ class ProjectDetailActivity : AppCompatActivity() {
                         constraintSet.clone(binding.layoutProjectDetail) //부모뷰  Constraint 정보 복사
                         constraintSet.constrainMaxHeight(
                             binding.projectDetailInfo.id,
-                            -2
+                            WRAP_CONTENT
                         ) //새로운 Constraint 정보 등록, 자식 뷰 원하는 Max 높이 설정
                         constraintSet.applyTo(binding.layoutProjectDetail) //새로 만든 ConstraintSet 부모 ContraintSet에 적용
 
