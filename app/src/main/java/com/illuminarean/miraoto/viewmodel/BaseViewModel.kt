@@ -34,6 +34,10 @@ abstract class BaseViewModel(application: Application) : AndroidViewModel(applic
 
     private var requestRefresh = false
 
+    fun setUserData(userData: User) {
+        _userData.value = userData
+    }
+
     suspend fun refreshToken(repository: BaseRepository, operation: () -> Unit) {
         if (!requestRefresh) {
             requestRefresh = true
@@ -83,7 +87,6 @@ abstract class BaseViewModel(application: Application) : AndroidViewModel(applic
                 _loading.emit(false)
                 _networkDisconnect.emit(true)
             }
-
         }
     }
 
