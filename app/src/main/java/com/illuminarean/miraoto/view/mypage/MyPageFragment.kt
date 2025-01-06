@@ -16,8 +16,12 @@ import com.illuminarean.miraoto.viewmodel.UserViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
+import com.illuminarean.miraoto.adapter.OnItemClickListener
+import com.illuminarean.miraoto.adapter.RecentProjectListAdapter
+import com.illuminarean.miraoto.utils.Utils
 import com.illuminarean.miraoto.view.login.LoginActivity
 import com.illuminarean.miraoto.view.main.MainActivity
+import com.illuminarean.miraoto.view.project.ProjectDetailActivity
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
@@ -29,7 +33,7 @@ class MyPageFragment : Fragment() {
     private val viewModel : UserViewModel by activityViewModels()
 
     private lateinit var loginLauncher : ActivityResultLauncher<Intent?>
-
+    private lateinit var adapter: RecentProjectListAdapter
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -43,8 +47,10 @@ class MyPageFragment : Fragment() {
         setFlow()
 
         viewModel.getUserData()
+        viewModel.getRecentProjectList()
 
         setMenuList()
+        setRecentProjectList()
 
         loginLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { _ ->
             viewModel.loadUserData()
@@ -55,8 +61,23 @@ class MyPageFragment : Fragment() {
 
     private fun setFlow() {
         lifecycleScope.launch {
-            viewModel.userData.collect {
-                binding.layoutUserInfo.user = it
+            launch {
+                viewModel.userData.collect {
+                    binding.layoutUserInfo.user = it
+                }
+            }
+
+            launch {
+                viewModel.recentProjectList.collect { recentList ->
+                    if(recentList.items.isEmpty()) {
+                        binding.layoutRecentProject.btnProjectList.visibility = View.VISIBLE
+                        binding.layoutRecentProject.listRecentProject.visibility = View.GONE
+                    }else {
+
+                        binding.layoutRecentProject.btnProjectList.visibility = View.GONE
+                        binding.layoutRecentProject.listRecentProject.visibility = View.VISIBLE
+                    }
+                }
             }
         }
     }
@@ -91,6 +112,20 @@ class MyPageFragment : Fragment() {
 
         binding.rvMenuList.adapter = adapter
         binding.rvMenuList.addItemDecoration(RecyclerDecorationDivideHeight(24))
+    }
+
+    private fun setRecentProjectList() {
+        adapter = RecentProjectListAdapter(object : OnItemClickListener{
+            override fun onItemClick(id: Int) {
+                val intent = Intent(context, ProjectDetailActivity::class.java)
+                intent.putExtra("projectId", id)
+                startActivity(intent)
+            }
+        })
+
+        binding.layoutRecentProject.listRecentProject.adapter = adapter
+        binding.layoutRecentProject.listRecentProject.addItemDecoration(RecyclerDecorationDivideHeight(
+            Utils.dpToPx(requireActivity(), 8)))
     }
 
     private fun setClickListener() {

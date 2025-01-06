@@ -12,11 +12,7 @@ import retrofit2.Response
 import javax.inject.Inject
 
 open class BaseRepository @Inject constructor(private val apiHelper: ApiHelper) {
-    suspend fun refreshToken(refreshToken: String) : Response<LoginResponse> {
-        return apiHelper.refreshToken(RefreshTokenRequest(refreshToken))
-    }
+    suspend fun refreshToken(refreshToken: String) = apiHelper.refreshToken(RefreshTokenRequest(refreshToken))
 
-    suspend fun getUserData() : Response<User> {
-        return apiHelper.getUserData()
-    }
+    suspend fun getUserData() = apiHelper.getUserData()
 }

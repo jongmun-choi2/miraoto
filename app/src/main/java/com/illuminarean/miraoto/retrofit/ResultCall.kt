@@ -1,7 +1,5 @@
 package com.illuminarean.miraoto.retrofit
 
-import com.google.firebase.crashlytics.internal.concurrency.CrashlyticsWorker
-import com.google.firebase.crashlytics.internal.concurrency.CrashlyticsWorkers
 import com.google.firebase.crashlytics.ktx.crashlytics
 import com.google.firebase.ktx.Firebase
 import com.illuminarean.miraoto.model.MiraotoResponse

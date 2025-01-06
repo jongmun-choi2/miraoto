@@ -3,7 +3,6 @@ package com.illuminarean.miraoto.view.project
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
-import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
@@ -11,8 +10,8 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import androidx.recyclerview.widget.RecyclerView.OnItemTouchListener
 import com.illuminarean.miraoto.R
+import com.illuminarean.miraoto.adapter.OnItemClickListener
 import com.illuminarean.miraoto.adapter.ProjectListAdapter
 import com.illuminarean.miraoto.databinding.ProjectFragmentBinding
 import com.illuminarean.miraoto.view.decoration.RecyclerDecorationDivideHeight
@@ -37,7 +36,7 @@ class ProjectListFragment : Fragment() {
         binding.header.btnLeftBtn.visibility = View.GONE
         binding.lifecycleOwner = this
 
-        adapter = ProjectListAdapter(object : ProjectListAdapter.OnItemClickListener {
+        adapter = ProjectListAdapter(object : OnItemClickListener {
             override fun onItemClick(id: Int) {
                 val intent = Intent(requireContext(), ProjectDetailActivity::class.java)
                 intent.putExtra("projectId", id)

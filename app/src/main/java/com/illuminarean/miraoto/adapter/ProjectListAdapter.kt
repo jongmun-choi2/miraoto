@@ -58,8 +58,4 @@ class ProjectListAdapter(val onItemClickListener : OnItemClickListener) : ListAd
         }
 
     }
-
-    interface OnItemClickListener {
-        fun onItemClick(id : Int)
-    }
 }

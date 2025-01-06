@@ -7,6 +7,7 @@ import com.illuminarean.miraoto.model.LoginResponse
 import com.illuminarean.miraoto.model.MiraotoResponse
 import com.illuminarean.miraoto.model.ProjectDetailResponse
 import com.illuminarean.miraoto.model.ProjectListResponse
+import com.illuminarean.miraoto.model.RecentProjectListResponse
 import com.illuminarean.miraoto.model.RefreshTokenRequest
 import com.illuminarean.miraoto.model.ResetEmailVerificationRequest
 import com.illuminarean.miraoto.model.SetNewPasswordRequest
@@ -102,4 +103,9 @@ interface ApiService {
     @GET("/api/v1/projects/{id}")
     suspend fun getProjectDetail(@Path("id") id : Int): Response<ProjectDetailResponse>
 
+    /**
+     * 최근 프로젝트 리스트 조회
+     */
+    @GET("/api/v1/projects/recently-viewed")
+    suspend fun getRecentProjectList() : Response<RecentProjectListResponse>
 }

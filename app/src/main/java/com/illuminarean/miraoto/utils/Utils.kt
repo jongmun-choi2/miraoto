@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Patterns
 import android.view.Gravity
 import android.view.View
+import android.view.ViewTreeObserver.OnGlobalLayoutListener
 import android.view.Window
 import android.widget.FrameLayout
 import android.widget.TextView
@@ -133,4 +134,26 @@ object Utils {
         snackBar.animationMode = Snackbar.ANIMATION_MODE_FADE
         snackBar.show()
     }
+
+    fun TextView.setMultiMaxListText(originText : String, maxLine : Int) {
+        var globalLayoutListener : OnGlobalLayoutListener?= null
+
+        globalLayoutListener = OnGlobalLayoutListener {
+
+            if (viewTreeObserver.isAlive) {
+                text = if (maxLine < lineCount) {
+                        val endPixedText = "···"
+                        val lineEndIndex = layout.getLineEnd(maxLine - 1)
+                        text.subSequence(0, lineEndIndex - (endPixedText.length)).toString() + endPixedText
+                }else {
+                    originText
+                }
+            }
+            viewTreeObserver.removeOnGlobalLayoutListener(globalLayoutListener)
+
+        }
+        viewTreeObserver.addOnGlobalLayoutListener (globalLayoutListener)
+
+    }
+
 }
