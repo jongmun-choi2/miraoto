@@ -17,6 +17,7 @@ import com.illuminarean.miraoto.databinding.CustomToastBinding
 import com.illuminarean.miraoto.R
 import java.text.DecimalFormat
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
@@ -99,11 +100,16 @@ object Utils {
     }
 
     fun TextView.dateText(originDate : String) {
-        val SERVER_DATE_FORMAT = "yyyy-MM-dd'T'HH:mm:ss"
+        text = isoDatetoDate(originDate).toString() ?: "-"
+    }
+
+    fun isoDatetoDate(originDate : String): Date? {
+        val SERVER_DATE_FORMAT = "yyyy-MM-dd'T'HH:mm:ss'Z'"
         val sdf = SimpleDateFormat(SERVER_DATE_FORMAT, Locale.getDefault())
-        sdf.timeZone = TimeZone.getDefault()
-        sdf.parse(originDate)
-        text = sdf.parse(originDate)?.toString() ?: "-"
+        val isoDate = sdf.parse(originDate)
+        val formatter = SimpleDateFormat("yyyy-MM-dd hh:mm:ss", Locale.getDefault())
+        val changeDate = formatter.format(isoDate!!)
+        return formatter.parse(changeDate)
     }
 
     fun dpToPx(context: Context, dp: Float): Int {
@@ -132,5 +138,14 @@ object Utils {
         snackBarBinding.toastMessage.setText(message)
         snackBar.animationMode = Snackbar.ANIMATION_MODE_FADE
         snackBar.show()
+    }
+
+    fun calcuratorDate(endOriginDate : String) : Long {
+        var endDate = isoDatetoDate(endOriginDate) ?: return 0
+        return (endDate.time - Calendar.getInstance().time.time) / (1000 * 60 * 60 * 24)
+    }
+
+    fun TextView.lastDateWithText(endOriginDate: String) {
+        text = String.format(context.getString(R.string.last_date_text_format), calcuratorDate(endOriginDate))
     }
 }
