@@ -18,6 +18,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView
+import com.illuminarean.miraoto.MiraotoEncryptedSharedPreferencesHelper
 import com.illuminarean.miraoto.adapter.OnItemClickListener
 import com.illuminarean.miraoto.adapter.RecentProjectListAdapter
 import com.illuminarean.miraoto.utils.Utils
@@ -61,8 +62,10 @@ class MyPageFragment : Fragment() {
         setClickListener()
         setFlow()
 
-        viewModel.getUserData()
-        viewModel.getRecentProjectList()
+        if(MiraotoEncryptedSharedPreferencesHelper.getString("accessToken").isNotEmpty()) {
+            viewModel.getUserData()
+            viewModel.getRecentProjectList()
+        }
 
         loginLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { _ ->
             viewModel.loadUserData()

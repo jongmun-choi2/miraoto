@@ -31,13 +31,13 @@ interface ApiService {
      * AccessToken 갱신
      */
     @POST("/api/v1/auths/refresh-token")
-    suspend fun refreshToken(@Body refreshToken: RefreshTokenRequest): Response<LoginResponse>
+    suspend fun refreshToken(@Body refreshToken: RefreshTokenRequest): Result<LoginResponse>
 
     /**
      * 이메일로 로그인하기
      */
     @POST("/api/v1/auths/login")
-    suspend fun login(@Body loginInfo: LoginRequest): Response<LoginResponse>
+    suspend fun login(@Body loginInfo: LoginRequest): Result<LoginResponse>
 
     /**
      * 회원가입 시 중복 체크를 위한 인증 메일 발송
@@ -55,43 +55,43 @@ interface ApiService {
      * 회원가입 시 이메일 인증 상태 확인
      */
     @POST("/api/v1/users/email/verify/confirm")
-    suspend fun confirmEmailToSignUp(@Body email: EmailRequest): Response<MiraotoResponse>
+    suspend fun confirmEmailToSignUp(@Body email: EmailRequest): Result<MiraotoResponse>
 
     /**
      * 비밀번호 재설정 시 이메일 링크 처리 확인
      */
     @POST("/api/v1/auths/password/reset/confirm")
-    suspend fun confirmResetEmail(@Body email: EmailRequest): Response<MiraotoResponse>
+    suspend fun confirmResetEmail(@Body email: EmailRequest): Result<MiraotoResponse>
 
     /**
      * 회원 가입
      */
     @POST("/api/v1/users")
-    suspend fun signUp(@Body userInfo: SignUpRequest): Response<SignUpResponse>
+    suspend fun signUp(@Body userInfo: SignUpRequest): Result<SignUpResponse>
 
     /**
      * 새 비밀번호 설정
      */
     @POST("/api/v1/auths/password/reset/complete")
-    suspend fun setNewPassword(@Body setNewPassword: SetNewPasswordRequest): Response<MiraotoResponse>
+    suspend fun setNewPassword(@Body setNewPassword: SetNewPasswordRequest): Result<MiraotoResponse>
 
     /**
      * 이메일 인증 초기화
      */
     @POST("/api/v1/users/email/verification/reset")
-    suspend fun resetEmailVerification(@Body setNewPassword: ResetEmailVerificationRequest): Response<MiraotoResponse>
+    suspend fun resetEmailVerification(@Body setNewPassword: ResetEmailVerificationRequest): Result<MiraotoResponse>
 
     /**
      * User 데이터 받아 오기
      */
     @GET("/api/v1/users/me")
-    suspend fun getUserData(): Response<User>
+    suspend fun getUserData(): Result<User>
 
     /**
      * User 데이터 수정하기
      */
     @PUT("/api/v1/users/me")
-    suspend fun updateUserData(@Body userData: UpdateUserDataRequest): Response<MiraotoResponse>
+    suspend fun updateUserData(@Body userData: UpdateUserDataRequest): Result<MiraotoResponse>
 
     /**
      * 비밀번호 변경
@@ -103,17 +103,17 @@ interface ApiService {
      * 프로젝트 리스트 조회
      */
     @GET("/api/v1/projects")
-    suspend fun getProjectList(@Query("page") page : Int, @Query("limit") limit : Int = 20): Response<ProjectListResponse>
+    suspend fun getProjectList(@Query("page") page : Int, @Query("limit") limit : Int = 20): Result<ProjectListResponse>
 
     /**
      * 프로젝트 상세 조회
  */
     @GET("/api/v1/projects/{id}")
-    suspend fun getProjectDetail(@Path("id") id : Int): Response<ProjectDetailResponse>
+    suspend fun getProjectDetail(@Path("id") id : Int): Result<ProjectDetailResponse>
 
     /**
      * 최근 프로젝트 리스트 조회
      */
     @GET("/api/v1/projects/recently-viewed")
-    suspend fun getRecentProjectList() : Response<RecentProjectListResponse>
+    suspend fun getRecentProjectList() : Result<RecentProjectListResponse>
 }

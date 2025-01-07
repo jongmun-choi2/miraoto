@@ -143,13 +143,15 @@ class UserViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 prevUnit = { editUserData() }
-                repository.updateUserData(request).let { response ->
-                    if (response.isSuccessful) {
-                        _userEvents.emit(UserEvents.SuccessEditUserData)
-                    } else {
-                        when (response.code()) {
-                            401 -> {
-                                refreshToken(repository, prevUnit)
+                repository.updateUserData(request).onSuccess {
+                    _userEvents.emit(UserEvents.SuccessEditUserData)
+                }.onFailure {
+                    when(it) {
+                        is NetworkException -> {
+                            when (it.code) {
+                                "11001" -> {
+                                    refreshToken(repository, prevUnit)
+                                }
                             }
                         }
                     }
@@ -164,18 +166,19 @@ class UserViewModel @Inject constructor(
 
     fun getRecentProjectList() = viewModelScope.launch {
         try {
-            repository.getRecentProjectList().let { response ->
-                if(response.isSuccessful) {
-                    _recentProjectList.emit(response.body()!!.items)
-                } else {
-                    when (response.code()) {
-                        401 -> {
-                            refreshToken(repository, prevUnit)
+            repository.getRecentProjectList().onSuccess { response ->
+                _recentProjectList.emit(response.items)
+            }.onFailure {
+                when(it) {
+                    is NetworkException -> {
+                        when (it.code) {
+                            "11001" -> {
+                                refreshToken(repository, prevUnit)
+                            }
                         }
                     }
                 }
             }
-
         } catch (e: UnknownHostException) {
             _networkDisconnect.emit(true)
         } catch (e: SocketTimeoutException) {

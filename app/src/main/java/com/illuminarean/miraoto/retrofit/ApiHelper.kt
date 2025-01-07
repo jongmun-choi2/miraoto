@@ -16,23 +16,22 @@ import com.illuminarean.miraoto.model.SignUpRequest
 import com.illuminarean.miraoto.model.SignUpResponse
 import com.illuminarean.miraoto.model.UpdateUserDataRequest
 import com.illuminarean.miraoto.model.User
-import retrofit2.Response
 
 interface ApiHelper {
 
-    suspend fun refreshToken(refreshToken: RefreshTokenRequest) : Response<LoginResponse>
-    suspend fun login(loginInfo: LoginRequest) : Response<LoginResponse>
+    suspend fun refreshToken(refreshToken: RefreshTokenRequest) : Result<LoginResponse>
+    suspend fun login(loginInfo: LoginRequest) : Result<LoginResponse>
     suspend fun sendEmailToSignUp(email: EmailRequest) : Result<CheckResetEmailResponse>
     suspend fun checkResetEmail(email: EmailRequest) : Result<CheckResetEmailResponse>
-    suspend fun confirmEmailToSignUp(email: EmailRequest) : Response<MiraotoResponse>
-    suspend fun confirmResetEmail(email: EmailRequest) : Response<MiraotoResponse>
-    suspend fun signUp(userInfo: SignUpRequest) : Response<SignUpResponse>
-    suspend fun setNewPassword(setNewPassword: SetNewPasswordRequest) : Response<MiraotoResponse>
-    suspend fun resetEmailVerification(resetEmailVerificationRequest: ResetEmailVerificationRequest) : Response<MiraotoResponse>
-    suspend fun getUserData() : Response<User>
-    suspend fun updateUserData(userData: UpdateUserDataRequest) : Response<MiraotoResponse>
+    suspend fun confirmEmailToSignUp(email: EmailRequest) : Result<MiraotoResponse>
+    suspend fun confirmResetEmail(email: EmailRequest) : Result<MiraotoResponse>
+    suspend fun signUp(userInfo: SignUpRequest) : Result<SignUpResponse>
+    suspend fun setNewPassword(setNewPassword: SetNewPasswordRequest) : Result<MiraotoResponse>
+    suspend fun resetEmailVerification(resetEmailVerificationRequest: ResetEmailVerificationRequest) : Result<MiraotoResponse>
+    suspend fun getUserData() : Result<User>
+    suspend fun updateUserData(userData: UpdateUserDataRequest) : Result<MiraotoResponse>
     suspend fun changePassword(changePasswordRequest: ChangePasswordRequest) : Result<Unit>
-    suspend fun getProjectList(page:Int) : Response<ProjectListResponse>
-    suspend fun getProjectDetail(id:Int) : Response<ProjectDetailResponse>
-    suspend fun getRecentProjectList() : Response<RecentProjectListResponse>
+    suspend fun getProjectList(page:Int) : Result<ProjectListResponse>
+    suspend fun getProjectDetail(id:Int) : Result<ProjectDetailResponse>
+    suspend fun getRecentProjectList() : Result<RecentProjectListResponse>
 }

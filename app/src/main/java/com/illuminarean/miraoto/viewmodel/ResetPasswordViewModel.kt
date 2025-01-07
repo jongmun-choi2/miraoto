@@ -1,6 +1,6 @@
 package com.illuminarean.miraoto.viewmodel
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
 import androidx.lifecycle.viewModelScope
 import com.illuminarean.miraoto.customCompose.TextFieldState
 import com.illuminarean.miraoto.model.ResetEmailVerificationRequest
@@ -26,8 +26,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class ResetPasswordViewModel @Inject constructor(
-    private val repository: LoginRepository
-) : ViewModel() {
+    private val repository: LoginRepository, application: Application
+) : BaseViewModel(application) {
 
     private val _email = MutableStateFlow("")
     val email: StateFlow<String> = _email.asStateFlow()
@@ -199,105 +199,115 @@ class ResetPasswordViewModel @Inject constructor(
 
     fun confirmEmailToSignUp(success: () -> Unit) {
         viewModelScope.launch {
-            val response = repository.confirmEmailToSignUp(email.value)
             try {
-                if (response.isSuccessful) {
-                    success()
-                } else {
-                    when (response.code()) {
-                        403 -> {
-                            setResetPasswordEvents(ResetPasswordEvents.NotConfirmEmail)
-                        }
-                    }
-                }
+             repository.confirmEmailToSignUp(email.value).onSuccess {
+                 success()
+             }.onFailure {
+                 when (it) {
+                     is NetworkException -> {
+                         when(it.code) {
+                             "12001" -> setResetPasswordEvents(ResetPasswordEvents.NotConfirmEmail)
+                         }
+
+                     }
+                 }
+             }
             } catch (e: UnknownHostException) {
-                setResetPasswordEvents(ResetPasswordEvents.Error(response.code(), response.errorBody().toString()))
+                _networkDisconnect.emit(true)
             } catch (e: SocketTimeoutException) {
-                setResetPasswordEvents(ResetPasswordEvents.Error(response.code(), response.errorBody().toString()))
+                _networkDisconnect.emit(true)
             }
         }
     }
 
     fun confirmResetEmail(success: () -> Unit) {
         viewModelScope.launch {
-            val response = repository.confirmResetEmail(email.value)
             try {
-                if (response.isSuccessful) {
+                repository.confirmResetEmail(email.value).onSuccess {
                     success()
-                } else {
-                    when (response.code()) {
-                        403 -> {
-                            setResetPasswordEvents(ResetPasswordEvents.NotConfirmEmail)
+                }.onFailure {
+                    when (it) {
+                        is NetworkException -> {
+                            when (it.code) {
+                                "12001" -> setResetPasswordEvents(ResetPasswordEvents.NotConfirmEmail)
+                            }
                         }
+
                     }
                 }
             } catch (e: UnknownHostException) {
-                setResetPasswordEvents(ResetPasswordEvents.Error(response.code(), response.errorBody().toString()))
+                _networkDisconnect.emit(false)
             } catch (e: SocketTimeoutException) {
-                setResetPasswordEvents(ResetPasswordEvents.Error(response.code(), response.errorBody().toString()))
+                _networkDisconnect.emit(false)
             }
         }
     }
 
     fun signUp(success: () -> Unit) {
         viewModelScope.launch {
-            val response = repository.signUp(SignUpRequest(name.value, email.value, password.value.first, password.value.second, dateOfBirth.value, policeConsents.value.third))
             try {
-                if (response.isSuccessful) {
+                repository.signUp(
+                    SignUpRequest(
+                        name.value,
+                        email.value,
+                        password.value.first,
+                        password.value.second,
+                        dateOfBirth.value,
+                        policeConsents.value.third
+                    )
+                ).onSuccess {
                     success()
-                } else {
-                    when (response.code()) {
-                        401 -> {
-                            setResetPasswordEvents(ResetPasswordEvents.NotRegisterEmail)
-                        }
-                    }
+                }.onFailure {
+                    setResetPasswordEvents(ResetPasswordEvents.NotRegisterEmail)
                 }
             } catch (e: UnknownHostException) {
-                setResetPasswordEvents(ResetPasswordEvents.Error(response.code(), response.errorBody().toString()))
+                _networkDisconnect.emit(true)
             } catch (e: SocketTimeoutException) {
-                setResetPasswordEvents(ResetPasswordEvents.Error(response.code(), response.errorBody().toString()))
+                _networkDisconnect.emit(true)
             }
         }
     }
 
     fun setNewPassword(success : () -> Unit) {
         viewModelScope.launch {
-            val response = repository.setNewPassword(SetNewPasswordRequest(email = email.value, password = password.value.first, confirm_password = password.value.second))
+            prevUnit = { setNewPassword(success) }
             try {
-                if (response.isSuccessful) {
+            val response = repository.setNewPassword(SetNewPasswordRequest(email = email.value, password = password.value.first, confirm_password = password.value.second))
+                .onSuccess {
                     success()
-                } else {
-                    when (response.code()) {
-                        401 -> {
+                }.onFailure {
+                    when (it) {
+                        is NetworkException -> {
+                            when (it.code) {
+                                "11001" -> refreshToken(repository, prevUnit)
+                            }
+                        }
+                        else -> {
                             setResetPasswordEvents(ResetPasswordEvents.NotConfirmEmail)
                         }
                     }
                 }
             } catch (e: UnknownHostException) {
-                setResetPasswordEvents(ResetPasswordEvents.Error(response.code(), response.errorBody().toString()))
+                _networkDisconnect.emit(true)
             } catch (e: SocketTimeoutException) {
-                setResetPasswordEvents(ResetPasswordEvents.Error(response.code(), response.errorBody().toString()))
+                _networkDisconnect.emit(true)
             }
         }
     }
 
     fun resetEmailVerification(success: () -> Unit) {
         viewModelScope.launch {
-            val response = repository.resetEmailVerification(ResetEmailVerificationRequest(email = email.value))
             try {
-                if (response.isSuccessful) {
-                    success()
-                } else {
-                    when (response.code()) {
-                        401 -> {
-                            setResetPasswordEvents(ResetPasswordEvents.NotConfirmEmail)
-                        }
+                repository.resetEmailVerification(ResetEmailVerificationRequest(email = email.value))
+                    .onSuccess {
+                        success()
+                    }.onFailure {
+                        setResetPasswordEvents(ResetPasswordEvents.NotConfirmEmail)
                     }
-                }
             } catch (e: UnknownHostException) {
-                setResetPasswordEvents(ResetPasswordEvents.Error(response.code(), response.errorBody().toString()))
+                _networkDisconnect.emit(true)
             } catch (e: SocketTimeoutException) {
-                setResetPasswordEvents(ResetPasswordEvents.Error(response.code(), response.errorBody().toString()))
+                _networkDisconnect.emit(true)
             }
         }
     }
