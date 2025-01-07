@@ -15,35 +15,19 @@ import javax.inject.Inject
 
 class LoginRepository @Inject constructor(private val apiHelper: ApiHelper) : BaseRepository(apiHelper) {
 
-    suspend fun login(loginInfo: LoginRequest) : Response<LoginResponse> {
-        return apiHelper.login(loginInfo)
-    }
+    suspend fun login(loginInfo: LoginRequest) = apiHelper.login(loginInfo)
 
-    suspend fun sendEmailToSignUp(email: String) : Result<CheckResetEmailResponse> {
-        return apiHelper.sendEmailToSignUp(EmailRequest(email))
-    }
+    suspend fun sendEmailToSignUp(email: String) = apiHelper.sendEmailToSignUp(EmailRequest(email))
 
-    suspend fun checkResetEmail(email: String) : Result<CheckResetEmailResponse> {
-        return apiHelper.checkResetEmail(EmailRequest(email))
-    }
+    suspend fun checkResetEmail(email: String) = apiHelper.checkResetEmail(EmailRequest(email))
 
-    suspend fun confirmEmailToSignUp(email: String) : Response<MiraotoResponse> {
-        return apiHelper.confirmEmailToSignUp(EmailRequest(email))
-    }
+    suspend fun confirmEmailToSignUp(email: String) = apiHelper.confirmEmailToSignUp(EmailRequest(email))
 
-    suspend fun confirmResetEmail(email: String) : Response<MiraotoResponse> {
-        return apiHelper.confirmResetEmail(EmailRequest(email))
-    }
+    suspend fun confirmResetEmail(email: String) = apiHelper.confirmResetEmail(EmailRequest(email))
 
-    suspend fun signUp(userInfo: SignUpRequest) : Response<SignUpResponse> {
-        return apiHelper.signUp(userInfo)
-    }
+    suspend fun signUp(userInfo: SignUpRequest) = apiHelper.signUp(userInfo)
 
-    suspend fun setNewPassword(setNewPassword: SetNewPasswordRequest) : Response<MiraotoResponse> {
-        return apiHelper.setNewPassword(setNewPassword)
-    }
+    suspend fun setNewPassword(setNewPassword: SetNewPasswordRequest) = apiHelper.setNewPassword(setNewPassword)
 
-    suspend fun resetEmailVerification(resetEmailVerificationRequest: ResetEmailVerificationRequest) : Response<MiraotoResponse> {
-        return apiHelper.resetEmailVerification(resetEmailVerificationRequest)
-    }
+    suspend fun resetEmailVerification(resetEmailVerificationRequest: ResetEmailVerificationRequest) = apiHelper.resetEmailVerification(resetEmailVerificationRequest)
 }

@@ -1,5 +1,6 @@
 package com.illuminarean.miraoto.retrofit
 
+import com.illuminarean.miraoto.model.ChangePasswordRequest
 import com.illuminarean.miraoto.model.CheckResetEmailResponse
 import com.illuminarean.miraoto.model.EmailRequest
 import com.illuminarean.miraoto.model.LoginRequest
@@ -7,16 +8,18 @@ import com.illuminarean.miraoto.model.LoginResponse
 import com.illuminarean.miraoto.model.MiraotoResponse
 import com.illuminarean.miraoto.model.ProjectDetailResponse
 import com.illuminarean.miraoto.model.ProjectListResponse
+import com.illuminarean.miraoto.model.RecentProjectListResponse
 import com.illuminarean.miraoto.model.RefreshTokenRequest
 import com.illuminarean.miraoto.model.ResetEmailVerificationRequest
 import com.illuminarean.miraoto.model.SetNewPasswordRequest
 import com.illuminarean.miraoto.model.SignUpRequest
 import com.illuminarean.miraoto.model.SignUpResponse
-import com.illuminarean.miraoto.model.User
 import com.illuminarean.miraoto.model.UpdateUserDataRequest
+import com.illuminarean.miraoto.model.User
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Path
@@ -89,6 +92,12 @@ interface ApiService {
      */
     @PUT("/api/v1/users/me")
     suspend fun updateUserData(@Body userData: UpdateUserDataRequest): Response<MiraotoResponse>
+
+    /**
+     * 비밀번호 변경
+     */
+    @PATCH("/api/v1/users/me/password")
+    suspend fun changePassword(@Body passwordRequest: ChangePasswordRequest): Result<Unit>
     
     /**
      * 프로젝트 리스트 조회
@@ -102,4 +111,9 @@ interface ApiService {
     @GET("/api/v1/projects/{id}")
     suspend fun getProjectDetail(@Path("id") id : Int): Response<ProjectDetailResponse>
 
+    /**
+     * 최근 프로젝트 리스트 조회
+     */
+    @GET("/api/v1/projects/recently-viewed")
+    suspend fun getRecentProjectList() : Response<RecentProjectListResponse>
 }

@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Patterns
 import android.view.Gravity
 import android.view.View
+import android.view.ViewTreeObserver.OnGlobalLayoutListener
 import android.view.Window
 import android.widget.FrameLayout
 import android.widget.TextView
@@ -161,6 +162,26 @@ object Utils {
         var endDate = dateToDateFormat(isoDatetoDate(endOriginDate) ?: Date(), "yyyy-MM-dd HH-mm-ss")  ?: return 0
         return if(isWithHour) { (endDate.time - Calendar.getInstance().time.time) / (1000 * 60 * 60)}
         else { (endDate.time - Calendar.getInstance().time.time) / (1000 * 60 * 60 * 24)}
+        
+    fun TextView.setMultiMaxListText(originText : String, maxLine : Int) {
+        var globalLayoutListener : OnGlobalLayoutListener?= null
+
+        globalLayoutListener = OnGlobalLayoutListener {
+
+            if (viewTreeObserver.isAlive) {
+                text = if (maxLine < lineCount) {
+                        val endPixedText = "···"
+                        val lineEndIndex = layout.getLineEnd(maxLine - 1)
+                        text.subSequence(0, lineEndIndex - (endPixedText.length)).toString() + endPixedText
+                }else {
+                    originText
+                }
+            }
+            viewTreeObserver.removeOnGlobalLayoutListener(globalLayoutListener)
+
+        }
+        viewTreeObserver.addOnGlobalLayoutListener (globalLayoutListener)
+
     }
 
     fun TextView.lastDateWithText(endOriginDate: String, isWithHour : Boolean = false) {
@@ -175,4 +196,5 @@ object Utils {
                 String.format(context.getString(R.string.last_date_text_format), calcuratorDate(endOriginDate))
             }
     }
+
 }
