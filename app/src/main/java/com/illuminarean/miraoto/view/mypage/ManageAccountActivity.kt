@@ -14,9 +14,9 @@ import com.illuminarean.miraoto.adapter.MyPageMenuAdapter
 import com.illuminarean.miraoto.databinding.ActivityManageAccountBinding
 import com.illuminarean.miraoto.utils.Utils.dpToPx
 import com.illuminarean.miraoto.utils.Utils.setStatusBar
+import com.illuminarean.miraoto.utils.Utils.showSnackBar
 import com.illuminarean.miraoto.view.decoration.RecyclerDecorationDivide
 import com.illuminarean.miraoto.view.main.MainActivity
-import com.illuminarean.miraoto.utils.Utils.showSnackBar
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -31,7 +31,13 @@ class ManageAccountActivity : AppCompatActivity() {
 
     private val successChangePasswordLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == RESULT_OK) {
-            showSnackBar(binding.root, window, R.string.successs_edit_password)
+            showSnackBar(binding.root, window, R.string.success_edit_password)
+        }
+    }
+
+    private val successManageDeliveryAddressLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == RESULT_OK) {
+            showSnackBar(binding.root, window, R.string.success_manage_delivery_address)
         }
     }
 
@@ -73,7 +79,8 @@ class ManageAccountActivity : AppCompatActivity() {
 
                 getString(R.string.manage_delivery_address) -> {
                     menuUnitArray.add(Pair(it) {
-                        startActivity(Intent(this, ManageDeliveryAddressActivity::class.java))
+                        val intent = Intent(this, ManageDeliveryAddressActivity::class.java)
+                        successManageDeliveryAddressLauncher.launch(intent)
                     })
                 }
             }
