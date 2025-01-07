@@ -34,7 +34,8 @@ object Utils {
 
     fun String?.checkPassword(): Boolean {
         // 비밀번호 정규식 - 영문, 숫자, 특수 문자 각 1개 이상 포함 / 8~20자 사이
-        val passwordPattern = Pattern.compile("^(?=.*[a-zA-Z])(?=.*[!@#\$%^*+=-])(?=.*[0-9]).{8,20}\$")
+        val passwordPattern =
+            Pattern.compile("^(?=.*[a-zA-Z])(?=.*[!@#\$%^*+=-])(?=.*[0-9]).{8,20}\$")
         return this?.let { passwordPattern.matcher(it).matches() } ?: false
     }
 
@@ -70,11 +71,12 @@ object Utils {
 
     fun calculateAge(dateOfBirth: Long): Int {
         val currentDate = currentDate("yyyyMMdd").toLong()
-        val calculatedDate = if (currentDate <= dateOfBirth) "000000" else (currentDate - dateOfBirth).toString()
+        val calculatedDate =
+            if (currentDate <= dateOfBirth) "000000" else (currentDate - dateOfBirth).toString()
         return calculatedDate.take(if (calculatedDate.length == 6) 2 else 1).toInt()
     }
 
-    fun AppCompatActivity.setStatusBar(rootView : View) {
+    fun AppCompatActivity.setStatusBar(rootView: View) {
         WindowCompat.setDecorFitsSystemWindows(window, false)
 
         var statusBarHeight = 0
@@ -83,28 +85,34 @@ object Utils {
         val statusBarId = resources.getIdentifier("status_bar_height", "dimen", "android")
         val navigationBarId = resources.getIdentifier("navigation_bar_height", "dimen", "android")
         if (statusBarId > 0) statusBarHeight = resources.getDimensionPixelSize(statusBarId)
-        if(navigationBarId > 0) navigationBarHeight = resources.getDimensionPixelSize(navigationBarId)
+        if (navigationBarId > 0) navigationBarHeight =
+            resources.getDimensionPixelSize(navigationBarId)
 
 
-        rootView.setPadding(rootView.paddingLeft, rootView.paddingTop + statusBarHeight, rootView.paddingRight, rootView.paddingBottom + navigationBarHeight)
+        rootView.setPadding(
+            rootView.paddingLeft,
+            rootView.paddingTop + statusBarHeight,
+            rootView.paddingRight,
+            rootView.paddingBottom + navigationBarHeight
+        )
     }
 
-    fun TextView.decimalText(amount : Long) {
+    fun TextView.decimalText(amount: Long) {
         val decimalFormat = DecimalFormat("#,###円")
         text = decimalFormat.format(amount)
     }
 
-    fun TextView.raisedAmountText(amount : Long, targetAmount : Long) {
+    fun TextView.raisedAmountText(amount: Long, targetAmount: Long) {
         val decimalFormat = DecimalFormat("#,###円")
-        val percent = if(amount >0) (targetAmount/amount*100).toInt() else 0
+        val percent = if (amount > 0) (targetAmount / amount * 100).toInt() else 0
         text = "${decimalFormat.format(amount)}(${percent}%)"
     }
 
-    fun TextView.dateText(originDate : String) {
+    fun TextView.dateText(originDate: String) {
         text = isoDatetoDate(originDate).toString() ?: "-"
     }
 
-    fun isoDatetoDate(originDate : String): Date? {
+    fun isoDatetoDate(originDate: String): Date? {
         val SERVER_DATE_FORMAT = "yyyy-MM-dd'T'HH:mm:ss'Z'"
         val sdf = SimpleDateFormat(SERVER_DATE_FORMAT, Locale.getDefault())
         return sdf.parse(originDate)
@@ -123,7 +131,7 @@ object Utils {
 
     fun TextView.projectEndDateWithText(originDate: String) {
 
-        text = dateToDateFormatString(isoDatetoDate(originDate)!!,"yyyy年MM月dd日")
+        text = dateToDateFormatString(isoDatetoDate(originDate)!!, "yyyy年MM月dd日")
     }
 
     fun TextView.projectLastDateHourWithText(originDate: String) {
@@ -141,7 +149,12 @@ object Utils {
 
     fun showSnackBar(view: View, window: Window, message: Int) {
         val snackBar = Snackbar.make(window.decorView, message, Snackbar.LENGTH_LONG)
-        val snackBarBinding = DataBindingUtil.inflate<CustomToastBinding>(window.layoutInflater, R.layout.custom_toast, null, false)
+        val snackBarBinding = DataBindingUtil.inflate<CustomToastBinding>(
+            window.layoutInflater,
+            R.layout.custom_toast,
+            null,
+            false
+        )
         val snackBarLayout = snackBar.view as Snackbar.SnackbarLayout
 
         with(snackBarLayout) {
@@ -149,52 +162,67 @@ object Utils {
 
             layoutParams.gravity = Gravity.BOTTOM
             removeAllViews()
-            setPadding(0,0,0, dpToPx(view.context, 40))
+            setPadding(0, 0, 0, dpToPx(view.context, 40))
             setBackgroundColor(ContextCompat.getColor(context, android.R.color.transparent))
-            addView(snackBarBinding.root,0)
+            addView(snackBarBinding.root, 0)
         }
         snackBarBinding.toastMessage.setText(message)
         snackBar.animationMode = Snackbar.ANIMATION_MODE_FADE
         snackBar.show()
     }
 
-    fun calcuratorDate(endOriginDate : String, isWithHour : Boolean = false) : Long {
-        var endDate = dateToDateFormat(isoDatetoDate(endOriginDate) ?: Date(), "yyyy-MM-dd HH-mm-ss")  ?: return 0
-        return if(isWithHour) { (endDate.time - Calendar.getInstance().time.time) / (1000 * 60 * 60)}
-        else { (endDate.time - Calendar.getInstance().time.time) / (1000 * 60 * 60 * 24)}
-        
-    fun TextView.setMultiMaxListText(originText : String, maxLine : Int) {
-        var globalLayoutListener : OnGlobalLayoutListener?= null
+    fun calcuratorDate(endOriginDate: String, isWithHour: Boolean = false): Long {
+        var endDate =
+            dateToDateFormat(isoDatetoDate(endOriginDate) ?: Date(), "yyyy-MM-dd HH-mm-ss")
+                ?: return 0
+        return if (isWithHour) {
+            (endDate.time - Calendar.getInstance().time.time) / (1000 * 60 * 60)
+        } else {
+            (endDate.time - Calendar.getInstance().time.time) / (1000 * 60 * 60 * 24)
+        }
+    }
+
+    fun TextView.setMultiMaxListText(originText: String, maxLine: Int) {
+        var globalLayoutListener: OnGlobalLayoutListener? = null
 
         globalLayoutListener = OnGlobalLayoutListener {
 
             if (viewTreeObserver.isAlive) {
                 text = if (maxLine < lineCount) {
-                        val endPixedText = "···"
-                        val lineEndIndex = layout.getLineEnd(maxLine - 1)
-                        text.subSequence(0, lineEndIndex - (endPixedText.length)).toString() + endPixedText
-                }else {
+                    val endPixedText = "···"
+                    val lineEndIndex = layout.getLineEnd(maxLine - 1)
+                    text.subSequence(0, lineEndIndex - (endPixedText.length))
+                        .toString() + endPixedText
+                } else {
                     originText
                 }
             }
             viewTreeObserver.removeOnGlobalLayoutListener(globalLayoutListener)
 
         }
-        viewTreeObserver.addOnGlobalLayoutListener (globalLayoutListener)
+        viewTreeObserver.addOnGlobalLayoutListener(globalLayoutListener)
 
     }
 
-    fun TextView.lastDateWithText(endOriginDate: String, isWithHour : Boolean = false) {
+    fun TextView.lastDateWithText(endOriginDate: String, isWithHour: Boolean = false) {
 
-        text = if(isWithHour) {
-                val lastDayHour = calcuratorDate(endOriginDate, true)
-                val lastDay = lastDayHour / 24
-                val lastHour = lastDayHour % 24
+        text = if (isWithHour) {
+            val lastDayHour = calcuratorDate(endOriginDate, true)
+            val lastDay = lastDayHour / 24
+            val lastHour = lastDayHour % 24
 
-                String.format(context.getString(R.string.last_date_hour_text_format), lastDay, lastHour)
-            } else {
-                String.format(context.getString(R.string.last_date_text_format), calcuratorDate(endOriginDate))
-            }
+            String.format(
+                context.getString(R.string.last_date_hour_text_format),
+                lastDay,
+                lastHour
+            )
+        } else {
+            String.format(
+                context.getString(R.string.last_date_text_format),
+                calcuratorDate(endOriginDate)
+            )
+        }
+
     }
 
 }
