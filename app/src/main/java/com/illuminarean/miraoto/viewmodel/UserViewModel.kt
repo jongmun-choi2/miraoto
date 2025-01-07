@@ -4,8 +4,9 @@ import android.app.Application
 import androidx.lifecycle.viewModelScope
 import com.illuminarean.miraoto.MiraotoEncryptedSharedPreferencesHelper
 import com.illuminarean.miraoto.customCompose.TextFieldState
-import com.illuminarean.miraoto.model.RecentProjectListResponse
 import com.illuminarean.miraoto.model.ChangePasswordRequest
+import com.illuminarean.miraoto.model.DeliveryTextFieldState
+import com.illuminarean.miraoto.model.RecentProjectListResponse
 import com.illuminarean.miraoto.model.UpdateUserDataRequest
 import com.illuminarean.miraoto.model.User
 import com.illuminarean.miraoto.repository.UserRepository
@@ -38,6 +39,11 @@ class UserViewModel @Inject constructor(
     private val _passwordTextFieldState = MutableStateFlow<Triple<TextFieldState, TextFieldState, TextFieldState>>(value = Triple(TextFieldState.ACTIVE, TextFieldState.ACTIVE, TextFieldState.ACTIVE))
     val passwordTextFieldState: StateFlow<Triple<TextFieldState, TextFieldState, TextFieldState>>
         get() = _passwordTextFieldState
+
+    // 주소 변경 - TextField 상태에 대한 변수
+    private val _deliveryAddressTextFieldState = MutableStateFlow<DeliveryTextFieldState>(DeliveryTextFieldState())
+    val deliveryAddressTextFieldState: StateFlow<DeliveryTextFieldState>
+        get() = _deliveryAddressTextFieldState
 
     private val _passwordData = MutableStateFlow<ChangePasswordRequest>(ChangePasswordRequest("", "", ""))
     val passwordData: StateFlow<ChangePasswordRequest>
@@ -109,6 +115,27 @@ class UserViewModel @Inject constructor(
                 }
             ))
         }
+    }
+
+    fun setDeliveryAddressTextFieldState() {
+        val deliveryAddress = userData.value.delivery
+        _deliveryAddressTextFieldState.value = DeliveryTextFieldState(
+            receiverName = if (deliveryAddress.receiverName.isNullOrEmpty()) TextFieldState.ACTIVE else TextFieldState.CONFIRM,
+            receiverPhone = when {
+                deliveryAddress.receiverPhone.isNullOrEmpty() -> TextFieldState.ACTIVE
+                deliveryAddress.receiverPhone.checkPhoneNumber() -> TextFieldState.CONFIRM
+                else -> TextFieldState.ERROR
+            },
+            postalCode = when {
+                deliveryAddress.postalCode.isNullOrEmpty() -> TextFieldState.ACTIVE
+                deliveryAddress.postalCode.length == 7 -> TextFieldState.CONFIRM
+                else -> TextFieldState.ERROR
+            },
+            province = if (deliveryAddress.province.isNullOrEmpty()) TextFieldState.ACTIVE else TextFieldState.CONFIRM,
+            city = if (deliveryAddress.city.isNullOrEmpty()) TextFieldState.ACTIVE else TextFieldState.CONFIRM,
+            address1 = if (deliveryAddress.address1.isNullOrEmpty()) TextFieldState.ACTIVE else TextFieldState.CONFIRM,
+            address2 = if (deliveryAddress.address2.isNullOrEmpty()) TextFieldState.ACTIVE else TextFieldState.CONFIRM
+        )
     }
 
     fun editUserData() {

@@ -106,9 +106,21 @@
     <string name="new_password">新しいパスワード</string>
     <string name="can_not_same_password">現在のパスワードと同じパスワードは使用できません。</string>
     <string name="wrong_password">現在のパスワードをを再度確認してください。</string>
-    <string name="successs_edit_password">パスワードが変更されました。</string>
+    <string name="success_edit_password">パスワードが変更されました。</string>
     
-    
+    <string name="recipient_name">受取人名</string>
+    <string name="recipient_name_content">受取人名を入力してください。</string>
+    <string name="recipient_phone">受取人の電話番号</string>
+    <string name="recipient_phone_content">受取人の電話番号を入力してください。</string>
+    <string name="address">住所</string>
+    <string name="post_code_7">郵便番号７桁を入力してください。</string>
+    <string name="province">都道府県</string>
+    <string name="city">市区町村</string>
+    <string name="municipality_or_lower">市町村以下(丁目、番地、号)</string>
+    <string name="address_detail">ビル名、マンション名、部屋番号等</string>
+    <string name="wrong_post_code">郵便番号を再度確認してください。</string>
+    <string name="success_manage_delivery_address"> 配送先が保存されました。</string>
+
     <!-- Project List -->
     <string name="project_list_title">プロジェクトリスト</string>
     <string name="project_total_count_desc">%d個のプロジェクト</string>
