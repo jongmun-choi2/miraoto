@@ -20,6 +20,7 @@ class ResultCall<T>(private val call: Call<T>, private val retrofit: Retrofit) :
                 if (response.isSuccessful) {
                     callback.onResponse(
                         this@ResultCall,
+                        // 성공 시 response.body가 null일 경우, type을 Unit으로 적용해야함.
                         Response.success(response.code(), if (response.body() != null) Result.success(response.body()!!) else Result.success(Unit as T))
                     )
                 } else {
