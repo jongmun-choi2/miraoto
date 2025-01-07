@@ -71,7 +71,7 @@ fun ManageDeliveryAddressScreen(
                         value = userInfo.delivery.receiverName ?: "",
                         headerTitle = R.string.recipient_name,
                         placeHolder = R.string.recipient_name_content,
-                        state = textFieldState.receiverName,
+                        state = if (textFieldState.receiverName == TextFieldState.CONFIRM) TextFieldState.ACTIVE else textFieldState.receiverName,
                         maxLength = 30,
                         onChangeText = { newValue ->
                             val newName = newValue.removeSpace()
@@ -83,7 +83,7 @@ fun ManageDeliveryAddressScreen(
                         value = userInfo.delivery.receiverPhone ?: "",
                         headerTitle = R.string.recipient_phone,
                         placeHolder = R.string.recipient_phone_content,
-                        state = textFieldState.receiverPhone,
+                        state = if (textFieldState.receiverPhone == TextFieldState.CONFIRM) TextFieldState.ACTIVE else textFieldState.receiverPhone,
                         errorMessage = R.string.incorrect_phone_number,
                         maxLength = 11,
                         keyboardType = KeyboardType.Phone,
@@ -97,7 +97,7 @@ fun ManageDeliveryAddressScreen(
                         headerTitle = R.string.address,
                         placeHolder = R.string.post_code_7,
                         errorMessage = R.string.wrong_post_code,
-                        state = textFieldState.postalCode,
+                        state = if (textFieldState.postalCode == TextFieldState.CONFIRM) TextFieldState.ACTIVE else textFieldState.postalCode,
                         maxLength = 7,
                         keyboardType = KeyboardType.Number,
                         onChangeText = { newValue ->
@@ -110,7 +110,7 @@ fun ManageDeliveryAddressScreen(
                             CustomOutlinedTextField(
                                 value = userInfo.delivery.province ?: "",
                                 placeHolder = R.string.province,
-                                state = textFieldState.province,
+                                state = if (textFieldState.province == TextFieldState.CONFIRM) TextFieldState.ACTIVE else textFieldState.province,
                                 maxLength = 30,
                                 onChangeText = { newValue ->
                                     setUserData(userInfo.delivery.copy(province = newValue))
@@ -122,7 +122,7 @@ fun ManageDeliveryAddressScreen(
                             CustomOutlinedTextField(
                                 value = userInfo.delivery.city ?: "",
                                 placeHolder = R.string.city,
-                                state = textFieldState.city,
+                                state = if (textFieldState.city == TextFieldState.CONFIRM) TextFieldState.ACTIVE else textFieldState.city,
                                 maxLength = 30,
                                 onChangeText = { newValue ->
                                     setUserData(userInfo.delivery.copy(city = newValue))
@@ -134,7 +134,7 @@ fun ManageDeliveryAddressScreen(
                     CustomOutlinedTextField(
                         value = userInfo.delivery.address1 ?: "",
                         placeHolder = R.string.municipality_or_lower,
-                        state = textFieldState.address1,
+                        state = if (textFieldState.address1 == TextFieldState.CONFIRM) TextFieldState.ACTIVE else textFieldState.address1,
                         maxLength = 30,
                         onChangeText = { newValue ->
                             setUserData(userInfo.delivery.copy(address1 = newValue))
@@ -144,7 +144,7 @@ fun ManageDeliveryAddressScreen(
                     CustomOutlinedTextField(
                         value = userInfo.delivery.address2 ?: "",
                         placeHolder = R.string.address_detail,
-                        state = textFieldState.address2,
+                        state = if (textFieldState.address2 == TextFieldState.CONFIRM) TextFieldState.ACTIVE else textFieldState.address2,
                         maxLength = 30,
                         onChangeText = { newValue ->
                             setUserData(userInfo.delivery.copy(address2 = newValue))
