@@ -1,5 +1,7 @@
 package com.illuminarean.miraoto.retrofit
 
+import com.illuminarean.miraoto.model.ChangePasswordRequest
+import com.illuminarean.miraoto.model.CheckResetEmailResponse
 import com.illuminarean.miraoto.model.EmailRequest
 import com.illuminarean.miraoto.model.LoginRequest
 import com.illuminarean.miraoto.model.RefreshTokenRequest
@@ -38,4 +40,5 @@ class ApiHelperImpl @Inject constructor(private val apiService: ApiService) : Ap
 
     override suspend fun getRecentProjectList() = apiService.getRecentProjectList()
 
+    override suspend fun changePassword(changePasswordRequest: ChangePasswordRequest) = apiService.changePassword(changePasswordRequest)
 }

@@ -10,6 +10,7 @@ import com.illuminarean.miraoto.databinding.ItemProjectListBinding
 import com.illuminarean.miraoto.entries.ProjectState
 import com.illuminarean.miraoto.model.ProjectListResponse
 import com.illuminarean.miraoto.utils.Utils.decimalText
+import com.illuminarean.miraoto.utils.Utils.lastDateWithText
 
 class ProjectListAdapter(private val onItemClickListener : OnItemClickListener) : ListAdapter<ProjectListResponse.ProjectItem, ProjectListAdapter.ViewHolder>(Companion) {
 
@@ -52,6 +53,8 @@ class ProjectListAdapter(private val onItemClickListener : OnItemClickListener) 
         }
 
         holder.binding.tvRaisedAmount.decimalText(item.raised_amount)
+
+        holder.binding.tvDate.lastDateWithText(item.endDateTime)
 
         holder.binding.root.setOnClickListener {
             onItemClickListener.onItemClick(item.id)
