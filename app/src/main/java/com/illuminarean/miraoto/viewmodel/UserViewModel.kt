@@ -35,8 +35,8 @@ class UserViewModel @Inject constructor(
     val userEvents: SharedFlow<UserEvents>
         get() = _userEvents
 
-    private val _recentProjectList = MutableStateFlow<RecentProjectListResponse>(value = RecentProjectListResponse())
-    val recentProjectList: StateFlow<RecentProjectListResponse>
+    private val _recentProjectList = MutableStateFlow<List<RecentProjectListResponse.RecentProjectListItem>>(value = listOf())
+    val recentProjectList: StateFlow<List<RecentProjectListResponse.RecentProjectListItem>>
         get() = _recentProjectList
 
     fun getUserData() {
@@ -92,7 +92,7 @@ class UserViewModel @Inject constructor(
         try {
             repository.getRecentProjectList().let { response ->
                 if(response.isSuccessful) {
-                    _recentProjectList.value = response.body()!!
+                    _recentProjectList.emit(response.body()!!.items)
                 } else {
                     when (response.code()) {
                         401 -> {

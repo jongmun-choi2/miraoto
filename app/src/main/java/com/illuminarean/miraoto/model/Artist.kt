@@ -10,7 +10,7 @@ data class Artist(
     @field:Json(name="description")
     var description : String = "",
     @field:Json(name="profile_image_url")
-    var profileImageUrl : String = "",
+    var profileImageUrl : String? = "",
     @field:Json(name="message")
     var message : String = "",
     @field:Json(name="sub_name")

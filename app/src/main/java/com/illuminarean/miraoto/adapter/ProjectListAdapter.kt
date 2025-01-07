@@ -11,7 +11,7 @@ import com.illuminarean.miraoto.entries.ProjectState
 import com.illuminarean.miraoto.model.ProjectListResponse
 import com.illuminarean.miraoto.utils.Utils.decimalText
 
-class ProjectListAdapter(val onItemClickListener : OnItemClickListener) : ListAdapter<ProjectListResponse.ProjectItem, ProjectListAdapter.ViewHolder>(Companion) {
+class ProjectListAdapter(private val onItemClickListener : OnItemClickListener) : ListAdapter<ProjectListResponse.ProjectItem, ProjectListAdapter.ViewHolder>(Companion) {
 
     companion object : DiffUtil.ItemCallback<ProjectListResponse.ProjectItem>() {
         override fun areItemsTheSame(oldItem: ProjectListResponse.ProjectItem, newItem: ProjectListResponse.ProjectItem): Boolean {

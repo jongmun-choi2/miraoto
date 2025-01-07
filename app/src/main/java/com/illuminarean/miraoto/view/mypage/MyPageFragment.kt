@@ -3,6 +3,7 @@ package com.illuminarean.miraoto.view.mypage
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.result.ActivityResultLauncher
@@ -11,11 +12,12 @@ import androidx.fragment.app.Fragment
 import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.adapter.MyPageMenuAdapter
 import com.illuminarean.miraoto.databinding.MypageFragmentBinding
-import com.illuminarean.miraoto.view.decoration.RecyclerDecorationDivideHeight
+import com.illuminarean.miraoto.view.decoration.RecyclerDecorationDivide
 import com.illuminarean.miraoto.viewmodel.UserViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.RecyclerView
 import com.illuminarean.miraoto.adapter.OnItemClickListener
 import com.illuminarean.miraoto.adapter.RecentProjectListAdapter
 import com.illuminarean.miraoto.utils.Utils
@@ -38,19 +40,29 @@ class MyPageFragment : Fragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         binding.header.isClose = false
         binding.header.isBtnHidden = true
         binding.header.title = getString(R.string.my_page_title)
+
+        binding.lifecycleOwner = this
+
+        adapter = RecentProjectListAdapter(object : OnItemClickListener{
+            override fun onItemClick(id: Int) {
+                val intent = Intent(context, ProjectDetailActivity::class.java)
+                intent.putExtra("projectId", id)
+                startActivity(intent)
+            }
+        })
+
+        setMenuList()
+        setRecentProjectList()
 
         setClickListener()
         setFlow()
 
         viewModel.getUserData()
         viewModel.getRecentProjectList()
-
-        setMenuList()
-        setRecentProjectList()
 
         loginLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { _ ->
             viewModel.loadUserData()
@@ -69,13 +81,16 @@ class MyPageFragment : Fragment() {
 
             launch {
                 viewModel.recentProjectList.collect { recentList ->
-                    if(recentList.items.isEmpty()) {
+                    if(recentList.isEmpty()) {
                         binding.layoutRecentProject.btnProjectList.visibility = View.VISIBLE
                         binding.layoutRecentProject.listRecentProject.visibility = View.GONE
                     }else {
-
                         binding.layoutRecentProject.btnProjectList.visibility = View.GONE
                         binding.layoutRecentProject.listRecentProject.visibility = View.VISIBLE
+
+                        binding.layoutRecentProject.listRecentProject.adapter?.let {
+                            adapter.submitList(recentList)
+                        }
                     }
                 }
             }
@@ -108,24 +123,32 @@ class MyPageFragment : Fragment() {
         }
 
         val adapter =  MyPageMenuAdapter()
-        adapter.submitList(menuUnitArray)
-
         binding.rvMenuList.adapter = adapter
-        binding.rvMenuList.addItemDecoration(RecyclerDecorationDivideHeight(24))
+        binding.rvMenuList.addItemDecoration(RecyclerDecorationDivide(24))
+        adapter.submitList(menuUnitArray)
     }
 
     private fun setRecentProjectList() {
-        adapter = RecentProjectListAdapter(object : OnItemClickListener{
-            override fun onItemClick(id: Int) {
-                val intent = Intent(context, ProjectDetailActivity::class.java)
-                intent.putExtra("projectId", id)
-                startActivity(intent)
+        binding.layoutRecentProject.listRecentProject.adapter = adapter
+        binding.layoutRecentProject.listRecentProject.addItemDecoration(RecyclerDecorationDivide(
+            Utils.dpToPx(requireActivity(), 8), true))
+
+        binding.layoutRecentProject.listRecentProject.addOnItemTouchListener(object : RecyclerView.OnItemTouchListener {
+
+            override fun onTouchEvent(view: RecyclerView, event: MotionEvent) {}
+
+            override fun onInterceptTouchEvent(view: RecyclerView, event: MotionEvent): Boolean {
+                when (event.action) {
+                    MotionEvent.ACTION_DOWN -> {
+                        binding.layoutRecentProject.listRecentProject.parent?.requestDisallowInterceptTouchEvent(true)
+                    }
+                }
+                return false
             }
+
+            override fun onRequestDisallowInterceptTouchEvent(disallowIntercept: Boolean) {}
         })
 
-        binding.layoutRecentProject.listRecentProject.adapter = adapter
-        binding.layoutRecentProject.listRecentProject.addItemDecoration(RecyclerDecorationDivideHeight(
-            Utils.dpToPx(requireActivity(), 8)))
     }
 
     private fun setClickListener() {

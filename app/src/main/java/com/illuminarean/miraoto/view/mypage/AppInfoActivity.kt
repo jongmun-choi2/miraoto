@@ -1,6 +1,5 @@
 package com.illuminarean.miraoto.view.mypage
 
-import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.databinding.DataBindingUtil
@@ -8,9 +7,8 @@ import com.illuminarean.miraoto.BuildConfig
 import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.adapter.MyPageMenuAdapter
 import com.illuminarean.miraoto.databinding.LayoutAppInfoBinding
-import com.illuminarean.miraoto.model.User
 import com.illuminarean.miraoto.utils.Utils.setStatusBar
-import com.illuminarean.miraoto.view.decoration.RecyclerDecorationDivideHeight
+import com.illuminarean.miraoto.view.decoration.RecyclerDecorationDivide
 
 class AppInfoActivity : AppCompatActivity() {
 
@@ -57,7 +55,7 @@ class AppInfoActivity : AppCompatActivity() {
         adapter.submitList(menuUnitArray)
 
         binding.rvAppInfoMenu.adapter = adapter
-        binding.rvAppInfoMenu.addItemDecoration(RecyclerDecorationDivideHeight(24))
+        binding.rvAppInfoMenu.addItemDecoration(RecyclerDecorationDivide(24))
     }
 
 }
