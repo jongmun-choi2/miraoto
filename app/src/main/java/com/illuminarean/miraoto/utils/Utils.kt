@@ -107,10 +107,27 @@ object Utils {
     fun isoDatetoDate(originDate : String): Date? {
         val SERVER_DATE_FORMAT = "yyyy-MM-dd'T'HH:mm:ss'Z'"
         val sdf = SimpleDateFormat(SERVER_DATE_FORMAT, Locale.getDefault())
-        val isoDate = sdf.parse(originDate)
-        val formatter = SimpleDateFormat("yyyy-MM-dd hh:mm:ss", Locale.getDefault())
-        val changeDate = formatter.format(isoDate!!)
+        return sdf.parse(originDate)
+    }
+
+    fun dateToDateFormat(date: Date, dateFormat: String): Date? {
+        val formatter = SimpleDateFormat(dateFormat, Locale.getDefault())
+        val changeDate = formatter.format(date)
         return formatter.parse(changeDate)
+    }
+
+    fun dateToDateFormatString(date: Date, dateFormat: String): String {
+        val formatter = SimpleDateFormat(dateFormat, Locale.getDefault())
+        return formatter.format(date)
+    }
+
+    fun TextView.projectEndDateWithText(originDate: String) {
+
+        text = dateToDateFormatString(isoDatetoDate(originDate)!!,"yyyy年MM月dd日")
+    }
+
+    fun TextView.projectLastDateHourWithText(originDate: String) {
+
     }
 
     fun dpToPx(context: Context, dp: Float): Int {
@@ -141,6 +158,11 @@ object Utils {
         snackBar.show()
     }
 
+    fun calcuratorDate(endOriginDate : String, isWithHour : Boolean = false) : Long {
+        var endDate = dateToDateFormat(isoDatetoDate(endOriginDate) ?: Date(), "yyyy-MM-dd HH-mm-ss")  ?: return 0
+        return if(isWithHour) { (endDate.time - Calendar.getInstance().time.time) / (1000 * 60 * 60)}
+        else { (endDate.time - Calendar.getInstance().time.time) / (1000 * 60 * 60 * 24)}
+        
     fun TextView.setMultiMaxListText(originText : String, maxLine : Int) {
         var globalLayoutListener : OnGlobalLayoutListener?= null
 
@@ -162,13 +184,17 @@ object Utils {
 
     }
 
-    fun calcuratorDate(endOriginDate : String) : Long {
-        var endDate = isoDatetoDate(endOriginDate) ?: return 0
-        return (endDate.time - Calendar.getInstance().time.time) / (1000 * 60 * 60 * 24)
-    }
+    fun TextView.lastDateWithText(endOriginDate: String, isWithHour : Boolean = false) {
 
-    fun TextView.lastDateWithText(endOriginDate: String) {
-        text = String.format(context.getString(R.string.last_date_text_format), calcuratorDate(endOriginDate))
+        text = if(isWithHour) {
+                val lastDayHour = calcuratorDate(endOriginDate, true)
+                val lastDay = lastDayHour / 24
+                val lastHour = lastDayHour % 24
+
+                String.format(context.getString(R.string.last_date_hour_text_format), lastDay, lastHour)
+            } else {
+                String.format(context.getString(R.string.last_date_text_format), calcuratorDate(endOriginDate))
+            }
     }
 
 }

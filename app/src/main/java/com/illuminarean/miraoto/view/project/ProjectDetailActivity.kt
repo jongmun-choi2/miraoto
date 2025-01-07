@@ -18,6 +18,8 @@ import com.illuminarean.miraoto.entries.ProjectState
 import com.illuminarean.miraoto.utils.Utils
 import com.illuminarean.miraoto.utils.Utils.dateText
 import com.illuminarean.miraoto.utils.Utils.decimalText
+import com.illuminarean.miraoto.utils.Utils.lastDateWithText
+import com.illuminarean.miraoto.utils.Utils.projectEndDateWithText
 import com.illuminarean.miraoto.utils.Utils.raisedAmountText
 import com.illuminarean.miraoto.view.bottomsheet.BaseBottomSheet
 import com.illuminarean.miraoto.view.bottomsheet.ProjectBottomSheet
@@ -92,7 +94,7 @@ class ProjectDetailActivity : AppCompatActivity() {
                 binding.layoutProjectInfo.tvProjectStatus.setBackgroundResource(ProjectState.valueOf(detail.status).getBackgroundResource())
                 binding.layoutProjectInfo.tvProjectName.text = detail.name
                 binding.layoutProjectInfo.tvRaisedPerOne.decimalText(detail.unitPrice)
-                binding.layoutProjectInfo.tvLastDateTime.dateText(detail.endDateTime)
+                binding.layoutProjectInfo.tvLastDateTime.lastDateWithText(detail.endDateTime, true)
                 binding.layoutProjectInfo.tvCurrentRaised.raisedAmountText(detail.raised_amount, detail.target_amount)
                 binding.layoutProjectInfo.tvTotalAmountRaised.decimalText(detail.target_amount)
 

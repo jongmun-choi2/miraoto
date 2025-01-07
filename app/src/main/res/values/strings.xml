@@ -127,6 +127,7 @@
     <string name="pay_button_title">購入手続きへ進む</string>
     <string name="pay_bottom_sheet_title">参加券の数を選ぶ</string>
     <string name="last_date_text_format">残り%d日</string>
+    <string name="last_date_hour_text_format">あと%d日と%d時間</string>
 
     <!-- Project State -->
     <string name="project_ing">募集中</string>
