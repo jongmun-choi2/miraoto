@@ -19,7 +19,7 @@
     <string name="resend">再送信</string>
     <string name="setting_new_password">新しいパスワードの設定</string>
     <string name="setting_new_password_content">新しいパスワードを入力してください。</string>
-    <string name="password_guideline">半角英文字、数字、特殊文字の組み合わせ 8~20文字</string>
+    <string name="password_guideline">半角英小文字、数字、特殊文字の組み合わせ 8~20文字</string>
     <string name="reenter_password">パスワードを再入力してください。</string>
     <string name="reset_pw_completed_content">パスワードの再設定が完了しました。\n新しいパスワードでログインしてください。</string>
     <string name="not_match_password">パスワードが一致しません。</string>
@@ -90,6 +90,25 @@
     <string name="app_version_title">バージョン情報</string>
     <string name="app_update_desc">アップデート</string>
 
+    <string name="email_address">メールアドレス</string>
+    <string name="phone_number">電話番号</string>
+    <string name="phone_number_content">電話番号を入力してください。</string>
+    <string name="gender">性別</string>
+    <string name="female">女性</string>
+    <string name="male">男性</string>
+    <string name="save">保存</string>
+    <string name="not_enable_under_14_years_old">14歳未満の方はご利用いただけません。</string>
+    <string name="incorrect_phone_number">電話番号を再度確認してください。</string>
+    <string name="success_edit_user_data">会員情報が保存されました。</string>
+
+    <string name="current_password">現在のパスワード</string>
+    <string name="current_password_content">現在のパスワードを入力してください。</string>
+    <string name="new_password">新しいパスワード</string>
+    <string name="can_not_same_password">現在のパスワードと同じパスワードは使用できません。</string>
+    <string name="wrong_password">現在のパスワードをを再度確認してください。</string>
+    <string name="successs_edit_password">パスワードが変更されました。</string>
+    
+    
     <!-- Project List -->
     <string name="project_list_title">プロジェクトリスト</string>
     <string name="project_total_count_desc">%d個のプロジェクト</string>
@@ -119,16 +138,5 @@
     <string name="change_password">パスワード変更</string>
     <string name="manage_delivery_address">配送先管理</string>
     <string name="logout">ログアウト</string>
-
-    <string name="email_address">メールアドレス</string>
-    <string name="phone_number">電話番号</string>
-    <string name="phone_number_content">電話番号を入力してください。</string>
-    <string name="gender">性別</string>
-    <string name="female">女性</string>
-    <string name="male">男性</string>
-    <string name="save">保存</string>
-    <string name="not_enable_under_14_years_old">14歳未満の方はご利用いただけません。</string>
-    <string name="incorrect_phone_number">電話番号を再度確認してください。</string>
-    <string name="success_edit_user_data">会員情報が保存されました。</string>
     
 </resources>

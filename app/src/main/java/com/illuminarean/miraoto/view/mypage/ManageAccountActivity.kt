@@ -7,6 +7,7 @@ import android.os.Build
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
 import androidx.databinding.DataBindingUtil
 import com.illuminarean.miraoto.MiraotoEncryptedSharedPreferencesHelper
 import com.illuminarean.miraoto.R
@@ -14,6 +15,7 @@ import com.illuminarean.miraoto.adapter.MyPageMenuAdapter
 import com.illuminarean.miraoto.databinding.ActivityManageAccountBinding
 import com.illuminarean.miraoto.utils.Utils.dpToPx
 import com.illuminarean.miraoto.utils.Utils.setStatusBar
+import com.illuminarean.miraoto.utils.Utils.showSnackBar
 import com.illuminarean.miraoto.view.decoration.RecyclerDecorationDivideHeight
 import com.illuminarean.miraoto.view.main.MainActivity
 import com.illuminarean.miraoto.utils.Utils.showSnackBar
@@ -26,6 +28,12 @@ class ManageAccountActivity : AppCompatActivity() {
     private val successEditUserDataLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == RESULT_OK) {
             showSnackBar(binding.root, window, R.string.success_edit_user_data)
+        }
+    }
+
+    private val successChangePasswordLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == RESULT_OK) {
+            showSnackBar(binding.root, window, R.string.successs_edit_password)
         }
     }
 
@@ -60,7 +68,8 @@ class ManageAccountActivity : AppCompatActivity() {
 
                 getString(R.string.change_password) -> {
                     menuUnitArray.add(Pair(it) {
-                        startActivity(Intent(this, ChangePasswordActivity::class.java))
+                        val intent = Intent(this, ChangePasswordActivity::class.java)
+                        successChangePasswordLauncher.launch(intent)
                     })
                 }
 
