@@ -1,19 +1,22 @@
 package com.illuminarean.miraoto.viewmodel
 
 import android.app.Application
-import com.illuminarean.miraoto.MiraotoEncryptedSharedPreferencesHelper
-import com.illuminarean.miraoto.model.User
 import androidx.lifecycle.viewModelScope
+import com.illuminarean.miraoto.MiraotoEncryptedSharedPreferencesHelper
 import com.illuminarean.miraoto.customCompose.TextFieldState
+import com.illuminarean.miraoto.model.ChangePasswordRequest
 import com.illuminarean.miraoto.model.UpdateUserDataRequest
+import com.illuminarean.miraoto.model.User
 import com.illuminarean.miraoto.repository.UserRepository
+import com.illuminarean.miraoto.retrofit.NetworkException
 import com.illuminarean.miraoto.utils.Utils.calculateAge
+import com.illuminarean.miraoto.utils.Utils.checkPassword
 import com.illuminarean.miraoto.utils.Utils.checkPhoneNumber
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
@@ -25,10 +28,19 @@ class UserViewModel @Inject constructor(
     private val repository: UserRepository
 ) : BaseViewModel(application) {
 
-    // TextField 상태에 대한 변수 (이름, 생년월일, 전화번호)
+    // 유저 정보 수정 - TextField 상태에 대한 변수 (이름, 생년월일, 전화번호)
     private val _userInfoTextFieldState = MutableStateFlow<Triple<TextFieldState, TextFieldState, TextFieldState>>(value = Triple(TextFieldState.ACTIVE, TextFieldState.ACTIVE, TextFieldState.ACTIVE))
     val userInfoTextFieldState: StateFlow<Triple<TextFieldState, TextFieldState, TextFieldState>>
         get() = _userInfoTextFieldState
+
+    // 비밀번호 변경 - TextField 상태에 대한 변수 (현재 비밀번호, 새 비밀번호, 확인 비밀번호)
+    private val _passwordTextFieldState = MutableStateFlow<Triple<TextFieldState, TextFieldState, TextFieldState>>(value = Triple(TextFieldState.ACTIVE, TextFieldState.ACTIVE, TextFieldState.ACTIVE))
+    val passwordTextFieldState: StateFlow<Triple<TextFieldState, TextFieldState, TextFieldState>>
+        get() = _passwordTextFieldState
+
+    private val _passwordData = MutableStateFlow<ChangePasswordRequest>(ChangePasswordRequest("", "", ""))
+    val passwordData: StateFlow<ChangePasswordRequest>
+        get() = _passwordData
 
     private val _userEvents = MutableSharedFlow<UserEvents>()
     val userEvents: SharedFlow<UserEvents>
@@ -40,7 +52,19 @@ class UserViewModel @Inject constructor(
     }
 
     fun isLogin() : Boolean {
-        return userData.value.id!= -1
+        return userData.value.id > 0
+    }
+
+    fun setPasswordData(passwordData: ChangePasswordRequest) {
+        viewModelScope.launch {
+            _passwordData.emit(passwordData)
+        }
+    }
+
+    fun setUserEvents(userEvents: UserEvents) {
+        viewModelScope.launch {
+            _userEvents.emit(userEvents)
+        }
     }
 
     fun setUserInfoTextFieldState() {
@@ -57,6 +81,29 @@ class UserViewModel @Inject constructor(
                 else -> TextFieldState.ERROR
             }
         )
+    }
+
+    fun setPasswordTextFieldState() {
+        viewModelScope.launch {
+            _passwordTextFieldState.emit(Triple(
+                when {
+                    passwordData.value.currentPassword.isEmpty() -> TextFieldState.ACTIVE
+                    passwordData.value.currentPassword.checkPassword() -> TextFieldState.CONFIRM
+                    else -> TextFieldState.ERROR
+                },
+                when {
+                    passwordData.value.newPassword.isEmpty() -> TextFieldState.ACTIVE
+                    passwordData.value.currentPassword == passwordData.value.newPassword -> TextFieldState.ERROR
+                    passwordData.value.newPassword.checkPassword() -> TextFieldState.CONFIRM
+                    else -> TextFieldState.ERROR
+                },
+                when {
+                    passwordData.value.confirmNewPassword.isEmpty() -> TextFieldState.ACTIVE
+                    passwordData.value.newPassword == passwordData.value.confirmNewPassword -> TextFieldState.CONFIRM
+                    else -> TextFieldState.ERROR
+                }
+            ))
+        }
     }
 
     fun editUserData() {
