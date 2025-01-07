@@ -2,15 +2,24 @@ package com.illuminarean.miraoto.utils
 
 import android.content.Context
 import android.util.Patterns
+import android.view.Gravity
 import android.view.View
+import android.view.Window
+import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
+import androidx.databinding.DataBindingUtil
+import com.google.android.material.snackbar.Snackbar
 import com.illuminarean.miraoto.customCompose.TextFieldState
+import com.illuminarean.miraoto.databinding.CustomToastBinding
+import com.illuminarean.miraoto.R
 import java.text.DecimalFormat
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.TimeZone
 import java.util.regex.Pattern
 
 object Utils {
@@ -25,6 +34,12 @@ object Utils {
         // 비밀번호 정규식 - 영문, 숫자, 특수 문자 각 1개 이상 포함 / 8~20자 사이
         val passwordPattern = Pattern.compile("^(?=.*[a-zA-Z])(?=.*[!@#\$%^*+=-])(?=.*[0-9]).{8,20}\$")
         return this?.let { passwordPattern.matcher(it).matches() } ?: false
+    }
+
+    fun String?.checkPhoneNumber(): Boolean {
+        // 전화번호 정규식 - 0부터 시작, 숫자 / 10~11자 사이
+        val phoneNumberPattern = Pattern.compile("^0(?=.*[0-9]).{9,10}\$")
+        return this?.let { phoneNumberPattern.matcher(it).matches() } ?: false
     }
 
     fun String?.removeSpace(): String? {
@@ -77,6 +92,20 @@ object Utils {
         text = decimalFormat.format(amount)
     }
 
+    fun TextView.raisedAmountText(amount : Long, targetAmount : Long) {
+        val decimalFormat = DecimalFormat("#,###円")
+        val percent = if(amount >0) (targetAmount/amount*100).toInt() else 0
+        text = "${decimalFormat.format(amount)}(${percent}%)"
+    }
+
+    fun TextView.dateText(originDate : String) {
+        val SERVER_DATE_FORMAT = "yyyy-MM-dd'T'HH:mm:ss"
+        val sdf = SimpleDateFormat(SERVER_DATE_FORMAT, Locale.getDefault())
+        sdf.timeZone = TimeZone.getDefault()
+        sdf.parse(originDate)
+        text = sdf.parse(originDate)?.toString() ?: "-"
+    }
+
     fun dpToPx(context: Context, dp: Float): Int {
         val scale: Float = context.resources.displayMetrics.density
         return (dp * scale + 0.5f).toInt()
@@ -84,5 +113,24 @@ object Utils {
 
     fun dpToPx(context: Context, dp: Int): Int {
         return (dp * context.resources.displayMetrics.density).toInt()
+    }
+
+    fun showSnackBar(view: View, window: Window, message: Int) {
+        val snackBar = Snackbar.make(window.decorView, message, Snackbar.LENGTH_LONG)
+        val snackBarBinding = DataBindingUtil.inflate<CustomToastBinding>(window.layoutInflater, R.layout.custom_toast, null, false)
+        val snackBarLayout = snackBar.view as Snackbar.SnackbarLayout
+
+        with(snackBarLayout) {
+            val layoutParams = layoutParams as FrameLayout.LayoutParams
+
+            layoutParams.gravity = Gravity.BOTTOM
+            removeAllViews()
+            setPadding(0,0,0, dpToPx(view.context, 40))
+            setBackgroundColor(ContextCompat.getColor(context, android.R.color.transparent))
+            addView(snackBarBinding.root,0)
+        }
+        snackBarBinding.toastMessage.setText(message)
+        snackBar.animationMode = Snackbar.ANIMATION_MODE_FADE
+        snackBar.show()
     }
 }

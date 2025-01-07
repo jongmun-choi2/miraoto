@@ -85,10 +85,10 @@ fun CustomText(
 @Composable
 fun CustomOutlinedTextField(
     value: String,
-    @StringRes placeHolder: Int,
     state: TextFieldState,
     modifier: Modifier = Modifier,
     onChangeText: (String) -> Unit = {},
+    @StringRes placeHolder: Int? = null,
     maxLength: Int? = null,
     keyboardType: KeyboardType = KeyboardType.Text,
     @StringRes headerTitle: Int? = null,
@@ -109,15 +109,17 @@ fun CustomOutlinedTextField(
                         if (maxLength != null) limitTextLength(newValue, maxLength) else newValue
                     )
                 },
-                textStyle = TextStyle(color = Color.grey_700),
+                textStyle = TextStyle(color = if (state == TextFieldState.READONLY) Color.grey_200 else Color.grey_700),
                 placeholder = {
-                    Text(
-                        modifier = Modifier.defaultMinSize(0.dp, 0.dp),
-                        text = stringResource(id = placeHolder),
-                        fontSize = 14.sp,
-                        color = if (state == TextFieldState.READONLY) Color.grey_200 else Color.grey_100,
-                        style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
-                    )
+                    if (placeHolder != null) {
+                        Text(
+                            modifier = Modifier.defaultMinSize(0.dp, 0.dp),
+                            text = stringResource(id = placeHolder),
+                            fontSize = 14.sp,
+                            color = Color.grey_100,
+                            style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
+                        )
+                    }
                 },
                 isError = state == TextFieldState.ERROR,
                 enabled = state != TextFieldState.READONLY,
@@ -163,7 +165,7 @@ fun CustomOutlinedTextField(
 @Preview
 @Composable
 fun PreviewTextField() {
-    CustomOutlinedTextField("", R.string.marketing_policy, TextFieldState.ACTIVE)
+    CustomOutlinedTextField("", TextFieldState.ACTIVE)
 }
 
 val notoSansJpFont = FontFamily(

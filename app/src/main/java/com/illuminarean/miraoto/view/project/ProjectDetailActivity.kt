@@ -2,30 +2,46 @@ package com.illuminarean.miraoto.view.project
 
 import android.os.Bundle
 import android.view.ViewTreeObserver
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintSet
 import androidx.constraintlayout.widget.ConstraintSet.WRAP_CONTENT
 import androidx.core.view.isVisible
 import androidx.databinding.DataBindingUtil
+import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.lifecycleScope
+import com.bumptech.glide.Glide
 import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.databinding.ActivityProjectDetailBinding
 import com.illuminarean.miraoto.databinding.BottomPayProjectBinding
+import com.illuminarean.miraoto.entries.ProjectState
 import com.illuminarean.miraoto.utils.Utils
+import com.illuminarean.miraoto.utils.Utils.dateText
+import com.illuminarean.miraoto.utils.Utils.decimalText
+import com.illuminarean.miraoto.utils.Utils.raisedAmountText
 import com.illuminarean.miraoto.view.bottomsheet.BaseBottomSheet
 import com.illuminarean.miraoto.view.bottomsheet.ProjectBottomSheet
+import com.illuminarean.miraoto.viewmodel.ProjectViewModel
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class ProjectDetailActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityProjectDetailBinding
     private var isExpended = false
+    private val viewModel : ProjectViewModel by viewModels<ProjectViewModel>()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = DataBindingUtil.setContentView(this, R.layout.activity_project_detail)
 
-        binding.projectDetailInfo.loadUrl("https://m.naver.com")
-
         binding.btnCaution.tvMenuTitle.text = getString(R.string.caution_title)
         binding.btnEvent.tvMenuTitle.text = getString(R.string.event_title)
+
+        setFlow()
+
+        viewModel.getProjectDetail(intent.getIntExtra("projectId", 0))
 
         binding.projectDetailInfo.viewTreeObserver.addOnGlobalLayoutListener (object : ViewTreeObserver.OnGlobalLayoutListener {
             override fun onGlobalLayout() {
@@ -64,6 +80,30 @@ class ProjectDetailActivity : AppCompatActivity() {
             })
 
             payBottomSheet.show(supportFragmentManager, payBottomSheet.tag)
+        }
+    }
+
+    private fun setFlow() {
+        lifecycleScope.launch {
+            viewModel.projectDetail.collect() { detail ->
+                if(detail.id == -1) return@collect
+                Glide.with(binding.ivProjectImage).load(detail.thumbnailUrl).into(binding.ivProjectImage)
+                binding.layoutProjectInfo.tvProjectStatus.setText(ProjectState.valueOf(detail.status).getTextResource())
+                binding.layoutProjectInfo.tvProjectStatus.setBackgroundResource(ProjectState.valueOf(detail.status).getBackgroundResource())
+                binding.layoutProjectInfo.tvProjectName.text = detail.name
+                binding.layoutProjectInfo.tvRaisedPerOne.decimalText(detail.unitPrice)
+                binding.layoutProjectInfo.tvLastDateTime.dateText(detail.endDateTime)
+                binding.layoutProjectInfo.tvCurrentRaised.raisedAmountText(detail.raised_amount, detail.target_amount)
+                binding.layoutProjectInfo.tvTotalAmountRaised.decimalText(detail.target_amount)
+
+                Glide.with(binding.layoutArtistInfo.ivArtistProfile).load(detail.artist.profileImageUrl).into(binding.layoutArtistInfo.ivArtistProfile)
+                binding.layoutArtistInfo.tvArtistName.text = detail.artist.name
+                binding.layoutArtistInfo.tvArtistNickName.text = detail.artist.subName
+                binding.layoutArtistInfo.tvIntroduceArtist.text = detail.artist.description
+                binding.layoutArtistInfo.tvArtistMessage.text = detail.artist.message
+
+                if(detail.description != null) binding.projectDetailInfo.loadData(detail.description!!, "text/html", "UTF-8")
+            }
         }
     }
 }

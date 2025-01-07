@@ -1,8 +1,11 @@
 package com.illuminarean.miraoto.customCompose
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -17,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.ui.theme.Color
 
 // 버튼 클릭 시 다른 TextField 등의 포커싱을 없애고 싶을 경우 focusManager 선언
@@ -55,20 +59,33 @@ fun CustomFilledButton(
     }
 }
 
-// 추후 수정 요함. 수정 후 해당 주석 제거 예정
 @Composable
 fun CustomOutlinedButton(
     onClick: () -> Unit,
-    enabled: Boolean,
-    text: String,
-    modifier: Modifier = Modifier
+    @StringRes text: Int,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    isClicked: Boolean = true,
+    focusManager: FocusManager? = null
 ) {
     OutlinedButton(
-        onClick = { onClick() },
-        modifier = modifier,
-        enabled = enabled
+        onClick = {
+            onClick()
+            focusManager?.clearFocus()
+                  },
+        modifier = modifier.height(48.dp),
+        shape = RoundedCornerShape(8.dp),
+        enabled = enabled,
+        border = BorderStroke(
+            width = 1.dp,
+            color = if (isClicked) Color.grey_900 else Color.grey_100
+        )
     ) {
-        Text(text = text)
+        CustomText(
+            value = text,
+            textSize = 14,
+            textColor = if (isClicked) Color.grey_900 else Color.grey_100
+        )
     }
 }
 

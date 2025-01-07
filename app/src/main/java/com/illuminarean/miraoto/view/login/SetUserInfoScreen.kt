@@ -339,7 +339,7 @@ fun SetUserInfoScreen(
                                 itemCount = setDatePickerDay(selectedDate.first, selectedDate.second),
                                 rowOffset = 2,
                                 onFocusItem = {
-                                    selectedDate = Triple(selectedDate.first, selectedDate.second, (it + 1).toString())
+                                    selectedDate = Triple(selectedDate.first, selectedDate.second, if(it < 10) "0${it + 1}" else (it + 1).toString())
                                 },
                                 content = {
                                     Text(
@@ -466,8 +466,9 @@ fun setDatePickerMonth(year: String): Int {
 }
 fun setDatePickerDay(year: String, month: String): Int {
     val oddMonth = listOf(1,3,5,7,8,10,12)
+    val selectedMonth = if (month.length == 1) "0$month" else month
     return when {
-        year == currentDate("yyyy") && month == currentDate("MM") -> currentDate("dd").toInt()
+        year == currentDate("yyyy") && selectedMonth == currentDate("MM") -> currentDate("dd").toInt()
         oddMonth.contains(month.toInt()) -> 31
         else -> 30
     }

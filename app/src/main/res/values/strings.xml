@@ -118,5 +118,16 @@
     <string name="change_password">パスワード変更</string>
     <string name="manage_delivery_address">配送先管理</string>
     <string name="logout">ログアウト</string>
+
+    <string name="email_address">メールアドレス</string>
+    <string name="phone_number">電話番号</string>
+    <string name="phone_number_content">電話番号を入力してください。</string>
+    <string name="gender">性別</string>
+    <string name="female">女性</string>
+    <string name="male">男性</string>
+    <string name="save">保存</string>
+    <string name="not_enable_under_14_years_old">14歳未満の方はご利用いただけません。</string>
+    <string name="incorrect_phone_number">電話番号を再度確認してください。</string>
+    <string name="success_edit_user_data">会員情報が保存されました。</string>
     
 </resources>
