@@ -38,6 +38,10 @@
             android:screenOrientation="portrait"/>
         <activity android:name=".view.project.ProjectDetailActivity"
             android:screenOrientation="portrait"/>
+        <activity android:name=".view.mypage.EditPersonalInfoActivity" />
+        <activity android:name=".view.mypage.ChangePasswordActivity"/>
+        <activity android:name=".view.mypage.ManageDeliveryAddressActivity"/>
+
     </application>
 
 </manifest>

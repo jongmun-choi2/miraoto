@@ -1,6 +1,5 @@
 package com.illuminarean.miraoto.view.mypage
 
-
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -9,7 +8,6 @@ import android.view.ViewGroup
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
-
 import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.adapter.MyPageMenuAdapter
 import com.illuminarean.miraoto.databinding.MypageFragmentBinding
@@ -19,6 +17,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import com.illuminarean.miraoto.view.login.LoginActivity
+import com.illuminarean.miraoto.view.main.MainActivity
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
@@ -60,7 +59,6 @@ class MyPageFragment : Fragment() {
                 binding.layoutUserInfo.user = it
             }
         }
-
     }
 
     private fun setMenuList() {
@@ -98,7 +96,7 @@ class MyPageFragment : Fragment() {
     private fun setClickListener() {
         binding.layoutUserInfo.layoutUserInfo.setOnClickListener {
             if(viewModel.isLogin()) {
-                startActivity(Intent(context, ManageAccountActivity::class.java))
+                (activity as MainActivity).moveManageAccountActivity()
             }else {
                 val intent = Intent(context, LoginActivity::class.java)
                 loginLauncher.launch(intent)
