@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.viewModelScope
 import com.illuminarean.miraoto.MiraotoEncryptedSharedPreferencesHelper
 import com.illuminarean.miraoto.customCompose.TextFieldState
+import com.illuminarean.miraoto.model.RecentProjectListResponse
 import com.illuminarean.miraoto.model.ChangePasswordRequest
 import com.illuminarean.miraoto.model.UpdateUserDataRequest
 import com.illuminarean.miraoto.model.User
@@ -45,6 +46,10 @@ class UserViewModel @Inject constructor(
     private val _userEvents = MutableSharedFlow<UserEvents>()
     val userEvents: SharedFlow<UserEvents>
         get() = _userEvents
+
+    private val _recentProjectList = MutableStateFlow<List<RecentProjectListResponse.RecentProjectListItem>>(value = listOf())
+    val recentProjectList: StateFlow<List<RecentProjectListResponse.RecentProjectListItem>>
+        get() = _recentProjectList
 
     fun getUserData() {
         if(MiraotoEncryptedSharedPreferencesHelper.getString("accessToken").isNotEmpty()) getUserInfo(repository)
@@ -127,6 +132,27 @@ class UserViewModel @Inject constructor(
             } catch (e: SocketTimeoutException) {
                 _networkDisconnect.emit(true)
             }
+        }
+    }
+
+    fun getRecentProjectList() = viewModelScope.launch {
+        try {
+            repository.getRecentProjectList().let { response ->
+                if(response.isSuccessful) {
+                    _recentProjectList.emit(response.body()!!.items)
+                } else {
+                    when (response.code()) {
+                        401 -> {
+                            refreshToken(repository, prevUnit)
+                        }
+                    }
+                }
+            }
+
+        } catch (e: UnknownHostException) {
+            _networkDisconnect.emit(true)
+        } catch (e: SocketTimeoutException) {
+            _networkDisconnect.emit(true)
         }
     }
 

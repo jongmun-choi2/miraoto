@@ -15,8 +15,7 @@ import com.illuminarean.miraoto.adapter.MyPageMenuAdapter
 import com.illuminarean.miraoto.databinding.ActivityManageAccountBinding
 import com.illuminarean.miraoto.utils.Utils.dpToPx
 import com.illuminarean.miraoto.utils.Utils.setStatusBar
-import com.illuminarean.miraoto.utils.Utils.showSnackBar
-import com.illuminarean.miraoto.view.decoration.RecyclerDecorationDivideHeight
+import com.illuminarean.miraoto.view.decoration.RecyclerDecorationDivide
 import com.illuminarean.miraoto.view.main.MainActivity
 import com.illuminarean.miraoto.utils.Utils.showSnackBar
 import dagger.hilt.android.AndroidEntryPoint
@@ -85,7 +84,7 @@ class ManageAccountActivity : AppCompatActivity() {
         adapter.submitList(menuUnitArray)
 
         binding.rvManuAccountInfoMenu.adapter = adapter
-        binding.rvManuAccountInfoMenu.addItemDecoration(RecyclerDecorationDivideHeight(dpToPx(this, 24)))
+        binding.rvManuAccountInfoMenu.addItemDecoration(RecyclerDecorationDivide(dpToPx(this, 24)))
     }
 
     private fun setOnClickListener() {

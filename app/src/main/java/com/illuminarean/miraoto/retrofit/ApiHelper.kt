@@ -8,6 +8,7 @@ import com.illuminarean.miraoto.model.LoginResponse
 import com.illuminarean.miraoto.model.MiraotoResponse
 import com.illuminarean.miraoto.model.ProjectDetailResponse
 import com.illuminarean.miraoto.model.ProjectListResponse
+import com.illuminarean.miraoto.model.RecentProjectListResponse
 import com.illuminarean.miraoto.model.RefreshTokenRequest
 import com.illuminarean.miraoto.model.ResetEmailVerificationRequest
 import com.illuminarean.miraoto.model.SetNewPasswordRequest
@@ -33,4 +34,5 @@ interface ApiHelper {
     suspend fun changePassword(changePasswordRequest: ChangePasswordRequest) : Result<Unit>
     suspend fun getProjectList(page:Int) : Response<ProjectListResponse>
     suspend fun getProjectDetail(id:Int) : Response<ProjectDetailResponse>
+    suspend fun getRecentProjectList() : Response<RecentProjectListResponse>
 }

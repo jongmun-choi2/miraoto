@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Patterns
 import android.view.Gravity
 import android.view.View
+import android.view.ViewTreeObserver.OnGlobalLayoutListener
 import android.view.Window
 import android.widget.FrameLayout
 import android.widget.TextView
@@ -140,6 +141,27 @@ object Utils {
         snackBar.show()
     }
 
+    fun TextView.setMultiMaxListText(originText : String, maxLine : Int) {
+        var globalLayoutListener : OnGlobalLayoutListener?= null
+
+        globalLayoutListener = OnGlobalLayoutListener {
+
+            if (viewTreeObserver.isAlive) {
+                text = if (maxLine < lineCount) {
+                        val endPixedText = "···"
+                        val lineEndIndex = layout.getLineEnd(maxLine - 1)
+                        text.subSequence(0, lineEndIndex - (endPixedText.length)).toString() + endPixedText
+                }else {
+                    originText
+                }
+            }
+            viewTreeObserver.removeOnGlobalLayoutListener(globalLayoutListener)
+
+        }
+        viewTreeObserver.addOnGlobalLayoutListener (globalLayoutListener)
+
+    }
+
     fun calcuratorDate(endOriginDate : String) : Long {
         var endDate = isoDatetoDate(endOriginDate) ?: return 0
         return (endDate.time - Calendar.getInstance().time.time) / (1000 * 60 * 60 * 24)
@@ -148,4 +170,5 @@ object Utils {
     fun TextView.lastDateWithText(endOriginDate: String) {
         text = String.format(context.getString(R.string.last_date_text_format), calcuratorDate(endOriginDate))
     }
+
 }
