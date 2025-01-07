@@ -1,5 +1,6 @@
 package com.illuminarean.miraoto.retrofit
 
+import com.illuminarean.miraoto.model.ChangePasswordRequest
 import com.illuminarean.miraoto.model.CheckResetEmailResponse
 import com.illuminarean.miraoto.model.EmailRequest
 import com.illuminarean.miraoto.model.LoginRequest
@@ -29,6 +30,7 @@ interface ApiHelper {
     suspend fun resetEmailVerification(resetEmailVerificationRequest: ResetEmailVerificationRequest) : Response<MiraotoResponse>
     suspend fun getUserData() : Response<User>
     suspend fun updateUserData(userData: UpdateUserDataRequest) : Response<MiraotoResponse>
+    suspend fun changePassword(changePasswordRequest: ChangePasswordRequest) : Result<Unit>
     suspend fun getProjectList(page:Int) : Response<ProjectListResponse>
     suspend fun getProjectDetail(id:Int) : Response<ProjectDetailResponse>
 }

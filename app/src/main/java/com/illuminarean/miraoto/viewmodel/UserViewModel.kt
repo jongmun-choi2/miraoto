@@ -63,7 +63,7 @@ class UserViewModel @Inject constructor(
         val request = UpdateUserDataRequest(name = userData.value.name, gender = userData.value.gender, dateOfBirth = userData.value.dateOfBirth, phone = userData.value.phone, delivery = userData.value.delivery)
         viewModelScope.launch {
             try {
-                prevUnit = { getUserInfo(repository) }
+                prevUnit = { editUserData() }
                 repository.updateUserData(request).let { response ->
                     if (response.isSuccessful) {
                         _userEvents.emit(UserEvents.SuccessEditUserData)
@@ -82,9 +82,41 @@ class UserViewModel @Inject constructor(
             }
         }
     }
+
+    fun changePassword() {
+        viewModelScope.launch {
+            val response = repository.changePassword(passwordData.value)
+            prevUnit = { changePassword() }
+            response.onSuccess {
+                setUserEvents(UserEvents.SuccessEditUserData)
+            }.onFailure {
+                when (it) {
+                    is NetworkException -> {
+                        when(it.code) {
+                            "11001" -> {
+                                refreshToken(repository, prevUnit)
+                            }
+                            "12005" -> {
+                                _passwordTextFieldState.emit(Triple(TextFieldState.ERROR, passwordTextFieldState.value.second, passwordTextFieldState.value.third))
+                                setUserEvents(UserEvents.ErrorWrongPassword)
+                            }
+                            else -> {
+                                setUserEvents(UserEvents.Error(errorMessage = it.message ?: ""))
+                            }
+                        }
+                    }
+                    else -> {
+                        setUserEvents(UserEvents.Error(errorMessage = it.message ?: ""))
+                    }
+                }
+            }
+        }
+    }
 }
 
 sealed class UserEvents {
+    data object Init : UserEvents()
     data object SuccessEditUserData : UserEvents()
+    data object ErrorWrongPassword : UserEvents()
     data class Error(val errorCode: Int? = null, val errorMessage: String) : UserEvents()
 }
