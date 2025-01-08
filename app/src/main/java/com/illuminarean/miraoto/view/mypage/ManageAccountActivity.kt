@@ -16,7 +16,6 @@ import com.illuminarean.miraoto.utils.Utils.dpToPx
 import com.illuminarean.miraoto.utils.Utils.setStatusBar
 import com.illuminarean.miraoto.utils.Utils.showSnackBar
 import com.illuminarean.miraoto.view.decoration.RecyclerDecorationDivide
-import com.illuminarean.miraoto.view.main.MainActivity
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -102,8 +101,7 @@ class ManageAccountActivity : AppCompatActivity() {
         binding.btnLogout.setOnClickListener {
             dialog = CommonAlertDialog(context = this@ManageAccountActivity, textResource = R.string.logout_content, isShowCancelBtn = true) {
                 MiraotoEncryptedSharedPreferencesHelper.removeData()
-                val intent = Intent(this, MainActivity::class.java)
-                setResult(RESULT_OK, intent)
+                setResult(RESULT_OK)
                 finish()
             }
             dialog!!.show()
