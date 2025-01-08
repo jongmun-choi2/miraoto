@@ -49,17 +49,18 @@ abstract class BaseViewModel(application: Application) : AndroidViewModel(applic
                     val refreshToken = MiraotoEncryptedSharedPreferencesHelper.getString("refreshToken")
 
                     repository.refreshToken(refreshToken).onSuccess { tokenInfo ->
+                        requestRefresh = false
                         _loading.emit(false)
                         MiraotoEncryptedSharedPreferencesHelper.setToken(tokenInfo)
                         operation()
                     }.onFailure {
+                        requestRefresh = false
                         _loading.emit(false)
                         MiraotoEncryptedSharedPreferencesHelper.removeData()
                         _userData.emit(User(isInit = true))
                     }
                 } else {
                     do {
-                        requestRefresh = false
                     } while (requestRefresh)
                     _loading.emit(false)
                     operation()
@@ -70,8 +71,6 @@ abstract class BaseViewModel(application: Application) : AndroidViewModel(applic
             } catch (e: SocketTimeoutException) {
                 _loading.emit(false)
                 _networkDisconnect.emit(true)
-            } finally {
-                requestRefresh = false
             }
         }
     }
