@@ -43,7 +43,7 @@ fun LoginScreen(
     onClickResetPassword: () -> Unit,
     onClickSignUp: () -> Unit,
     moveMainScreen: () -> Unit,
-    appFinish: () -> Unit
+    onClickBackButton: () -> Unit
 ) {
     val focusManager = LocalFocusManager.current
 
@@ -169,12 +169,12 @@ fun LoginScreen(
         }
     }
     BackHandler {
-        appFinish()
+        onClickBackButton()
     }
 }
 
 @Preview
 @Composable
 fun PreviewLoginScreen() {
-    LoginScreen(onClickResetPassword = {}, onClickSignUp = {}, moveMainScreen = {}, appFinish = {})
+    LoginScreen(onClickResetPassword = {}, onClickSignUp = {}, moveMainScreen = {}, onClickBackButton = {})
 }
