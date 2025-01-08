@@ -10,7 +10,6 @@ import retrofit2.Callback
 import retrofit2.HttpException
 import retrofit2.Response
 import retrofit2.Retrofit
-import java.io.IOException
 
 // 에러 처리 관련 로직 수정 요함
 class ResultCall<T>(private val call: Call<T>, private val retrofit: Retrofit) : Call<Result<T>> {
@@ -25,6 +24,7 @@ class ResultCall<T>(private val call: Call<T>, private val retrofit: Retrofit) :
                     )
                 } else {
                     if(response.code() == 500) {
+                        Firebase.crashlytics.setCustomKey("message", response.message())
                         Firebase.crashlytics.log("서버 에러 발생 : ${response.raw().request.url}")
                     }
                     val errorBody = response.errorBody()
@@ -44,11 +44,7 @@ class ResultCall<T>(private val call: Call<T>, private val retrofit: Retrofit) :
                 }
             }
             override fun onFailure(call: Call<T>, t: Throwable) {
-                val message = when (t) {
-                    is IOException -> t.localizedMessage
-                    is HttpException -> t.localizedMessage
-                    else -> t.localizedMessage
-                }
+                val message = t.localizedMessage
                 callback.onResponse(
                     this@ResultCall,
                     Response.success(Result.failure(Throwable(message, t)))

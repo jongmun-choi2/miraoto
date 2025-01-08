@@ -1,5 +1,6 @@
 package com.illuminarean.miraoto.viewmodel
 
+import android.app.Application
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.illuminarean.miraoto.MiraotoEncryptedSharedPreferencesHelper
@@ -7,6 +8,7 @@ import com.illuminarean.miraoto.customCompose.TextFieldState
 import com.illuminarean.miraoto.model.LoginRequest
 import com.illuminarean.miraoto.repository.LoginRepository
 import com.illuminarean.miraoto.repository.UserRepository
+import com.illuminarean.miraoto.retrofit.NetworkException
 import com.illuminarean.miraoto.utils.Utils.setEmailTextFieldState
 import com.illuminarean.miraoto.utils.Utils.setPasswordTextFieldState
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -20,8 +22,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class LoginViewModel @Inject constructor(
-    private val repository: LoginRepository,
-) : ViewModel() {
+    private val repository: LoginRepository, application: Application,
+) : BaseViewModel(application) {
 
     private val _email = MutableStateFlow("")
     val email: StateFlow<String> = _email.asStateFlow()
@@ -65,23 +67,24 @@ class LoginViewModel @Inject constructor(
 
     fun requestLogin() {
         viewModelScope.launch {
-            val response = repository.login(LoginRequest(email.value, password.value))
             try {
-                if (response.isSuccessful) {
+                repository.login(LoginRequest(email.value, password.value)).onSuccess { tokenInfo ->
                     setLoginEvents(LoginEvents.LoginSuccess)
-                    MiraotoEncryptedSharedPreferencesHelper.setToken(response.body()!!)
+                    MiraotoEncryptedSharedPreferencesHelper.setToken(tokenInfo)
                     repository.getUserData()
-                } else {
-                    when (response.code()) {
-                        401 -> {
-                            setLoginStates(LoginStates.LoginError)
+                }.onFailure {
+                    when (it) {
+                        is NetworkException -> {
+                            when (it.code) {
+                                "11003" -> setLoginStates(LoginStates.LoginError)
+                            }
                         }
                     }
                 }
             } catch (e: UnknownHostException) {
-                setLoginEvents(LoginEvents.Error(response.code(), response.errorBody().toString()))
+                _networkDisconnect.emit(true)
             } catch (e: SocketTimeoutException) {
-                setLoginEvents(LoginEvents.Error(response.code(), response.errorBody().toString()))
+                _networkDisconnect.emit(true)
             }
         }
     }

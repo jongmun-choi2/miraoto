@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.illuminarean.miraoto.MiraotoEncryptedSharedPreferencesHelper
 import com.illuminarean.miraoto.model.User
 import com.illuminarean.miraoto.repository.BaseRepository
+import com.illuminarean.miraoto.retrofit.NetworkException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -41,28 +42,35 @@ abstract class BaseViewModel(application: Application) : AndroidViewModel(applic
     }
 
     suspend fun refreshToken(repository: BaseRepository, operation: () -> Unit) {
-        if (!requestRefresh) {
-            requestRefresh = true
-            val refreshToken = MiraotoEncryptedSharedPreferencesHelper.getString("refreshToken")
+        try {
+            if (!requestRefresh) {
+                requestRefresh = true
+                val refreshToken = MiraotoEncryptedSharedPreferencesHelper.getString("refreshToken")
 
-            repository.refreshToken(refreshToken).let {
-                _loading.emit(false)
-                if (it.isSuccessful) {
-                    it.body()?.let { tokenInfo ->
-                        MiraotoEncryptedSharedPreferencesHelper.setToken(tokenInfo)
-                        operation()
-                    }
-                } else {
+                repository.refreshToken(refreshToken).onSuccess { tokenInfo ->
+                    _loading.emit(false)
+                    MiraotoEncryptedSharedPreferencesHelper.setToken(tokenInfo)
+                    operation()
+
+                }.onFailure {
+                    _loading.emit(false)
                     MiraotoEncryptedSharedPreferencesHelper.removeData()
                     _userData.emit(User(isInit = true))
                 }
+            } else {
+                do {
+                } while (requestRefresh)
+                _loading.emit(false)
+                operation()
             }
-        } else {
-            do {
-            } while (requestRefresh)
+        }catch (e: UnknownHostException) {
             _loading.emit(false)
-            operation()
+            _networkDisconnect.emit(true)
+        } catch (e: SocketTimeoutException) {
+            _loading.emit(false)
+            _networkDisconnect.emit(true)
         }
+
     }
 
     fun getUserInfo(repository: BaseRepository) {
@@ -70,15 +78,15 @@ abstract class BaseViewModel(application: Application) : AndroidViewModel(applic
             try {
                 _loading.emit(true)
                 prevUnit = { getUserInfo(repository) }
-                repository.getUserData().let { response ->
+                repository.getUserData().onSuccess { userData ->
                     _loading.emit(false)
-                    if (response.isSuccessful) {
-                        response.body()?.let { MiraotoEncryptedSharedPreferencesHelper.setUserInfo(it) }
-                        _userData.emit(response.body()!!.copy(isInit = true))
-                    } else {
-                        when (response.code()) {
-                            401 -> {
-                                refreshToken(repository, prevUnit)
+                    MiraotoEncryptedSharedPreferencesHelper.setUserInfo(userData)
+                    _userData.emit(userData.copy(isInit = true))
+                }.onFailure {
+                    when (it) {
+                        is NetworkException -> {
+                            when (it.code) {
+                                "11001" -> refreshToken(repository, prevUnit)
                             }
                         }
                     }
