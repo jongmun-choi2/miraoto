@@ -164,4 +164,15 @@ class MyPageFragment : Fragment() {
             }
         }
     }
+
+    fun updateUserData() {
+        viewModel.loadUserData()
+        if (!viewModel.isLogin()) {
+            binding.layoutRecentProject.root.visibility = View.GONE
+            binding.recentProjectDivider.visibility = View.GONE
+        } else {
+            binding.layoutRecentProject.root.visibility = View.VISIBLE
+            binding.recentProjectDivider.visibility = View.VISIBLE
+        }
+    }
 }
