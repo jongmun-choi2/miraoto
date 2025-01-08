@@ -67,8 +67,11 @@ class MyPageFragment : Fragment() {
             viewModel.getRecentProjectList()
         }
 
-        loginLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { _ ->
-            viewModel.loadUserData()
+        loginLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == RESULT_OK) {
+                viewModel.getUserData()
+                viewModel.getRecentProjectList()
+            }
         }
 
         return binding.root

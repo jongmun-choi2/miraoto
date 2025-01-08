@@ -1,13 +1,11 @@
 package com.illuminarean.miraoto.viewmodel
 
 import android.app.Application
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.illuminarean.miraoto.MiraotoEncryptedSharedPreferencesHelper
 import com.illuminarean.miraoto.customCompose.TextFieldState
 import com.illuminarean.miraoto.model.LoginRequest
 import com.illuminarean.miraoto.repository.LoginRepository
-import com.illuminarean.miraoto.repository.UserRepository
 import com.illuminarean.miraoto.retrofit.NetworkException
 import com.illuminarean.miraoto.utils.Utils.setEmailTextFieldState
 import com.illuminarean.miraoto.utils.Utils.setPasswordTextFieldState
@@ -69,9 +67,8 @@ class LoginViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 repository.login(LoginRequest(email.value, password.value)).onSuccess { tokenInfo ->
-                    setLoginEvents(LoginEvents.LoginSuccess)
                     MiraotoEncryptedSharedPreferencesHelper.setToken(tokenInfo)
-                    repository.getUserData()
+                    setLoginEvents(LoginEvents.LoginSuccess)
                 }.onFailure {
                     when (it) {
                         is NetworkException -> {
