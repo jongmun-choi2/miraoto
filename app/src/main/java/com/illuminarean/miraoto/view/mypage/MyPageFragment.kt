@@ -1,5 +1,6 @@
 package com.illuminarean.miraoto.view.mypage
 
+import android.app.Activity.RESULT_OK
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -9,22 +10,23 @@ import android.view.ViewGroup
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
-import com.illuminarean.miraoto.R
-import com.illuminarean.miraoto.adapter.MyPageMenuAdapter
-import com.illuminarean.miraoto.databinding.MypageFragmentBinding
-import com.illuminarean.miraoto.view.decoration.RecyclerDecorationDivide
-import com.illuminarean.miraoto.viewmodel.UserViewModel
-import dagger.hilt.android.AndroidEntryPoint
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView
 import com.illuminarean.miraoto.MiraotoEncryptedSharedPreferencesHelper
+import com.illuminarean.miraoto.R
+import com.illuminarean.miraoto.adapter.MyPageMenuAdapter
 import com.illuminarean.miraoto.adapter.OnItemClickListener
 import com.illuminarean.miraoto.adapter.RecentProjectListAdapter
+import com.illuminarean.miraoto.databinding.MypageFragmentBinding
 import com.illuminarean.miraoto.utils.Utils
+import com.illuminarean.miraoto.utils.Utils.dpToPx
+import com.illuminarean.miraoto.view.decoration.RecyclerDecorationDivide
 import com.illuminarean.miraoto.view.login.LoginActivity
 import com.illuminarean.miraoto.view.main.MainActivity
 import com.illuminarean.miraoto.view.project.ProjectDetailActivity
+import com.illuminarean.miraoto.viewmodel.UserViewModel
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
@@ -58,13 +60,15 @@ class MyPageFragment : Fragment() {
 
         setMenuList()
         setRecentProjectList()
-
         setClickListener()
         setFlow()
 
         if(MiraotoEncryptedSharedPreferencesHelper.getString("accessToken").isNotEmpty()) {
             viewModel.getUserData()
             viewModel.getRecentProjectList()
+        } else {
+            binding.layoutRecentProject.root.visibility = View.GONE
+            binding.recentProjectDivider.visibility = View.GONE
         }
 
         loginLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -82,6 +86,7 @@ class MyPageFragment : Fragment() {
             launch {
                 viewModel.userData.collect {
                     binding.layoutUserInfo.user = it
+                    updateUserData()
                 }
             }
 
@@ -130,7 +135,7 @@ class MyPageFragment : Fragment() {
 
         val adapter =  MyPageMenuAdapter()
         binding.rvMenuList.adapter = adapter
-        binding.rvMenuList.addItemDecoration(RecyclerDecorationDivide(24))
+        binding.rvMenuList.addItemDecoration(RecyclerDecorationDivide(dpToPx(requireActivity(), 24)))
         adapter.submitList(menuUnitArray)
     }
 
@@ -154,7 +159,6 @@ class MyPageFragment : Fragment() {
 
             override fun onRequestDisallowInterceptTouchEvent(disallowIntercept: Boolean) {}
         })
-
     }
 
     private fun setClickListener() {
