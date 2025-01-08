@@ -164,25 +164,28 @@ class UserViewModel @Inject constructor(
         }
     }
 
-    fun getRecentProjectList() = viewModelScope.launch {
-        try {
-            repository.getRecentProjectList().onSuccess { response ->
-                _recentProjectList.emit(response.items)
-            }.onFailure {
-                when(it) {
-                    is NetworkException -> {
-                        when (it.code) {
-                            "11001" -> {
-                                refreshToken(repository, prevUnit)
+    fun getRecentProjectList() {
+        viewModelScope.launch {
+            try {
+                prevUnit = { getRecentProjectList() }
+                repository.getRecentProjectList().onSuccess { response ->
+                    _recentProjectList.emit(response.items)
+                }.onFailure {
+                    when(it) {
+                        is NetworkException -> {
+                            when (it.code) {
+                                "11001" -> {
+                                    refreshToken(repository, prevUnit)
+                                }
                             }
                         }
                     }
                 }
+            } catch (e: UnknownHostException) {
+                _networkDisconnect.emit(true)
+            } catch (e: SocketTimeoutException) {
+                _networkDisconnect.emit(true)
             }
-        } catch (e: UnknownHostException) {
-            _networkDisconnect.emit(true)
-        } catch (e: SocketTimeoutException) {
-            _networkDisconnect.emit(true)
         }
     }
 

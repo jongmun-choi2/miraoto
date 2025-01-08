@@ -24,7 +24,9 @@ class MainActivity : AppCompatActivity() {
 
     private val logoutLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == RESULT_OK) {
-            selectTab()
+            moveHomeFragment()
+            val fragment = supportFragmentManager.fragments.last() as MyPageFragment
+            fragment.updateUserData()
         }
     }
 
@@ -61,7 +63,7 @@ class MainActivity : AppCompatActivity() {
         logoutLauncher.launch(intent)
     }
 
-    private fun selectTab() {
+    private fun moveHomeFragment() {
         binding.tabLayout.getTabAt(0)?.select()
     }
 }
