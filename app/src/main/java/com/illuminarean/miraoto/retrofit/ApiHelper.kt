@@ -29,7 +29,7 @@ interface ApiHelper {
     suspend fun setNewPassword(setNewPassword: SetNewPasswordRequest) : Result<MiraotoResponse>
     suspend fun resetEmailVerification(resetEmailVerificationRequest: ResetEmailVerificationRequest) : Result<MiraotoResponse>
     suspend fun getUserData() : Result<User>
-    suspend fun updateUserData(userData: UpdateUserDataRequest) : Result<MiraotoResponse>
+    suspend fun updateUserData(userData: UpdateUserDataRequest) : Result<Unit>
     suspend fun changePassword(changePasswordRequest: ChangePasswordRequest) : Result<Unit>
     suspend fun getProjectList(page:Int) : Result<ProjectListResponse>
     suspend fun getProjectDetail(id:Int) : Result<ProjectDetailResponse>
