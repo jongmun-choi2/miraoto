@@ -34,7 +34,7 @@ class ProjectListFragment : Fragment() {
     ): View {
 
         binding.header.title = getString(R.string.project_list_title)
-        binding.header.btnLeftBtn.visibility = View.GONE
+        binding.header.isBtnHidden = true
         binding.lifecycleOwner = this
 
         adapter = ProjectListAdapter(object : OnItemClickListener {
@@ -52,7 +52,7 @@ class ProjectListFragment : Fragment() {
 
     private fun setProjectList() {
         binding.rvProjectList.adapter = adapter
-        binding.rvProjectList.addItemDecoration(RecyclerDecorationDivide(80))
+        binding.rvProjectList.addItemDecoration(RecyclerDecorationDivide(dpToPx(requireActivity(), 40F)))
         binding.rvProjectList.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                 super.onScrolled(recyclerView, dx, dy)
