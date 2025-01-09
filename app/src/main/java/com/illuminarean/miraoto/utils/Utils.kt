@@ -102,6 +102,11 @@ object Utils {
         text = decimalFormat.format(amount)
     }
 
+    fun TextView.decimalTotalPrice(amount: Long) {
+        val decimalFormat = DecimalFormat("合計 #,###円")
+        text = decimalFormat.format(amount)
+    }
+
     fun TextView.raisedAmountText(amount: Long, targetAmount: Long) {
         val decimalFormat = DecimalFormat("#,###円")
         val percent = if (amount > 0) (targetAmount / amount * 100).toInt() else 0

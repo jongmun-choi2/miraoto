@@ -1,5 +1,6 @@
 package com.illuminarean.miraoto.view.project
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.ViewTreeObserver
 import androidx.activity.viewModels
@@ -11,6 +12,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
+import com.illuminarean.miraoto.MiraotoEncryptedSharedPreferencesHelper
 import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.databinding.ActivityProjectDetailBinding
 import com.illuminarean.miraoto.databinding.BottomPayProjectBinding
@@ -23,6 +25,7 @@ import com.illuminarean.miraoto.utils.Utils.projectEndDateWithText
 import com.illuminarean.miraoto.utils.Utils.raisedAmountText
 import com.illuminarean.miraoto.view.bottomsheet.BaseBottomSheet
 import com.illuminarean.miraoto.view.bottomsheet.ProjectBottomSheet
+import com.illuminarean.miraoto.view.login.LoginActivity
 import com.illuminarean.miraoto.viewmodel.ProjectViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collect
@@ -68,20 +71,26 @@ class ProjectDetailActivity : AppCompatActivity() {
         })
 
         binding.btnPay.setOnClickListener {
-            val payBottomSheet = ProjectBottomSheet(object : BaseBottomSheet.OnClickListener {
-                override fun onClick(id : Int) {
-                    when (id) {
-                        R.id.btnPay -> {
-                            // 결제 버튼 클릭시 로직 필요
-                        }
-                        else -> {
-                            return
+            if(MiraotoEncryptedSharedPreferencesHelper.getString("access_token").isNotEmpty()) {
+                val payBottomSheet = ProjectBottomSheet(object : BaseBottomSheet.OnClickListener {
+                    override fun onClick(id: Int) {
+                        when (id) {
+                            R.id.btnPay -> {
+                                // 결제 버튼 클릭시 로직 필요
+                            }
+
+                            else -> {
+                                return
+                            }
                         }
                     }
-                }
-            })
+                }, viewModel.getProjectDetailInfo())
 
-            payBottomSheet.show(supportFragmentManager, payBottomSheet.tag)
+                payBottomSheet.show(supportFragmentManager, payBottomSheet.tag)
+            }else {
+                Intent(this, LoginActivity::class.java)
+                startActivity(intent)
+            }
         }
     }
 
