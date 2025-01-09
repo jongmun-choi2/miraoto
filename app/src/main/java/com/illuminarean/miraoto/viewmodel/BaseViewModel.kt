@@ -41,36 +41,38 @@ abstract class BaseViewModel(application: Application) : AndroidViewModel(applic
         }
     }
 
-    suspend fun refreshToken(repository: BaseRepository, operation: () -> Unit) {
-        try {
-            if (!requestRefresh) {
-                requestRefresh = true
-                val refreshToken = MiraotoEncryptedSharedPreferencesHelper.getString("refreshToken")
+    fun refreshToken(repository: BaseRepository, operation: () -> Unit) {
+        viewModelScope.launch {
+            try {
+                if (!requestRefresh) {
+                    requestRefresh = true
+                    val refreshToken = MiraotoEncryptedSharedPreferencesHelper.getString("refreshToken")
 
-                repository.refreshToken(refreshToken).onSuccess { tokenInfo ->
+                    repository.refreshToken(refreshToken).onSuccess { tokenInfo ->
+                        requestRefresh = false
+                        _loading.emit(false)
+                        MiraotoEncryptedSharedPreferencesHelper.setToken(tokenInfo)
+                        operation()
+                    }.onFailure {
+                        requestRefresh = false
+                        _loading.emit(false)
+                        MiraotoEncryptedSharedPreferencesHelper.removeData()
+                        _userData.emit(User(isInit = true))
+                    }
+                } else {
+                    do {
+                    } while (requestRefresh)
                     _loading.emit(false)
-                    MiraotoEncryptedSharedPreferencesHelper.setToken(tokenInfo)
                     operation()
-
-                }.onFailure {
-                    _loading.emit(false)
-                    MiraotoEncryptedSharedPreferencesHelper.removeData()
-                    _userData.emit(User(isInit = true))
                 }
-            } else {
-                do {
-                } while (requestRefresh)
+            }catch (e: UnknownHostException) {
                 _loading.emit(false)
-                operation()
+                _networkDisconnect.emit(true)
+            } catch (e: SocketTimeoutException) {
+                _loading.emit(false)
+                _networkDisconnect.emit(true)
             }
-        }catch (e: UnknownHostException) {
-            _loading.emit(false)
-            _networkDisconnect.emit(true)
-        } catch (e: SocketTimeoutException) {
-            _loading.emit(false)
-            _networkDisconnect.emit(true)
         }
-
     }
 
     fun getUserInfo(repository: BaseRepository) {

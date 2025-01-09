@@ -16,12 +16,12 @@ import com.illuminarean.miraoto.utils.Utils.dpToPx
 import com.illuminarean.miraoto.utils.Utils.setStatusBar
 import com.illuminarean.miraoto.utils.Utils.showSnackBar
 import com.illuminarean.miraoto.view.decoration.RecyclerDecorationDivide
-import com.illuminarean.miraoto.view.main.MainActivity
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class ManageAccountActivity : AppCompatActivity() {
     private lateinit var binding: ActivityManageAccountBinding
+    private var dialog: CommonAlertDialog? = null
 
     private val successEditUserDataLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == RESULT_OK) {
@@ -99,18 +99,19 @@ class ManageAccountActivity : AppCompatActivity() {
         }
 
         binding.btnLogout.setOnClickListener {
-            val dialog = CommonAlertDialog(context = this@ManageAccountActivity, textResource = R.string.logout_content, isShowCancelBtn = true) {
+            dialog = CommonAlertDialog(context = this@ManageAccountActivity, textResource = R.string.logout_content, isShowCancelBtn = true) {
                 MiraotoEncryptedSharedPreferencesHelper.removeData()
-                val intent = Intent(this, MainActivity::class.java)
-                setResult(RESULT_OK, intent)
+                setResult(RESULT_OK)
                 finish()
             }
-            dialog.show()
+            dialog!!.show()
         }
     }
 
     override fun finish() {
         super.finish()
+        if (dialog != null && dialog!!.isShowing) dialog!!.dismiss()
+
         if (Build.VERSION.SDK_INT >= 34) {
             overrideActivityTransition(Activity.OVERRIDE_TRANSITION_CLOSE, R.anim.page_slide_left_exit, R.anim.page_slide_none)
         } else  {

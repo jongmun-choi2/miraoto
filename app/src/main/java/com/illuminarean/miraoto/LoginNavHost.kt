@@ -25,9 +25,9 @@ import com.illuminarean.miraoto.viewmodel.ResetPasswordViewModel
 @Composable
 fun LoginNavHost(
     moveMainScreen: () -> Unit,
-    appFinish: () -> Unit,
     navController: NavHostController = rememberNavController(),
-    startDestination: String = LoginScreen.Login.route
+    startDestination: String = LoginScreen.Login.route,
+    onClickBackButton: () -> Unit
 ) {
     // 이메일 회원가입, 비밀번호 재설정 시 이메일 확인하는 화면의 구성이 유사하여 "isSignUp"으로 분기처리하여 화면 구성
     var isSignUp: Boolean = true
@@ -50,8 +50,8 @@ fun LoginNavHost(
                 moveMainScreen = {
                     moveMainScreen()
                 },
-                appFinish = {
-                    appFinish()
+                onClickBackButton = {
+                    onClickBackButton()
                 }
             )
         }
