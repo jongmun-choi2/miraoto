@@ -95,7 +95,7 @@ class MyPageFragment : Fragment() {
                     if(recentList.isEmpty()) {
                         binding.layoutRecentProject.btnProjectList.visibility = View.VISIBLE
                         binding.layoutRecentProject.listRecentProject.visibility = View.GONE
-                    }else {
+                    } else {
                         binding.layoutRecentProject.btnProjectList.visibility = View.GONE
                         binding.layoutRecentProject.listRecentProject.visibility = View.VISIBLE
 
@@ -169,6 +169,25 @@ class MyPageFragment : Fragment() {
                 val intent = Intent(context, LoginActivity::class.java)
                 loginLauncher.launch(intent)
             }
+        }
+        binding.layoutUserHistory.btnProjectHistory.setOnClickListener {
+            if(viewModel.isLogin()) {
+                // 추후 개발 예정
+            }else {
+                val intent = Intent(context, LoginActivity::class.java)
+                loginLauncher.launch(intent)
+            }
+        }
+        binding.layoutUserHistory.btnEventHistory.setOnClickListener {
+            if(viewModel.isLogin()) {
+                // 추후 개발 예정
+            }else {
+                val intent = Intent(context, LoginActivity::class.java)
+                loginLauncher.launch(intent)
+            }
+        }
+        binding.layoutRecentProject.btnProjectList.setOnClickListener {
+            (activity as MainActivity).moveViewPager(1)
         }
     }
 
