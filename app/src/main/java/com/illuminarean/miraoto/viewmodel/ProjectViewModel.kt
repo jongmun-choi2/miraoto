@@ -87,5 +87,13 @@ class ProjectViewModel @Inject constructor(
         }
     }
 
+    fun getProjectDetailInfo() : ProjectDetailResponse {
+        return projectDetail.value
+    }
+
+    fun getProjectDetailTotalRiseAmount() : Long {
+        return projectDetail.value.target_amount
+    }
+
     fun getTotalProjectCount() = totalProjectCount
 }

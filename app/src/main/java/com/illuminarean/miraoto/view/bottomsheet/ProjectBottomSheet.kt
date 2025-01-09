@@ -7,12 +7,17 @@ import android.view.View.OnClickListener
 import android.view.ViewGroup
 import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.databinding.BottomPayProjectBinding
+import com.illuminarean.miraoto.model.ProjectDetailResponse
+import com.illuminarean.miraoto.utils.Utils.decimalText
+import com.illuminarean.miraoto.utils.Utils.decimalTotalPrice
 
-class ProjectBottomSheet(private val listener : BaseBottomSheet.OnClickListener) : BaseBottomSheet(), OnClickListener {
+class ProjectBottomSheet(private val listener : BaseBottomSheet.OnClickListener, val projectDetailInfo : ProjectDetailResponse) : BaseBottomSheet(), OnClickListener {
     private val binding by lazy(LazyThreadSafetyMode.NONE) {
         BottomPayProjectBinding.inflate(layoutInflater)
     }
 
+    private var payCount = 1
+    private var maxPayCount = (projectDetailInfo.target_amount/projectDetailInfo.unitPrice).toInt()
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -23,6 +28,8 @@ class ProjectBottomSheet(private val listener : BaseBottomSheet.OnClickListener)
         binding.header.isClose = true
         binding.header.isBtnHidden = false
 
+        binding.tvPrice.decimalText(projectDetailInfo.unitPrice)
+        binding.tvProjectTitle.text = projectDetailInfo.name
         initButton()
 
         return binding.root
@@ -31,6 +38,8 @@ class ProjectBottomSheet(private val listener : BaseBottomSheet.OnClickListener)
     private fun initButton() {
         binding.btnPay.setOnClickListener(this)
         binding.header.btnLeftBtn.setOnClickListener(this)
+        binding.btnPlus.setOnClickListener(this)
+        binding.btnMinus.setOnClickListener(this)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -47,8 +56,24 @@ class ProjectBottomSheet(private val listener : BaseBottomSheet.OnClickListener)
                 R.id.btnLeftBtn -> {
                     dismiss()
                 }
+                R.id.btnPlus -> {
+                    if(maxPayCount == payCount) return
+                    payCount+=1
+                    setTotalPrice()
+                }
+                R.id.btnMinus -> {
+                    if(payCount == 1) return
+                    payCount-=1
+                    setTotalPrice()
+                }
             }
         }
 
     }
+
+    private fun setTotalPrice() {
+        binding.tvPayCount.text = "${payCount}"
+        binding.tvTotalPrice.decimalTotalPrice(projectDetailInfo.unitPrice*payCount)
+    }
+
 }

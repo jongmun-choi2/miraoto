@@ -12,6 +12,7 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 import com.illuminarean.miraoto.BuildConfig
 import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.databinding.ActivitySplashBinding
+import com.illuminarean.miraoto.utils.Utils.setStatusBar
 import com.illuminarean.miraoto.view.main.MainActivity
 import com.illuminarean.miraoto.viewmodel.UserViewModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -27,6 +28,7 @@ class SplashActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = DataBindingUtil.setContentView(this, R.layout.activity_splash)
         binding.lifecycleOwner = this
+        setStatusBar(binding.root)
 
         lifecycleScope.launch {
             initRemoteConfig()
