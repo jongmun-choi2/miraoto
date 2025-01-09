@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.foundation.layout.size
@@ -84,7 +85,7 @@ fun EditPersonalInfoScreen(
     }
 
     Box(
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier.fillMaxSize().imePadding()
     ) {
         Column(
             modifier = Modifier
@@ -100,12 +101,13 @@ fun EditPersonalInfoScreen(
             )
             Column(
                 modifier = Modifier
-                    .padding(start = 20.dp, top = 24.dp, end = 20.dp, bottom = 38.dp)
+                    .padding(horizontal = 20.dp)
                     .fillMaxHeight()
                     .verticalScroll(scrollState),
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
                 Column {
+                    Spacer(modifier = Modifier.padding(top = 24.dp))
                     CustomOutlinedTextField(
                         value = userInfo.email,
                         headerTitle = R.string.email_address,
@@ -207,7 +209,7 @@ fun EditPersonalInfoScreen(
                 }
                 Spacer(modifier = Modifier.padding(top = 8.dp))
                 CustomFilledButton(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 38.dp),
                     onClick = onClickEditUserInfo,
                     enabled = userInfoTextFieldState.first == TextFieldState.CONFIRM && userInfoTextFieldState.second == TextFieldState.CONFIRM && userInfoTextFieldState.third != TextFieldState.ERROR,
                     text = R.string.save,
