@@ -26,6 +26,8 @@ import java.util.regex.Pattern
 object Utils {
 
     var SHARED_PREFERENCE_NAME = "miraoto"
+    const val LOGOUT = 10001
+    const val EDIT_USER_INFO = 10002
 
     fun String?.checkEmail(): Boolean {
         return this?.let { Patterns.EMAIL_ADDRESS.matcher(it).matches() } ?: false

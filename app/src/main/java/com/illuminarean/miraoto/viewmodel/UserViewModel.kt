@@ -144,6 +144,7 @@ class UserViewModel @Inject constructor(
             try {
                 prevUnit = { editUserData() }
                 repository.updateUserData(request).onSuccess {
+                    getUserData()
                     _userEvents.emit(UserEvents.SuccessEditUserData)
                 }.onFailure {
                     when(it) {
@@ -194,6 +195,7 @@ class UserViewModel @Inject constructor(
             val response = repository.changePassword(passwordData.value)
             prevUnit = { changePassword() }
             response.onSuccess {
+                getUserData()
                 setUserEvents(UserEvents.SuccessEditUserData)
             }.onFailure {
                 when (it) {
