@@ -7,6 +7,7 @@ import com.illuminarean.miraoto.BuildConfig
 import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.adapter.MyPageMenuAdapter
 import com.illuminarean.miraoto.databinding.LayoutAppInfoBinding
+import com.illuminarean.miraoto.utils.Utils.dpToPx
 import com.illuminarean.miraoto.utils.Utils.setStatusBar
 import com.illuminarean.miraoto.view.decoration.RecyclerDecorationDivide
 
@@ -18,12 +19,12 @@ class AppInfoActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = DataBindingUtil.setContentView(this, R.layout.layout_app_info)
         setStatusBar(binding.root)
-        binding.header.isClose = true
+        binding.header.isClose = false
         binding.header.title = getString(R.string.app_info_title)
         binding.header.isBtnHidden = false
 
         binding.isUpdate = false
-        binding.appVersion = BuildConfig.VERSION_NAME
+        binding.appVersion = "Ver${BuildConfig.VERSION_NAME}"
 
         binding.header.btnLeftBtn.setOnClickListener {
             finish()
@@ -55,7 +56,7 @@ class AppInfoActivity : AppCompatActivity() {
         adapter.submitList(menuUnitArray)
 
         binding.rvAppInfoMenu.adapter = adapter
-        binding.rvAppInfoMenu.addItemDecoration(RecyclerDecorationDivide(24))
+        binding.rvAppInfoMenu.addItemDecoration(RecyclerDecorationDivide(dpToPx(this, 24F)))
     }
 
 }
