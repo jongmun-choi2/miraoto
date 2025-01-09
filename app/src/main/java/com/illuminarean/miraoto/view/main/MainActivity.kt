@@ -47,6 +47,7 @@ class MainActivity : AppCompatActivity() {
         fragmentList.add(MyPageFragment())
 
         binding.contentView.adapter = MainViewPagerAdapter(fragmentList, this)
+        binding.contentView.offscreenPageLimit = 4
     }
 
     private fun setTabLayout() {
