@@ -8,20 +8,8 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:paddingHorizontal="0dp">
-
-<!--        <Button-->
-<!--            android:id="@+id/loginButton"-->
-<!--            android:layout_width="wrap_content"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:text="임시 로그인 버튼 \n (여기를 눌러주세요 ~_~)"-->
-<!--            android:textAlignment="center"-->
-<!--            android:padding="100dp"-->
-<!--            android:background="@color/grey_50"-->
-<!--            app:layout_constraintTop_toTopOf="parent"-->
-<!--            app:layout_constraintBottom_toBottomOf="parent"-->
-<!--            app:layout_constraintStart_toStartOf="parent"-->
-<!--            app:layout_constraintEnd_toEndOf="parent"/>-->
+        android:paddingHorizontal="0dp"
+        android:background="@color/white">
 
         <androidx.viewpager2.widget.ViewPager2
             android:id="@+id/contentView"
@@ -31,8 +19,7 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toTopOf="@id/tabLayout"
-            />
+            app:layout_constraintBottom_toTopOf="@id/tabLayout" />
 
 <!--        <androidx.constraintlayout.widget.ConstraintLayout-->
 <!--            android:id="@+id/layoutTabBackground"-->
@@ -41,25 +28,29 @@
 <!--            android:background="@color/black"-->
 <!--            app:layout_constraintBottom_toBottomOf="parent">-->
 
-            <com.google.android.material.tabs.TabLayout
-                android:id="@+id/tabLayout"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:background="@color/white"
-                app:tabIndicatorHeight="0dp"
-                app:tabIndicatorColor="@android:color/transparent"
-                app:tabPaddingBottom="20dp"
-                app:tabPaddingTop="20dp"
-                app:tabGravity="fill"
-                app:tabMode="fixed"
-                app:tabInlineLabel="false"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                >
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/grey_50"
+            app:layout_constraintBottom_toTopOf="@id/tabLayout"/>
 
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tabLayout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            app:tabIndicatorHeight="0dp"
+            app:tabIndicatorColor="@android:color/transparent"
+            app:tabPaddingBottom="12dp"
+            app:tabPaddingTop="11dp"
+            app:tabGravity="fill"
+            app:tabMode="fixed"
+            app:tabInlineLabel="false"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
 
-            </com.google.android.material.tabs.TabLayout>
+        </com.google.android.material.tabs.TabLayout>
 
 <!--        </androidx.constraintlayout.widget.ConstraintLayout>-->
 

@@ -16,7 +16,8 @@ data class RecentProjectListResponse(
         @field:Json(name = "name")
         val name: String,
         @field:Json(name = "thumbnail_file")
-        val thumbnailFile: String,
+        // thumbnailFile이 null로 들어오는 경우가 있음. 추후에 non-null로 수정 필요함.
+        val thumbnailFile: String?,
         @field:Json(name = "created_datetime")
         val createdDateTime: String,
     )

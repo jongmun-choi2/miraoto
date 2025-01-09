@@ -24,7 +24,7 @@ class MainActivity : AppCompatActivity() {
 
     private val logoutLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == RESULT_OK) {
-            moveHomeFragment()
+            moveViewPager(0)
             val fragment = supportFragmentManager.fragments.last() as MyPageFragment
             fragment.updateUserData()
         }
@@ -47,6 +47,7 @@ class MainActivity : AppCompatActivity() {
         fragmentList.add(MyPageFragment())
 
         binding.contentView.adapter = MainViewPagerAdapter(fragmentList, this)
+        binding.contentView.offscreenPageLimit = 4
     }
 
     private fun setTabLayout() {
@@ -63,7 +64,7 @@ class MainActivity : AppCompatActivity() {
         logoutLauncher.launch(intent)
     }
 
-    private fun moveHomeFragment() {
-        binding.tabLayout.getTabAt(0)?.select()
+    fun moveViewPager(pagePosition: Int) {
+        binding.tabLayout.getTabAt(pagePosition)?.select()
     }
 }

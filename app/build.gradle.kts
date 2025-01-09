@@ -36,6 +36,10 @@ android {
             buildConfigField("String", "VERSION_NAME_KEY", "\"android_dev_app_version_name\"")
             buildConfigField("String", "VERSION_CODE_KEY", "\"android_dev_app_version_code\"")
             buildConfigField("String", "ESSENTIAL_KEY", "\"android_dev_app_essential\"")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
         create("qa") {
             applicationIdSuffix = ".qa"
@@ -47,6 +51,10 @@ android {
             buildConfigField("String", "VERSION_NAME_KEY", "\"android_prod_app_version_name\"")
             buildConfigField("String", "VERSION_CODE_KEY", "\"android_prod_app_version_code\"")
             buildConfigField("String", "ESSENTIAL_KEY", "\"android_prod_app_essential\"")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
         create("stg") {
             applicationIdSuffix = ".stg"
@@ -58,6 +66,10 @@ android {
             buildConfigField("String", "VERSION_NAME_KEY", "\"android_stg_app_version_name\"")
             buildConfigField("String", "VERSION_CODE_KEY", "\"android_stg_app_version_code\"")
             buildConfigField("String", "ESSENTIAL_KEY", "\"android_stg_app_essential\"")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
         release {
             isMinifyEnabled = false
