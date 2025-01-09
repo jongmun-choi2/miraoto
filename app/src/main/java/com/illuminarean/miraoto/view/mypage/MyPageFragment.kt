@@ -19,7 +19,6 @@ import com.illuminarean.miraoto.adapter.MyPageMenuAdapter
 import com.illuminarean.miraoto.adapter.OnItemClickListener
 import com.illuminarean.miraoto.adapter.RecentProjectListAdapter
 import com.illuminarean.miraoto.databinding.MypageFragmentBinding
-import com.illuminarean.miraoto.utils.Utils
 import com.illuminarean.miraoto.utils.Utils.dpToPx
 import com.illuminarean.miraoto.view.decoration.RecyclerDecorationDivide
 import com.illuminarean.miraoto.view.login.LoginActivity
@@ -65,7 +64,6 @@ class MyPageFragment : Fragment() {
 
         if(MiraotoEncryptedSharedPreferencesHelper.getString("accessToken").isNotEmpty()) {
             viewModel.getUserData()
-            viewModel.getRecentProjectList()
         } else {
             binding.layoutRecentProject.root.visibility = View.GONE
             binding.recentProjectDivider.visibility = View.GONE
@@ -74,15 +72,21 @@ class MyPageFragment : Fragment() {
         loginLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == RESULT_OK) {
                 viewModel.getUserData()
-                viewModel.getRecentProjectList()
             }
         }
 
         return binding.root
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (MiraotoEncryptedSharedPreferencesHelper.getString("accessToken").isNotEmpty()) {
+            viewModel.getRecentProjectList()
+        }
+    }
+
     private fun setFlow() {
-        lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch {
             launch {
                 viewModel.userData.collect {
                     binding.layoutUserInfo.user = it
@@ -92,7 +96,7 @@ class MyPageFragment : Fragment() {
 
             launch {
                 viewModel.recentProjectList.collect { recentList ->
-                    if(recentList.isEmpty()) {
+                    if (recentList.isEmpty()) {
                         binding.layoutRecentProject.btnProjectList.visibility = View.VISIBLE
                         binding.layoutRecentProject.listRecentProject.visibility = View.GONE
                     } else {
