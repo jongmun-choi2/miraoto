@@ -64,7 +64,7 @@ class MainActivity : AppCompatActivity() {
         logoutLauncher.launch(intent)
     }
 
-    private fun moveViewPager(pagePosition: Int) {
+    fun moveViewPager(pagePosition: Int) {
         binding.tabLayout.getTabAt(pagePosition)?.select()
     }
 }
