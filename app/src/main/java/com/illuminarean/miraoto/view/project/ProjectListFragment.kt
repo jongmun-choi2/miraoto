@@ -14,6 +14,7 @@ import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.adapter.OnItemClickListener
 import com.illuminarean.miraoto.adapter.ProjectListAdapter
 import com.illuminarean.miraoto.databinding.ProjectFragmentBinding
+import com.illuminarean.miraoto.utils.Utils.dpToPx
 import com.illuminarean.miraoto.view.decoration.RecyclerDecorationDivide
 import com.illuminarean.miraoto.viewmodel.ProjectViewModel
 import kotlinx.coroutines.launch
@@ -71,11 +72,16 @@ class ProjectListFragment : Fragment() {
     private fun setFlow() {
         lifecycleScope.launch {
             viewModel.projectList.collect {
-
-                binding.rvProjectList.adapter?.let { _ ->
-                    adapter.submitList(it)
+                if (it.size == 0) {
+                    binding.layoutEmptyList.visibility = View.VISIBLE
+                    binding.rvProjectList.visibility = View.GONE
+                } else {
+                    binding.layoutEmptyList.visibility = View.GONE
+                    binding.rvProjectList.visibility = View.VISIBLE
+                    binding.rvProjectList.adapter?.let { _ ->
+                        adapter.submitList(it)
+                    }
                 }
-
             }
         }
     }
