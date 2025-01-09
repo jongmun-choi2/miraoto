@@ -30,6 +30,7 @@ class ProjectBottomSheet(private val listener : BaseBottomSheet.OnClickListener,
 
         binding.tvPrice.decimalText(projectDetailInfo.unitPrice)
         binding.tvProjectTitle.text = projectDetailInfo.name
+        binding.tvTotalPrice.decimalTotalPrice(projectDetailInfo.unitPrice*payCount)
         initButton()
 
         return binding.root
@@ -75,5 +76,4 @@ class ProjectBottomSheet(private val listener : BaseBottomSheet.OnClickListener,
         binding.tvPayCount.text = "${payCount}"
         binding.tvTotalPrice.decimalTotalPrice(projectDetailInfo.unitPrice*payCount)
     }
-
 }
