@@ -13,15 +13,14 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.databinding.DataBindingUtil
 import com.google.android.material.snackbar.Snackbar
+import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.customCompose.TextFieldState
 import com.illuminarean.miraoto.databinding.CustomToastBinding
-import com.illuminarean.miraoto.R
 import java.text.DecimalFormat
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
-import java.util.TimeZone
 import java.util.regex.Pattern
 
 object Utils {
@@ -167,7 +166,7 @@ object Utils {
 
             layoutParams.gravity = Gravity.BOTTOM
             removeAllViews()
-            setPadding(0, 0, 0, dpToPx(view.context, 40))
+            setPadding(dpToPx(view.context, 20), 0, dpToPx(view.context, 20), dpToPx(view.context, 40))
             setBackgroundColor(ContextCompat.getColor(context, android.R.color.transparent))
             addView(snackBarBinding.root, 0)
         }
