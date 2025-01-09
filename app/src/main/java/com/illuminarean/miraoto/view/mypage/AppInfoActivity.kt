@@ -17,6 +17,13 @@ class AppInfoActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        if (android.os.Build.VERSION.SDK_INT >= 34) {
+            overrideActivityTransition(android.app.Activity.OVERRIDE_TRANSITION_OPEN, R.anim.page_slide_right_enter, R.anim.page_slide_none)
+        } else {
+            overridePendingTransition(R.anim.page_slide_right_enter, R.anim.page_slide_none)
+        }
+
         binding = DataBindingUtil.setContentView(this, R.layout.layout_app_info)
         setStatusBar(binding.root)
         binding.header.isClose = false
@@ -59,4 +66,12 @@ class AppInfoActivity : AppCompatActivity() {
         binding.rvAppInfoMenu.addItemDecoration(RecyclerDecorationDivide(dpToPx(this, 24F)))
     }
 
+    override fun finish() {
+        super.finish()
+        if (android.os.Build.VERSION.SDK_INT >= 34) {
+            overrideActivityTransition(android.app.Activity.OVERRIDE_TRANSITION_CLOSE, R.anim.page_slide_left_exit, R.anim.page_slide_none)
+        } else {
+            overridePendingTransition(R.anim.page_slide_none, R.anim.page_slide_left_exit)
+        }
+    }
 }
