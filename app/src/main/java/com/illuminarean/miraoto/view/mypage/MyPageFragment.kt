@@ -135,14 +135,13 @@ class MyPageFragment : Fragment() {
 
         val adapter =  MyPageMenuAdapter()
         binding.rvMenuList.adapter = adapter
-        binding.rvMenuList.addItemDecoration(RecyclerDecorationDivide(dpToPx(requireActivity(), 24)))
+        binding.rvMenuList.addItemDecoration(RecyclerDecorationDivide(dpToPx(requireActivity(), 24F)))
         adapter.submitList(menuUnitArray)
     }
 
     private fun setRecentProjectList() {
         binding.layoutRecentProject.listRecentProject.adapter = adapter
-        binding.layoutRecentProject.listRecentProject.addItemDecoration(RecyclerDecorationDivide(
-            Utils.dpToPx(requireActivity(), 8), true))
+        binding.layoutRecentProject.listRecentProject.addItemDecoration(RecyclerDecorationDivide(dpToPx(requireActivity(), 8F), true))
 
         binding.layoutRecentProject.listRecentProject.addOnItemTouchListener(object : RecyclerView.OnItemTouchListener {
 
