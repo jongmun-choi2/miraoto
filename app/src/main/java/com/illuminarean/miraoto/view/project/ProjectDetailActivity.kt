@@ -9,26 +9,22 @@ import androidx.constraintlayout.widget.ConstraintSet
 import androidx.constraintlayout.widget.ConstraintSet.WRAP_CONTENT
 import androidx.core.view.isVisible
 import androidx.databinding.DataBindingUtil
-import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.illuminarean.miraoto.MiraotoEncryptedSharedPreferencesHelper
 import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.databinding.ActivityProjectDetailBinding
-import com.illuminarean.miraoto.databinding.BottomPayProjectBinding
 import com.illuminarean.miraoto.entries.ProjectState
 import com.illuminarean.miraoto.utils.Utils
-import com.illuminarean.miraoto.utils.Utils.dateText
 import com.illuminarean.miraoto.utils.Utils.decimalText
 import com.illuminarean.miraoto.utils.Utils.lastDateWithText
-import com.illuminarean.miraoto.utils.Utils.projectEndDateWithText
 import com.illuminarean.miraoto.utils.Utils.raisedAmountText
+import com.illuminarean.miraoto.utils.Utils.setStatusBar
 import com.illuminarean.miraoto.view.bottomsheet.BaseBottomSheet
 import com.illuminarean.miraoto.view.bottomsheet.ProjectBottomSheet
 import com.illuminarean.miraoto.view.login.LoginActivity
 import com.illuminarean.miraoto.viewmodel.ProjectViewModel
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
@@ -44,6 +40,7 @@ class ProjectDetailActivity : AppCompatActivity() {
         binding.btnCaution.tvMenuTitle.text = getString(R.string.caution_title)
         binding.btnEvent.tvMenuTitle.text = getString(R.string.event_title)
 
+        setStatusBar(binding.root)
         setFlow()
 
         viewModel.getProjectDetail(intent.getIntExtra("projectId", 0))
