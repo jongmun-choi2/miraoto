@@ -3,6 +3,8 @@ package com.illuminarean.miraoto.view.project
 import android.content.Intent
 import android.os.Bundle
 import android.view.ViewTreeObserver
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintSet
@@ -32,6 +34,7 @@ class ProjectDetailActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityProjectDetailBinding
     private var isExpended = false
+    private lateinit var loginInProjectLauncher: ActivityResultLauncher<Intent>
     private val viewModel : ProjectViewModel by viewModels<ProjectViewModel>()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,6 +55,12 @@ class ProjectDetailActivity : AppCompatActivity() {
         setOnClickListener()
 
         viewModel.getProjectDetail(intent.getIntExtra("projectId", 0))
+
+        loginInProjectLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == RESULT_OK) {
+                setResult(RESULT_OK)
+            }
+        }
 
         binding.projectDetailInfo.viewTreeObserver.addOnGlobalLayoutListener (object : ViewTreeObserver.OnGlobalLayoutListener {
             override fun onGlobalLayout() {
@@ -99,7 +108,7 @@ class ProjectDetailActivity : AppCompatActivity() {
                 payBottomSheet.show(supportFragmentManager, payBottomSheet.tag)
             } else {
                 val intent = Intent(this, LoginActivity::class.java)
-                startActivity(intent)
+                loginInProjectLauncher.launch(intent)
             }
         }
     }

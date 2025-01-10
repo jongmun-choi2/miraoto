@@ -17,6 +17,7 @@ import com.illuminarean.miraoto.utils.Utils.setStatusBar
 import com.illuminarean.miraoto.view.card.CardListFragment
 import com.illuminarean.miraoto.view.mypage.ManageAccountActivity
 import com.illuminarean.miraoto.view.mypage.MyPageFragment
+import com.illuminarean.miraoto.view.project.ProjectDetailActivity
 import com.illuminarean.miraoto.view.project.ProjectListFragment
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -26,6 +27,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: MainActivityBinding
 
     private lateinit var userInfoLauncher: ActivityResultLauncher<Intent>
+    private lateinit var projectListLauncher: ActivityResultLauncher<Intent>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,6 +47,13 @@ class MainActivity : AppCompatActivity() {
                 EDIT_USER_INFO -> {
                     fragment.updateUserData()
                 }
+            }
+        }
+
+        projectListLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            val fragment = supportFragmentManager.fragments.last() as MyPageFragment
+            if (result.resultCode == RESULT_OK) {
+                fragment.updateUserData()
             }
         }
     }
@@ -72,6 +81,12 @@ class MainActivity : AppCompatActivity() {
     fun moveManageAccountActivity() {
         val intent = Intent(this, ManageAccountActivity::class.java)
         userInfoLauncher.launch(intent)
+    }
+
+    fun moveProjectDetailActivity(id: Int) {
+        val intent = Intent(this, ProjectDetailActivity::class.java)
+        intent.putExtra("projectId", id)
+        projectListLauncher.launch(intent)
     }
 
     fun moveViewPager(pagePosition: Int) {
