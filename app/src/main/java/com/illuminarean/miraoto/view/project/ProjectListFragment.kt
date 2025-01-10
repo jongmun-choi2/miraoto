@@ -1,6 +1,5 @@
 package com.illuminarean.miraoto.view.project
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -16,6 +15,7 @@ import com.illuminarean.miraoto.adapter.ProjectListAdapter
 import com.illuminarean.miraoto.databinding.ProjectFragmentBinding
 import com.illuminarean.miraoto.utils.Utils.dpToPx
 import com.illuminarean.miraoto.view.decoration.RecyclerDecorationDivide
+import com.illuminarean.miraoto.view.main.MainActivity
 import com.illuminarean.miraoto.viewmodel.ProjectViewModel
 import kotlinx.coroutines.launch
 
@@ -39,9 +39,7 @@ class ProjectListFragment : Fragment() {
 
         adapter = ProjectListAdapter(object : OnItemClickListener {
             override fun onItemClick(id: Int) {
-                val intent = Intent(requireContext(), ProjectDetailActivity::class.java)
-                intent.putExtra("projectId", id)
-                startActivity(intent)
+                (activity as MainActivity).moveProjectDetailActivity(id)
             }
         })
 

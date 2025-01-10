@@ -102,10 +102,10 @@ class MyPageFragment : Fragment() {
                     } else {
                         binding.layoutRecentProject.btnProjectList.visibility = View.GONE
                         binding.layoutRecentProject.listRecentProject.visibility = View.VISIBLE
-
                         binding.layoutRecentProject.listRecentProject.adapter?.let {
                             adapter.submitList(recentList)
                         }
+                        binding.layoutRecentProject.listRecentProject.smoothScrollToPosition(0)
                     }
                 }
             }

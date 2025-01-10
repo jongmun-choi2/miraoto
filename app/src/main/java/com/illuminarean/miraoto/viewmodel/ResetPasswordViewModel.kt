@@ -2,7 +2,9 @@ package com.illuminarean.miraoto.viewmodel
 
 import android.app.Application
 import androidx.lifecycle.viewModelScope
+import com.illuminarean.miraoto.MiraotoEncryptedSharedPreferencesHelper
 import com.illuminarean.miraoto.customCompose.TextFieldState
+import com.illuminarean.miraoto.model.LoginResponse
 import com.illuminarean.miraoto.model.ResetEmailVerificationRequest
 import com.illuminarean.miraoto.model.SetNewPasswordRequest
 import com.illuminarean.miraoto.model.SignUpRequest
@@ -255,7 +257,9 @@ class ResetPasswordViewModel @Inject constructor(
                         dateOfBirth.value,
                         policeConsents.value.third
                     )
-                ).onSuccess {
+                ).onSuccess { response ->
+                    MiraotoEncryptedSharedPreferencesHelper.setToken(LoginResponse(accessToken = response.accessToken, refreshToken = response.refreshToken))
+                    getUserInfo(repository)
                     success()
                 }.onFailure {
                     setResetPasswordEvents(ResetPasswordEvents.NotRegisterEmail)
