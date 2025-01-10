@@ -339,7 +339,8 @@ fun SetUserInfoScreen(
                                 itemCount = setDatePickerDay(selectedDate.first, selectedDate.second),
                                 rowOffset = 2,
                                 onFocusItem = {
-                                    selectedDate = Triple(selectedDate.first, selectedDate.second, if(it < 10) "0${it + 1}" else (it + 1).toString())
+                                    val selectedDay = it + 1
+                                    selectedDate = Triple(selectedDate.first, selectedDate.second, if(selectedDay < 10) "0$selectedDay" else selectedDay.toString())
                                 },
                                 content = {
                                     Text(
