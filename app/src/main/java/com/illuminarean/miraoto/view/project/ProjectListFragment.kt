@@ -1,6 +1,5 @@
 package com.illuminarean.miraoto.view.project
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -14,7 +13,9 @@ import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.adapter.OnItemClickListener
 import com.illuminarean.miraoto.adapter.ProjectListAdapter
 import com.illuminarean.miraoto.databinding.ProjectFragmentBinding
+import com.illuminarean.miraoto.utils.Utils.dpToPx
 import com.illuminarean.miraoto.view.decoration.RecyclerDecorationDivide
+import com.illuminarean.miraoto.view.main.MainActivity
 import com.illuminarean.miraoto.viewmodel.ProjectViewModel
 import kotlinx.coroutines.launch
 
@@ -33,14 +34,12 @@ class ProjectListFragment : Fragment() {
     ): View {
 
         binding.header.title = getString(R.string.project_list_title)
-        binding.header.btnLeftBtn.visibility = View.GONE
+        binding.header.isBtnHidden = true
         binding.lifecycleOwner = this
 
         adapter = ProjectListAdapter(object : OnItemClickListener {
             override fun onItemClick(id: Int) {
-                val intent = Intent(requireContext(), ProjectDetailActivity::class.java)
-                intent.putExtra("projectId", id)
-                startActivity(intent)
+                (activity as MainActivity).moveProjectDetailActivity(id)
             }
         })
 
@@ -51,7 +50,7 @@ class ProjectListFragment : Fragment() {
 
     private fun setProjectList() {
         binding.rvProjectList.adapter = adapter
-        binding.rvProjectList.addItemDecoration(RecyclerDecorationDivide(80))
+        binding.rvProjectList.addItemDecoration(RecyclerDecorationDivide(dpToPx(requireActivity(), 40F)))
         binding.rvProjectList.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                 super.onScrolled(recyclerView, dx, dy)
@@ -71,11 +70,16 @@ class ProjectListFragment : Fragment() {
     private fun setFlow() {
         lifecycleScope.launch {
             viewModel.projectList.collect {
-
-                binding.rvProjectList.adapter?.let { _ ->
-                    adapter.submitList(it)
+                if (it.size == 0) {
+                    binding.layoutEmptyList.root.visibility = View.VISIBLE
+                    binding.rvProjectList.visibility = View.GONE
+                } else {
+                    binding.layoutEmptyList.root.visibility = View.GONE
+                    binding.rvProjectList.visibility = View.VISIBLE
+                    binding.rvProjectList.adapter?.let { _ ->
+                        adapter.submitList(it)
+                    }
                 }
-
             }
         }
     }

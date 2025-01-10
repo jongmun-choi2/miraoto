@@ -1,7 +1,6 @@
 package com.illuminarean.miraoto.view.mypage
 
 import android.app.Activity
-import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -36,8 +35,7 @@ class ManageDeliveryAddressActivity : ComponentActivity() {
         lifecycleScope.launch {
             userViewModel.userEvents.collect {
                 if (it == UserEvents.SuccessEditUserData) {
-                    val intent = Intent(this@ManageDeliveryAddressActivity, ManageAccountActivity::class.java)
-                    setResult(RESULT_OK, intent)
+                    setResult(RESULT_OK)
                     finish()
                 }
             }

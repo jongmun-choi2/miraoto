@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.runtime.Composable
@@ -42,7 +43,7 @@ fun ChangePasswordScreen(
     val focusManager = LocalFocusManager.current
 
     Box(
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier.fillMaxSize().imePadding()
     ) {
         Column(
             modifier = Modifier
@@ -58,11 +59,12 @@ fun ChangePasswordScreen(
             )
             Column(
                 modifier = Modifier
-                    .padding(start = 20.dp, top = 24.dp, end = 20.dp, bottom = 38.dp)
+                    .padding(horizontal = 20.dp)
                     .fillMaxHeight(),
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
                 Column {
+                    Spacer(modifier = Modifier.padding(top = 24.dp))
                     CustomOutlinedTextField(
                         value = passwordData.currentPassword,
                         headerTitle = R.string.current_password,
@@ -107,7 +109,7 @@ fun ChangePasswordScreen(
                     )
                 }
                 CustomFilledButton(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 38.dp),
                     onClick = setPassword,
                     enabled = passwordTextFieldState.first == TextFieldState.CONFIRM && passwordTextFieldState.second == TextFieldState.CONFIRM && passwordTextFieldState.third == TextFieldState.CONFIRM,
                     text = R.string.complete,

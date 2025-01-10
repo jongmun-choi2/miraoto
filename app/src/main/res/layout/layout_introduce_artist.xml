@@ -7,6 +7,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingHorizontal="20dp">
+
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -15,6 +16,7 @@
             android:background="@drawable/bg_stroke_radius_8_grey_50"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent">
+
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/layoutArtistProfile"
                 android:layout_width="0dp"
@@ -27,6 +29,7 @@
                     android:id="@+id/photoArtistProfile"
                     android:layout_width="56dp"
                     android:layout_height="56dp"
+                    app:cardElevation="0dp"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -39,6 +42,7 @@
                         android:scaleType="centerCrop"/>
 
                 </androidx.cardview.widget.CardView>
+
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -47,6 +51,7 @@
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toEndOf="@id/photoArtistProfile"
                     app:layout_constraintEnd_toEndOf="parent">
+
                     <TextView
                         android:id="@+id/tvArtistName"
                         android:layout_width="wrap_content"
@@ -64,13 +69,14 @@
                         android:layout_height="wrap_content"
                         android:textSize="13dp"
                         android:textColor="@color/grey_700"
-                        android:fontFamily="@font/notosansjp_700"
+                        android:fontFamily="@font/notosansjp_400"
                         android:includeFontPadding="false"
                         app:layout_constraintTop_toBottomOf="@id/tvArtistName"
                         app:layout_constraintStart_toStartOf="parent"/>
-                </androidx.constraintlayout.widget.ConstraintLayout>
 
+                </androidx.constraintlayout.widget.ConstraintLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
+
             <TextView
                 android:id="@+id/tvIntroduceArtist"
                 android:layout_width="0dp"
@@ -124,7 +130,6 @@
                     app:layout_constraintEnd_toEndOf="@id/ivRightMessage"/>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
-
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

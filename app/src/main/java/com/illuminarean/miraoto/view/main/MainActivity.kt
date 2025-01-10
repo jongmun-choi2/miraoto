@@ -2,6 +2,7 @@ package com.illuminarean.miraoto.view.main
 
 import android.content.Intent
 import android.os.Bundle
+import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.databinding.DataBindingUtil
@@ -10,10 +11,13 @@ import com.google.android.material.tabs.TabLayoutMediator
 import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.adapter.MainViewPagerAdapter
 import com.illuminarean.miraoto.databinding.MainActivityBinding
+import com.illuminarean.miraoto.utils.Utils.EDIT_USER_INFO
+import com.illuminarean.miraoto.utils.Utils.LOGOUT
 import com.illuminarean.miraoto.utils.Utils.setStatusBar
 import com.illuminarean.miraoto.view.card.CardListFragment
 import com.illuminarean.miraoto.view.mypage.ManageAccountActivity
 import com.illuminarean.miraoto.view.mypage.MyPageFragment
+import com.illuminarean.miraoto.view.project.ProjectDetailActivity
 import com.illuminarean.miraoto.view.project.ProjectListFragment
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -22,13 +26,8 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: MainActivityBinding
 
-    private val logoutLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == RESULT_OK) {
-            moveViewPager(0)
-            val fragment = supportFragmentManager.fragments.last() as MyPageFragment
-            fragment.updateUserData()
-        }
-    }
+    private lateinit var userInfoLauncher: ActivityResultLauncher<Intent>
+    private lateinit var projectListLauncher: ActivityResultLauncher<Intent>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,6 +36,26 @@ class MainActivity : AppCompatActivity() {
         setStatusBar(binding.root)
         initAdapter()
         setTabLayout()
+
+        userInfoLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            val fragment = supportFragmentManager.fragments.last() as MyPageFragment
+            when(result.resultCode) {
+                LOGOUT -> {
+                    moveViewPager(0)
+                    fragment.updateUserData()
+                }
+                EDIT_USER_INFO -> {
+                    fragment.updateUserData()
+                }
+            }
+        }
+
+        projectListLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            val fragment = supportFragmentManager.fragments.last() as MyPageFragment
+            if (result.resultCode == RESULT_OK) {
+                fragment.updateUserData()
+            }
+        }
     }
 
     private fun initAdapter() {
@@ -61,7 +80,13 @@ class MainActivity : AppCompatActivity() {
 
     fun moveManageAccountActivity() {
         val intent = Intent(this, ManageAccountActivity::class.java)
-        logoutLauncher.launch(intent)
+        userInfoLauncher.launch(intent)
+    }
+
+    fun moveProjectDetailActivity(id: Int) {
+        val intent = Intent(this, ProjectDetailActivity::class.java)
+        intent.putExtra("projectId", id)
+        projectListLauncher.launch(intent)
     }
 
     fun moveViewPager(pagePosition: Int) {

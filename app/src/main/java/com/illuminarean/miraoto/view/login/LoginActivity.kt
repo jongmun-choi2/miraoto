@@ -1,15 +1,12 @@
 package com.illuminarean.miraoto.view.login
 
 import android.app.Activity
-import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.illuminarean.miraoto.LoginNavHost
 import com.illuminarean.miraoto.R
-import com.illuminarean.miraoto.view.main.MainActivity
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -27,8 +24,7 @@ class LoginActivity : ComponentActivity() {
         setContent {
             LoginNavHost(
                 moveMainScreen = {
-                    val intent = Intent(this@LoginActivity, MainActivity::class.java)
-                    setResult(RESULT_OK, intent)
+                    setResult(RESULT_OK)
                     finish()
                 },
                 onClickBackButton = {
