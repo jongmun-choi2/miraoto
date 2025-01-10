@@ -73,10 +73,10 @@ class ProjectListFragment : Fragment() {
         lifecycleScope.launch {
             viewModel.projectList.collect {
                 if (it.size == 0) {
-                    binding.layoutEmptyList.visibility = View.VISIBLE
+                    binding.layoutEmptyList.root.visibility = View.VISIBLE
                     binding.rvProjectList.visibility = View.GONE
                 } else {
-                    binding.layoutEmptyList.visibility = View.GONE
+                    binding.layoutEmptyList.root.visibility = View.GONE
                     binding.rvProjectList.visibility = View.VISIBLE
                     binding.rvProjectList.adapter?.let { _ ->
                         adapter.submitList(it)
