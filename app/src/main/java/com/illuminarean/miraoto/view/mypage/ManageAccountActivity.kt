@@ -12,6 +12,8 @@ import com.illuminarean.miraoto.MiraotoEncryptedSharedPreferencesHelper
 import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.adapter.MyPageMenuAdapter
 import com.illuminarean.miraoto.databinding.ActivityManageAccountBinding
+import com.illuminarean.miraoto.utils.Utils.EDIT_USER_INFO
+import com.illuminarean.miraoto.utils.Utils.LOGOUT
 import com.illuminarean.miraoto.utils.Utils.dpToPx
 import com.illuminarean.miraoto.utils.Utils.setStatusBar
 import com.illuminarean.miraoto.utils.Utils.showSnackBar
@@ -26,6 +28,7 @@ class ManageAccountActivity : AppCompatActivity() {
     private val successEditUserDataLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == RESULT_OK) {
             showSnackBar(binding.root, window, R.string.success_edit_user_data)
+            setResult(EDIT_USER_INFO)
         }
     }
 
@@ -101,7 +104,7 @@ class ManageAccountActivity : AppCompatActivity() {
         binding.btnLogout.setOnClickListener {
             dialog = CommonAlertDialog(context = this@ManageAccountActivity, textResource = R.string.logout_content, isShowCancelBtn = true) {
                 MiraotoEncryptedSharedPreferencesHelper.removeData()
-                setResult(RESULT_OK)
+                setResult(LOGOUT)
                 finish()
             }
             dialog!!.show()

@@ -16,7 +16,6 @@ import com.illuminarean.miraoto.model.SignUpRequest
 import com.illuminarean.miraoto.model.SignUpResponse
 import com.illuminarean.miraoto.model.UpdateUserDataRequest
 import com.illuminarean.miraoto.model.User
-import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.PATCH
@@ -91,7 +90,7 @@ interface ApiService {
      * User 데이터 수정하기
      */
     @PUT("/api/v1/users/me")
-    suspend fun updateUserData(@Body userData: UpdateUserDataRequest): Result<MiraotoResponse>
+    suspend fun updateUserData(@Body userData: UpdateUserDataRequest): Result<Unit>
 
     /**
      * 비밀번호 변경
