@@ -50,10 +50,11 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        // 프로젝트 상세에서 로그인 시 유저 데이터 갱신
         projectListLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             val fragment = supportFragmentManager.fragments.last() as MyPageFragment
             if (result.resultCode == RESULT_OK) {
-                fragment.updateUserData()
+                fragment.getUserData()
             }
         }
     }
