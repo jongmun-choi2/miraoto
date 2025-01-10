@@ -5,7 +5,6 @@ import com.illuminarean.miraoto.model.CheckResetEmailResponse
 import com.illuminarean.miraoto.model.EmailRequest
 import com.illuminarean.miraoto.model.LoginRequest
 import com.illuminarean.miraoto.model.LoginResponse
-import com.illuminarean.miraoto.model.MiraotoResponse
 import com.illuminarean.miraoto.model.ProjectDetailResponse
 import com.illuminarean.miraoto.model.ProjectListResponse
 import com.illuminarean.miraoto.model.RecentProjectListResponse
@@ -54,13 +53,13 @@ interface ApiService {
      * 회원가입 시 이메일 인증 상태 확인
      */
     @POST("/api/v1/users/email/verify/confirm")
-    suspend fun confirmEmailToSignUp(@Body email: EmailRequest): Result<MiraotoResponse>
+    suspend fun confirmEmailToSignUp(@Body email: EmailRequest): Result<Unit>
 
     /**
      * 비밀번호 재설정 시 이메일 링크 처리 확인
      */
     @POST("/api/v1/auths/password/reset/confirm")
-    suspend fun confirmResetEmail(@Body email: EmailRequest): Result<MiraotoResponse>
+    suspend fun confirmResetEmail(@Body email: EmailRequest): Result<Unit>
 
     /**
      * 회원 가입
@@ -72,13 +71,13 @@ interface ApiService {
      * 새 비밀번호 설정
      */
     @POST("/api/v1/auths/password/reset/complete")
-    suspend fun setNewPassword(@Body setNewPassword: SetNewPasswordRequest): Result<MiraotoResponse>
+    suspend fun setNewPassword(@Body setNewPassword: SetNewPasswordRequest): Result<Unit>
 
     /**
      * 이메일 인증 초기화
      */
     @POST("/api/v1/users/email/verification/reset")
-    suspend fun resetEmailVerification(@Body setNewPassword: ResetEmailVerificationRequest): Result<MiraotoResponse>
+    suspend fun resetEmailVerification(@Body setNewPassword: ResetEmailVerificationRequest): Result<Unit>
 
     /**
      * User 데이터 받아 오기
