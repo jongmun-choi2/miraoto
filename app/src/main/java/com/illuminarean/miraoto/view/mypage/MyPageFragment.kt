@@ -90,7 +90,7 @@ class MyPageFragment : Fragment() {
             launch {
                 viewModel.userData.collect {
                     binding.layoutUserInfo.user = it
-                    drawRecentProjectList()
+                    showRecentProjectList()
                 }
             }
 
@@ -202,7 +202,7 @@ class MyPageFragment : Fragment() {
         viewModel.loadUserData()
     }
 
-    fun drawRecentProjectList() {
+    fun showRecentProjectList() {
         if (!viewModel.isLogin()) {
             binding.layoutRecentProject.root.visibility = View.GONE
             binding.recentProjectDivider.visibility = View.GONE
