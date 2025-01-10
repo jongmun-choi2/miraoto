@@ -1,4 +1,4 @@
-package com.illuminarean.miraoto
+package com.illuminarean.miraoto.view.login
 
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -13,12 +13,6 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.illuminarean.miraoto.view.login.CheckEmailVerificationScreen
-import com.illuminarean.miraoto.view.login.LoginScreen
-import com.illuminarean.miraoto.view.login.LoginSuccessScreen
-import com.illuminarean.miraoto.view.login.SendEmailScreen
-import com.illuminarean.miraoto.view.login.SetPasswordScreen
-import com.illuminarean.miraoto.view.login.SetUserInfoScreen
 import com.illuminarean.miraoto.viewmodel.ResetPasswordEvents
 import com.illuminarean.miraoto.viewmodel.ResetPasswordViewModel
 
@@ -292,9 +286,13 @@ fun LoginNavHost(
             LoginSuccessScreen(
                 isSignUp = isSignUp,
                 onClickButton = {
-                    navController.navigate(LoginScreen.Login.route) {
-                        launchSingleTop = true
-                        popUpTo(LoginScreen.Login.route) { inclusive = false }
+                    if (isSignUp) {
+                        moveMainScreen()
+                    } else {
+                        navController.navigate(LoginScreen.Login.route) {
+                            launchSingleTop = true
+                            popUpTo(LoginScreen.Login.route) { inclusive = false }
+                        }
                     }
                 }
             )
