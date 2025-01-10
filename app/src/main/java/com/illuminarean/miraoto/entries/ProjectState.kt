@@ -27,7 +27,7 @@ enum class ProjectState(s: String) {
         }
 
         override fun getBackgroundResource(): Int {
-            return R.drawable.bg_stroke_radius_200_grey_100
+            return R.drawable.bg_stroke_radius_200_grey_200
         }
     },
     CLOSED("CLOSED") {
@@ -36,7 +36,7 @@ enum class ProjectState(s: String) {
         }
 
         override fun getBackgroundResource(): Int {
-            return R.drawable.bg_stroke_radius_200_grey_100
+            return R.drawable.bg_stroke_radius_200_grey_200
         }
     };
 

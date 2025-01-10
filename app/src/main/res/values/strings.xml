@@ -124,6 +124,7 @@
     <!-- Project List -->
     <string name="project_list_title">プロジェクトリスト</string>
     <string name="project_total_count_desc">%d個のプロジェクト</string>
+    <string name="empty_list">現在、募集予定の\nプロジェクトがありません。</string>
 
     <!-- Project Detail -->
     <string name="btn_pay">応援購入する</string>
