@@ -290,7 +290,7 @@ fun SetUserInfoScreen(
                         Box(modifier = Modifier.weight(1f)) {
                             WheelView(modifier = Modifier,
                                 itemSize = DpSize(150.dp, 40.dp),
-                                selection = list1.size - 1,
+                                selection = selectedDate.first.toInt() - 1900,
                                 isEndless = false,
                                 itemCount = list1.size,
                                 rowOffset = 2,
@@ -312,7 +312,7 @@ fun SetUserInfoScreen(
                         Box(modifier = Modifier.weight(1f)) {
                             WheelView(modifier = Modifier,
                                 itemSize = DpSize(150.dp, 40.dp),
-                                selection = currentDate("MM").toInt() - 1,
+                                selection = selectedDate.second.toInt() - 1,
                                 isEndless = false,
                                 itemCount = setDatePickerMonth(selectedDate.first),
                                 rowOffset = 2,
@@ -334,7 +334,7 @@ fun SetUserInfoScreen(
                         Box(modifier = Modifier.weight(1f)) {
                             WheelView(modifier = Modifier,
                                 itemSize = DpSize(150.dp, 40.dp),
-                                selection = currentDate("dd").toInt() - 1,
+                                selection = selectedDate.third.toInt() - 1,
                                 isEndless = false,
                                 itemCount = setDatePickerDay(selectedDate.first, selectedDate.second),
                                 rowOffset = 2,
