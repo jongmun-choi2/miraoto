@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.foundation.layout.size
@@ -39,7 +40,9 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -53,6 +56,7 @@ import com.illuminarean.miraoto.customCompose.CustomOutlinedTextField
 import com.illuminarean.miraoto.customCompose.CustomText
 import com.illuminarean.miraoto.customCompose.HeaderIconType
 import com.illuminarean.miraoto.customCompose.TextFieldState
+import com.illuminarean.miraoto.customCompose.notoSansJpFont
 import com.illuminarean.miraoto.ui.theme.Color
 import com.illuminarean.miraoto.utils.ComposeUtils.addFocusCleaner
 import com.illuminarean.miraoto.utils.Utils.currentDate
@@ -130,6 +134,7 @@ fun SetUserInfoScreen(
                         OutlinedTextField(
                             modifier = Modifier
                                 .fillMaxWidth()
+                                .height(48.dp)
                                 .clickable {
                                     focusManager.clearFocus()
                                     showDatePicker = true
@@ -139,8 +144,12 @@ fun SetUserInfoScreen(
                             textStyle = TextStyle(color = Color.grey_700),
                             placeholder = {
                                 Text(
+                                    modifier = Modifier.offset(y = (-3).dp),
                                     text = stringResource(id = R.string.dateOfBirth_content),
                                     fontSize = 14.sp,
+                                    fontFamily = notoSansJpFont,
+                                    fontWeight = FontWeight.W400,
+                                    overflow = TextOverflow.Visible,
                                     color = Color.grey_100
                                 )
                             },
@@ -149,7 +158,8 @@ fun SetUserInfoScreen(
                                 disabledIndicatorColor = if (userInfoState.second == TextFieldState.CONFIRM) Color.green_500 else Color.grey_100,
                                 disabledPlaceholderColor = Color.grey_100
                             ),
-                            enabled = false
+                            enabled = false,
+                            shape = RoundedCornerShape(8.dp)
                         )
                         Spacer(modifier = Modifier.padding(top = 4.dp))
                         CustomText(
