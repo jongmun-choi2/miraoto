@@ -53,7 +53,8 @@
     <!-- Alert -->
     <string name="resend_email_complete">メールを再度送信しました。</string>
     <string name="alert_check_email_password">メールアドレスとパスワードをを再度確認してください。</string>
-    <string name="exceeded_email_verification">認証要請は最大5回まで可能です。30分後に再度お試しください。</string>
+    <string name="sign_up_exceeded_email_verification">認証要請は最大5回まで可能です。30分後に再度お試しください。</string>
+    <string name="reset_password_exceeded_email_verification">パスワードの再設定要請は最大5回まで可能です。30分後に再度お試しください。</string>
     <string name="not_confirm_email_signup">メール認証が完了していません。送信されたメールで再度メールアドレスを認証してください。</string>
     <string name="not_confirm_email">まだパスワードの再設定ができません。\n送信されたメールを再度確認してください。</string>
     <string name="resend_email">メールを送信しました。\nしばらくしてもメールが届かない場合、再度お試しください。</string>
