@@ -34,9 +34,9 @@ object Utils {
     }
 
     fun String?.checkPassword(): Boolean {
-        // 비밀번호 정규식 - 영문, 숫자, 특수 문자 각 1개 이상 포함 / 8~20자 사이
+        // 비밀번호 정규식 - 영소문자, 숫자, 특수 문자 각 1개 이상 포함 / 8~20자 사이
         val passwordPattern =
-            Pattern.compile("^(?=.*[a-zA-Z])(?=.*[!@#\$%^*+=-])(?=.*[0-9]).{8,20}\$")
+            Pattern.compile("^(?=.*[a-z])(?=.*[!@#\$%^*+=-])(?=.*[0-9]).{8,20}\$")
         return this?.let { passwordPattern.matcher(it).matches() } ?: false
     }
 
