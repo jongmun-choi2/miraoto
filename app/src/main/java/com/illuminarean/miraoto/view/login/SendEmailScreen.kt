@@ -133,7 +133,7 @@ fun SendEmailScreen(
             ) {
                 CustomAlertDialog(
                     modifier = Modifier.align(Alignment.Center),
-                    value = R.string.exceeded_email_verification,
+                    value = if (isSignUp) R.string.sign_up_exceeded_email_verification else R.string.reset_password_exceeded_email_verification,
                     buttonString = arrayListOf(R.string.confirm),
                     onClickButton = arrayListOf(onClickAlert)
                 )
