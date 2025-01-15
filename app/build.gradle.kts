@@ -170,4 +170,11 @@ dependencies {
     implementation(libs.glide)
     ksp(libs.compiler)
 
+    implementation(libs.sceneview)
+    implementation(libs.androidx.media3.exoplayer)
+    implementation(libs.androidx.media3.exoplayer.dash)
+    implementation(libs.androidx.media3.ui)
+
+    // Blur
+    implementation(libs.blurView)
 }

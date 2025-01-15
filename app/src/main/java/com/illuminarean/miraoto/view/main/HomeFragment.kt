@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.illuminarean.miraoto.databinding.HomeFragmentBinding
+import com.illuminarean.miraoto.view.card.CardViewerActivity
 import com.illuminarean.miraoto.view.login.LoginActivity
 import com.illuminarean.miraoto.view.project.ProjectDetailActivity
 
@@ -26,7 +27,7 @@ class HomeFragment : Fragment() {
         binding.header.title = "홈"
 
         binding.btnProjectDetail.setOnClickListener {
-            startActivity(Intent(activity, ProjectDetailActivity::class.java))
+            startActivity(Intent(activity, CardViewerActivity::class.java))
         }
 
         return binding.root

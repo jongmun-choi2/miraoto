@@ -1,5 +1,5 @@
 [versions]
-agp = "8.7.3"
+agp = "8.8.0"
 compiler = "4.16.0"
 firebaseBom = "33.7.0"
 fragmentKtx = "1.8.5"
@@ -28,7 +28,9 @@ wheelview = "2.0.5"
 activity = "1.9.3"
 firebaseConfigKtx = "22.0.1"
 window = "1.3.0"
-
+media3Exoplayer = "1.5.1"
+sceneview = "2.2.1"
+blurView = "version-2.0.6"
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-fragment-ktx = { module = "androidx.fragment:fragment-ktx", version.ref = "fragmentKtx" }
@@ -68,6 +70,11 @@ androidx-activity = { group = "androidx.activity", name = "activity", version.re
 firebase-config-ktx = { group = "com.google.firebase", name = "firebase-config-ktx", version.ref = "firebaseConfigKtx" }
 androidx-window = { group = "androidx.window", name = "window", version.ref = "window" }
 
+sceneview = { module = "io.github.sceneview:sceneview", version.ref = "sceneview" }
+androidx-media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "media3Exoplayer" }
+androidx-media3-exoplayer-dash = { module = "androidx.media3:media3-exoplayer-dash", version.ref = "media3Exoplayer" }
+androidx-media3-ui = { group = "androidx.media3", name = "media3-ui", version.ref = "media3Exoplayer" }
+blurView = { module = "com.github.Dimezis:BlurView", version.ref = "blurView" }
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }

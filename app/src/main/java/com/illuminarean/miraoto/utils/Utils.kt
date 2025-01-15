@@ -77,25 +77,27 @@ object Utils {
         return calculatedDate.take(if (calculatedDate.length == 6) 2 else 1).toInt()
     }
 
-    fun AppCompatActivity.setStatusBar(rootView: View) {
+    fun AppCompatActivity.setStatusBar(rootView: View, hasPadding : Boolean = true) {
         WindowCompat.setDecorFitsSystemWindows(window, false)
+        if(hasPadding) {
+            var statusBarHeight = 0
+            var navigationBarHeight = 0
 
-        var statusBarHeight = 0
-        var navigationBarHeight = 0
-
-        val statusBarId = resources.getIdentifier("status_bar_height", "dimen", "android")
-        val navigationBarId = resources.getIdentifier("navigation_bar_height", "dimen", "android")
-        if (statusBarId > 0) statusBarHeight = resources.getDimensionPixelSize(statusBarId)
-        if (navigationBarId > 0) navigationBarHeight =
-            resources.getDimensionPixelSize(navigationBarId)
+            val statusBarId = resources.getIdentifier("status_bar_height", "dimen", "android")
+            val navigationBarId =
+                resources.getIdentifier("navigation_bar_height", "dimen", "android")
+            if (statusBarId > 0) statusBarHeight = resources.getDimensionPixelSize(statusBarId)
+            if (navigationBarId > 0) navigationBarHeight =
+                resources.getDimensionPixelSize(navigationBarId)
 
 
-        rootView.setPadding(
-            rootView.paddingLeft,
-            rootView.paddingTop + statusBarHeight,
-            rootView.paddingRight,
-            rootView.paddingBottom + navigationBarHeight
-        )
+            rootView.setPadding(
+                rootView.paddingLeft,
+                rootView.paddingTop + statusBarHeight,
+                rootView.paddingRight,
+                rootView.paddingBottom + navigationBarHeight
+            )
+        }
     }
 
     fun TextView.decimalText(amount: Long) {

@@ -47,6 +47,8 @@
         <activity android:name=".view.mypage.ManageDeliveryAddressActivity"
             android:screenOrientation="portrait" />
 
+        <activity android:name=".view.gacha.GachaActivity"/>
+        <activity android:name=".view.card.CardViewerActivity"/>
     </application>
 
 </manifest>
