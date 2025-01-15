@@ -1,6 +1,7 @@
 package com.illuminarean.miraoto.customCompose
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,11 +12,14 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -83,6 +87,7 @@ fun CustomText(
     )
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CustomOutlinedTextField(
     value: String,
@@ -96,61 +101,80 @@ fun CustomOutlinedTextField(
     @StringRes errorMessage: Int? = null,
     hint: String? = null
 ) {
+    val enabled = state != TextFieldState.READONLY
+    val interactionSource = remember { MutableInteractionSource() }
+
     Column {
         if (headerTitle != null) {
             CustomText(value = headerTitle, textSize = 14, textColor = Color.grey_400)
             Spacer(modifier = Modifier.padding(top = 4.dp))
         }
         Box {
-            OutlinedTextField(
+            BasicTextField(
                 modifier = modifier.fillMaxWidth().height(48.dp),
                 value = value,
+                textStyle = TextStyle(color = if (state == TextFieldState.READONLY) Color.grey_200 else Color.grey_700),
+                keyboardOptions = KeyboardOptions.Default.copy(keyboardType = keyboardType),
+                visualTransformation = if (keyboardType == KeyboardType.Password) PasswordVisualTransformation() else VisualTransformation.None,
                 onValueChange = { newValue ->
                     onChangeText(
                         if (maxLength != null) limitTextLength(newValue, maxLength) else newValue
                     )
                 },
-                textStyle = TextStyle(color = if (state == TextFieldState.READONLY) Color.grey_200 else Color.grey_700),
-                placeholder = {
-                    if (placeHolder != null) {
-                        Text(
-                            modifier = Modifier.offset(y = (-1).dp),
-                            text = stringResource(id = placeHolder),
-                            fontSize = 14.sp,
-                            fontFamily = notoSansJpFont,
-                            fontWeight = FontWeight.W400,
-                            overflow = TextOverflow.Visible,
-                            color = Color.grey_100,
-                            style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
+                interactionSource = interactionSource
+            ) {
+                OutlinedTextFieldDefaults.DecorationBox(
+                    value = value,
+                    innerTextField = it,
+                    enabled = enabled,
+                    singleLine = true,
+                    visualTransformation = VisualTransformation.None,
+                    interactionSource = interactionSource,
+                    placeholder = {
+                        if (placeHolder != null) {
+                            Text(
+                                modifier = Modifier.offset(y = (-1).dp),
+                                text = stringResource(id = placeHolder),
+                                fontSize = 14.sp,
+                                fontFamily = notoSansJpFont,
+                                fontWeight = FontWeight.W400,
+                                overflow = TextOverflow.Visible,
+                                color = Color.grey_100,
+                                style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
+                            )
+                        }
+                    },
+                    container = {
+                        OutlinedTextFieldDefaults.Container(
+                            enabled = state != TextFieldState.READONLY,
+                            isError = state == TextFieldState.ERROR,
+                            interactionSource = interactionSource,
+                            colors = TextFieldDefaults.colors(
+                                focusedContainerColor = Color.white,
+                                focusedIndicatorColor = when (state) {
+                                    TextFieldState.ACTIVE -> Color.grey_900
+                                    TextFieldState.CONFIRM -> Color.green_500
+                                    else -> Color.grey_900
+                                },
+                                focusedPlaceholderColor = Color.grey_100,
+                                unfocusedContainerColor = Color.white,
+                                unfocusedIndicatorColor = when (state) {
+                                    TextFieldState.CONFIRM -> Color.green_500
+                                    else -> Color.grey_100
+                                },
+                                unfocusedPlaceholderColor = Color.grey_100,
+                                errorContainerColor = Color.white,
+                                errorIndicatorColor = Color.red_500,
+                                disabledContainerColor = Color.grey_50,
+                                disabledIndicatorColor = Color.grey_100
+                            ),
+                            shape = RoundedCornerShape(8.dp),
+                            focusedBorderThickness = 1.5.dp,
+                            unfocusedBorderThickness = 1.dp
                         )
                     }
-                },
-                isError = state == TextFieldState.ERROR,
-                enabled = state != TextFieldState.READONLY,
-                singleLine = true,
-                colors = TextFieldDefaults.colors(
-                    focusedContainerColor = Color.white,
-                    focusedIndicatorColor = when (state) {
-                        TextFieldState.ACTIVE -> Color.grey_900
-                        TextFieldState.CONFIRM -> Color.green_500
-                        else -> Color.grey_900
-                    },
-                    focusedPlaceholderColor = Color.grey_100,
-                    unfocusedContainerColor = Color.white,
-                    unfocusedIndicatorColor = when (state) {
-                        TextFieldState.CONFIRM -> Color.green_500
-                        else -> Color.grey_100
-                    },
-                    unfocusedPlaceholderColor = Color.grey_100,
-                    errorContainerColor = Color.white,
-                    errorIndicatorColor = Color.red_500,
-                    disabledContainerColor = Color.grey_50,
-                    disabledIndicatorColor = Color.grey_100
-                ),
-                shape = RoundedCornerShape(8.dp),
-                keyboardOptions = KeyboardOptions.Default.copy(keyboardType = keyboardType),
-                visualTransformation = if (keyboardType == KeyboardType.Password) PasswordVisualTransformation() else VisualTransformation.None
-            )
+                )
+            }
             if (hint != null) {
                 Row(
                     modifier = Modifier.align(Alignment.CenterEnd).padding(end = 15.dp)
