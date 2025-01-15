@@ -13,8 +13,6 @@ import com.illuminarean.miraoto.R
 import com.illuminarean.miraoto.adapter.OnItemClickListener
 import com.illuminarean.miraoto.adapter.ProjectListAdapter
 import com.illuminarean.miraoto.databinding.ProjectFragmentBinding
-import com.illuminarean.miraoto.utils.Utils.dpToPx
-import com.illuminarean.miraoto.view.decoration.RecyclerDecorationDivide
 import com.illuminarean.miraoto.view.main.MainActivity
 import com.illuminarean.miraoto.viewmodel.ProjectViewModel
 import kotlinx.coroutines.launch
@@ -50,7 +48,6 @@ class ProjectListFragment : Fragment() {
 
     private fun setProjectList() {
         binding.rvProjectList.adapter = adapter
-        binding.rvProjectList.addItemDecoration(RecyclerDecorationDivide(dpToPx(requireActivity(), 40F)))
         binding.rvProjectList.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                 super.onScrolled(recyclerView, dx, dy)
